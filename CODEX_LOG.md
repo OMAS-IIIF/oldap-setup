@@ -1,3 +1,9 @@
+### Update 2026-12-07 01:13
+- Decisions: Install KIMnet independently of import and timer activation, retaining the installed Jena configuration and source-owned email runner.
+- Implementation: Added private atomic first-use installation, explicit source/Agent references, immutable image overlay, pilot/full launcher, complete-run overlap locking and shared maintenance locking for writes. Unscheduled Home permits source-only previews without creating batch infrastructure; missing locks reject writes twice. Seven offline tests and independent review pass.
+- Open: Host installation/preview receipts, production mail acceptance and separately authorized imports/scheduling.
+- Risks/Assumptions: Home remains without email or write readiness. Existing setup changes are preserved; installation never overwrites configuration or starts a job.
+
 ### Update 2026-11-25 23:41
 - Decisions: Deploy the exact production-accepted FasnachtsPage 0.1.56 image to Home after user authorization; no rebuild.
 - Implementation: Runtime app 0.1.56 / guilib 0.0.28, API/Jena health, unchanged seven peers, Chromium/WebKit viewport and injected-403 tests, and final unchanged plan pass. Recorded Home selection, previous 0.1.54 rollback and sanitized receipt.

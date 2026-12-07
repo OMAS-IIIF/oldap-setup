@@ -1,0 +1,56 @@
+# KIMnet installation
+
+`scripts/kimnet/install.py` installs an inactive, first-use configuration. Supply
+an immutable standard harvester image, reviewed source/institution references,
+the installed harvester TOML, the source-owned `oldap-harvesters/tools/run_kimnet.py`
+plus its SHA-256, and the existing `scripts/run-locked.py`. Run `--help` for paths.
+The reference JSON contains `external_source` and `media_agents` (exact approved
+institution name to existing Agent IRI). Private references and credentials stay
+outside Git. Only connection settings and permission grants are inherited from
+the existing TOML; the excluded HDA Pratteln cannot enter the institution list.
+
+The installer requires Python 3.11. An existing regular, nonsymlink shared
+maintenance lock enables write readiness; otherwise it installs preview-only
+readiness without creating or mounting the missing lock directory.
+It refuses overwrites, stages files privately, and never starts containers,
+imports or schedules. The installed `launch.py` appends its pinned overlay to
+`OLDAP_EUROPEANA_COMPOSE_FILE`, preserving the installed backend, policy, secrets
+and shared Redis writer gate. It rejects incomplete Jena settings. Validate both
+TOML files offline with the accepted image before the first preview.
+
+**Home:** the unscheduled full-service release workflow rejects
+`/srv/storage/oldap-data/job-locks` even when no timer exists. Installation therefore
+records `writes_ready=false` and omits that mount. Metadata previews do not connect
+to OLDAP and need only the KIMnet overlap lock. Writes fail before container start
+without the regular shared lock and its installed mount, and the container checks
+again before executing the CLI. Enabling writes later requires reviewed lifecycle
+coordination and overlay changes; do not create the directory merely to bypass
+this boundary.
+Home declines email and has no mail environment/sendmail. Use explicit `--no-mail`
+there only after installation prerequisites are satisfied.
+
+From the installed private directory:
+
+```sh
+python3 launch.py pilot --no-mail
+python3 launch.py full --no-mail
+```
+
+The default is metadata preview. Both cohorts share a nonblocking KIMnet overlap
+lock across the entire container run. When the existing shared lock is present,
+the blocking maintenance wrapper is also held; it is mandatory for writes. Unique log/preview names prevent overwrites; report histories remain separate.
+Explicit `--write-oldap` uses exactly the same coordination and requires separately
+reviewed import authorization. No retry is performed. A nonzero status, invalid
+summary or mail failure requires inspection before rerunning.
+
+Production omits `--no-mail` and uses the existing reviewed
+`/etc/oldap-harvest.env` via the service environment, with `HARVEST_MAIL_FROM`,
+`HARVEST_MAIL_TO` and sendmail. Do not source credential files as shell scripts.
+The copied source-owned runner submits SUCCESS/FAILURE mail; its notification-only
+tests send actual messages and require authorization. No timer is supplied.
+The intended later schedule is Sunday 03:15 Europe/Zurich; DST, catch-up and
+operational alert acceptance remain part of activation.
+
+The authoritative import/preview/reconciliation runbook is
+`../oldap-harvesters/docs/kimnet-production.md`. Run isolated deployment tests with
+`python3 -m unittest discover -s tests -p test_kimnet_installation.py -v`.

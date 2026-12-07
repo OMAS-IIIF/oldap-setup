@@ -1,0 +1,40 @@
+# KIMnet reader and dry-run mapping; explicit writes require private references
+# and shared OLDAP connection/permission settings (see docs/kimnet-oldap-mapping.md).
+# These are conservative local settings, not published provider rate/page limits.
+[kimnet]
+institutions = [
+  "Archäologie und Museum Baselland",
+  "Augusta Raurica",
+  "Museum im Bürgerhaus Pratteln",
+  "Dichter- und Stadtmuseum Liestal",
+  "Museum Allschwil – Haus für Kultur und Geschichte",
+  "Museum Laufental",
+  "Ortsmuseum Binningen",
+  "Stiftung Ortssammlung Gelterkinden",
+]
+# The separate Historisches Dokumentenarchiv Pratteln (also formerly named
+# Museum im Bürgerhaus Pratteln 2) is excluded and cannot be added by config.
+timeout_seconds = 30.0
+request_interval_seconds = 0.5
+max_retries = 2
+default_rows = 50
+metadata_language = "de"
+# Optional for previews; required for writes: an EXISTING ExternalSource IRI.
+# external_source = "urn:uuid:YOUR_EXISTING_SOURCE_UUID"
+
+# Optional for previews; required for imported images: existing Agent IRIs.
+# Supply references for the relevant approved holding institutions. Without an
+# Agent, corresponding images are retained as explicit omissions in the preview.
+# [kimnet.media_agents]
+# "Archäologie und Museum Baselland" = "urn:uuid:YOUR_EXISTING_AGENT_UUID"
+
+[[queries]]
+source = "kimnet"
+terms = "_fulltext_:(fasnacht* OR fastnacht* OR fasnet* OR karneval*)"
+# Optional rows = 1..100. Query-level fq, sort, cursor and arbitrary filters
+# are forbidden; the reader builds its mandatory scope filter separately.
+
+# For explicit --write-oldap, copy this file to a private configuration and add
+# the existing shared [oldap] and [fasnacht.permissions] settings; use an account
+# with creation and publisher capabilities. See examples/harvesters.example.toml.
+# Do not enable a live import before completing the disposable Step 6 checks.

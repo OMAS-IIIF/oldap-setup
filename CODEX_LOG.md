@@ -1,3 +1,9 @@
+### Update 2026-12-07 01:30
+- Decisions: Activate production KIMnet Sunday 05:45 Europe/Zurich after the user moved the original 03:15 slot because of the daily backup collision. Skip missed runs rather than adding unconfirmed catch-up behavior.
+- Implementation: Added production-only schedule playbook and systemd oneshot/timer using the installed launcher/mail environment and existing locks. Timer enabled, next initial trigger 2026-12-13 05:45 CET; activation itself did not start an import. Ansible/systemd syntax, DST transitions and unchanged existing schedule hashes verified.
+- Open: First production full import and final reconciliation are in progress under the separate explicit execution authorization.
+- Risks/Assumptions: Historical 05:00 jobs ended by 05:15:18, but overruns remain possible and are serialized by the shared lock. No automatic retries or kill deadlines.
+
 ### Update 2026-12-07 01:22
 - Decisions: Complete the authorized Home-then-Production release and inactive KIMnet installation; preserve existing schedules and source exclusions.
 - Implementation: Java Jena/oldaplib 1.2.9, API 1.2.10 and standard/OCR harvester 0.1.19 verified with unchanged final plans. Tools 1.2.6 selected on Home and available on demand on Production. Both KIMnet pilot configs reference one source and eight museum Agents; previews return two candidates and zero writes. Production SUCCESS/FAILURE tests submitted; user confirmed pilot SUCCESS delivery. Shared evidence/rollback: ../oldap-harvesters/docs/deployment-20261207-results.json.

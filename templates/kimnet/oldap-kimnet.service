@@ -1,0 +1,18 @@
+[Unit]
+Description=KIMnet collection harvesting with success/failure email
+Requires=docker.service
+Wants=network-online.target
+After=docker.service network-online.target
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+UMask=0077
+EnvironmentFile=/etc/oldap-harvest.env
+ExecStart=/usr/bin/python3 /srv/storage/oldap-data/oldap-harvesters/kimnet/launch.py full --write-oldap
+TimeoutStartSec=infinity
+TimeoutStopSec=infinity
+Restart=no
+# The launcher holds the source overlap lock and shared backup/harvesting lock.
+# No automatic retry: inspect partial imports and mail failures before replay.

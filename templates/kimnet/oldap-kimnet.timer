@@ -1,0 +1,11 @@
+[Unit]
+Description=Weekly KIMnet harvesting after the existing Sunday harvest
+
+[Timer]
+OnCalendar=Sun *-*-* 05:45:00 Europe/Zurich
+AccuracySec=1s
+Persistent=false
+Unit=oldap-kimnet.service
+
+[Install]
+WantedBy=timers.target

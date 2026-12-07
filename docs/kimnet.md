@@ -48,8 +48,9 @@ Production omits `--no-mail` and uses the existing reviewed
 `HARVEST_MAIL_TO` and sendmail. Do not source credential files as shell scripts.
 The copied source-owned runner submits SUCCESS/FAILURE mail; its notification-only
 tests send actual messages and require authorization. No timer is supplied.
-The intended later schedule is Sunday 03:15 Europe/Zurich; DST, catch-up and
-operational alert acceptance remain part of activation.
+The production schedule is now Sunday 05:45 Europe/Zurich, moved after the
+03:15 backup collision check. See [schedule and lifecycle checks](kimnet-schedule.md).
+Missed runs are skipped, with no automatic retry; shared locking protects overruns.
 
 The authoritative import/preview/reconciliation runbook is
 `../oldap-harvesters/docs/kimnet-production.md`. Run isolated deployment tests with

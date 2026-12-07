@@ -1,3 +1,9 @@
+### Update 2026-12-07 01:22
+- Decisions: Complete the authorized Home-then-Production release and inactive KIMnet installation; preserve existing schedules and source exclusions.
+- Implementation: Java Jena/oldaplib 1.2.9, API 1.2.10 and standard/OCR harvester 0.1.19 verified with unchanged final plans. Tools 1.2.6 selected on Home and available on demand on Production. Both KIMnet pilot configs reference one source and eight museum Agents; previews return two candidates and zero writes. Production SUCCESS/FAILURE tests submitted; user confirmed pilot SUCCESS delivery. Shared evidence/rollback: ../oldap-harvesters/docs/deployment-20261207-results.json.
+- Open: First archive import/replay, FAILURE-test inbox confirmation and later scheduling activation.
+- Risks/Assumptions: Home remains preview-only/no-mail; no shared batch directory created. Production retains shared write locking. Unrelated pending setup files/hunks are preserved.
+
 ### Update 2026-12-07 01:13
 - Decisions: Install KIMnet independently of import and timer activation, retaining the installed Jena configuration and source-owned email runner.
 - Implementation: Added private atomic first-use installation, explicit source/Agent references, immutable image overlay, pilot/full launcher, complete-run overlap locking and shared maintenance locking for writes. Unscheduled Home permits source-only previews without creating batch infrastructure; missing locks reject writes twice. Seven offline tests and independent review pass.

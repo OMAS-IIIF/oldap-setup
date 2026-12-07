@@ -1,3 +1,9 @@
+### Update 2026-12-07 23:49
+- Decisions: Deploy the coordinated KIMnet release exclusively to Home; Production/current release selection unchanged.
+- Implementation: API/library 1.2.11, tools 1.2.7, harvester 0.1.21 and frontend 0.1.62 published and verified on Home. Minimal model delta backed up and checked; private KIMnet pin/runner updated with interruption recovery. Final plan has zero changes; public UI and API health pass. See docs/home-kimnet-20261207.md and its receipt.
+- Open: User Home acceptance before Production; no import/schedule activation performed.
+- Risks/Assumptions: Existing Java 1.2.9/Redis retained; model rollback requires checking unclassified records. Pre-existing unrelated setup edits remain unstaged.
+
 ### Update 2026-12-07 02:24
 - Decisions: Maintain the private KIMnet image pin separately from routine batch selectors; require reviewed hashes and existing coordination locks for changes.
 - Implementation: Added a guarded image-only updater with full effective Compose comparison, private durable rollback evidence and concurrent-edit protection. Documented the stopped-timer workflow; seven focused offline tests cover preservation, locking, drift and rollback. Production patch validation retained unchanged API/Jena/Redis containers and passed real-expiry read-only authentication plus matching native OCR output/runtime checks.

@@ -1,5 +1,7 @@
 # OLDAP Setup Context
 
+- Home KIMnet release 2026-12-07: API/library 1.2.11, tools 1.2.7, harvester 0.1.21 and frontend 0.1.62 active; optional classification model minimum verified, no imports/schedules enabled. Production unchanged. See docs/home-kimnet-20261207.md.
+
 KIMnet installation uses `scripts/kimnet/` and `docs/kimnet.md`: immutable standard image, existing Jena/policy/credentials, explicit source/Agent references, shared write coordination and source-owned email runner. Installation is inactive; default runs are metadata previews. Unscheduled Home does not acquire new batch infrastructure and rejects writes without a shared lock/mount. Imports and timers require separate activation.
 
 - Reification 1.2.0 production live (2026-11-14): Exact home-tested API/identity images deployed; API/library report 1.2.0. Nine additive ontology triples verified with backup/rollback under batch/recovery locks. Production/current API/tools selections updated; tools has no installed service. Six sibling containers and Jena 1.1.0 unchanged. Public health and Fasnacht checks pass. See docs/reification-production-1.2.0.md and receipt.

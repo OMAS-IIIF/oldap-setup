@@ -1,3 +1,9 @@
+### Update 2026-12-07 02:24
+- Decisions: Maintain the private KIMnet image pin separately from routine batch selectors; require reviewed hashes and existing coordination locks for changes.
+- Implementation: Added a guarded image-only updater with full effective Compose comparison, private durable rollback evidence and concurrent-edit protection. Documented the stopped-timer workflow; seven focused offline tests cover preservation, locking, drift and rollback. Production patch validation retained unchanged API/Jena/Redis containers and passed real-expiry read-only authentication plus matching native OCR output/runtime checks.
+- Open: Import resumption and timer lifecycle remain separate operator actions; this updater never starts jobs.
+- Risks/Assumptions: Production requires existing regular lock files and no active batch or recovery maintenance. Preview-only Home without shared coordination is unsupported. Unrelated pending setup changes remain untouched.
+
 ### Update 2026-12-07 01:30
 - Decisions: Activate production KIMnet Sunday 05:45 Europe/Zurich after the user moved the original 03:15 slot because of the daily backup collision. Skip missed runs rather than adding unconfirmed catch-up behavior.
 - Implementation: Added production-only schedule playbook and systemd oneshot/timer using the installed launcher/mail environment and existing locks. Timer enabled, next initial trigger 2026-12-13 05:45 CET; activation itself did not start an import. Ansible/systemd syntax, DST transitions and unchanged existing schedule hashes verified.

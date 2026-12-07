@@ -52,6 +52,33 @@ The production schedule is now Sunday 05:45 Europe/Zurich, moved after the
 03:15 backup collision check. See [schedule and lifecycle checks](kimnet-schedule.md).
 Missed runs are skipped, with no automatic retry; shared locking protects overruns.
 
+## Updating an installed image
+
+The private KIMnet overlay pins its own image, so a routine batch-image update
+alone does not update KIMnet. Stop the KIMnet timer, finish existing jobs, and
+validate the accepted replacement image before updating the standard/OCR batch
+selectors through the [routine release workflow](routine-production-updates.md).
+Then run `scripts/kimnet/update_image.py` as root on Production:
+
+```sh
+python3 scripts/kimnet/update_image.py --image "$KIMNET_IMAGE"
+python3 scripts/kimnet/update_image.py --image "$KIMNET_IMAGE" --apply \
+  --expected-overlay-sha256 "$REVIEWED_OVERLAY_SHA256" \
+  --expected-installation-sha256 "$REVIEWED_INSTALLATION_SHA256"
+```
+
+Use the immutable image reference and original file hashes from the reviewed
+plan. The updater requires existing KIMnet, shared maintenance and recovery locks;
+it rejects active jobs/timers and recovery maintenance. It compares the entire
+effective Compose configuration in memory, allowing only the harvester image to
+change. Apply replaces the overlay and installation metadata under those locks,
+retains private rollback files under `/opt/oldap/compose/kimnet-pin-update-*`, and
+rolls back verification failures without overwriting concurrent edits. Expanded
+configuration and credentials are never printed. These are separate update phases;
+keep the timer stopped until both selections are verified. The updater neither
+imports data nor restarts services or enables the timer. It is not applicable to
+preview-only Home without the required shared coordination infrastructure.
+
 The authoritative import/preview/reconciliation runbook is
 `../oldap-harvesters/docs/kimnet-production.md`. Run isolated deployment tests with
-`python3 -m unittest discover -s tests -p test_kimnet_installation.py -v`.
+`python3 -m unittest discover -s tests -p 'test_kimnet*.py' -v`.

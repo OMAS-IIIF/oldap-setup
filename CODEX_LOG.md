@@ -1,3 +1,9 @@
+### Update 2026-12-08 17:11
+- Decisions: Deploy the class-selection correction to Home only; retain frontend, Jena, other consumers and all schedules. Production is not contacted.
+- Implementation: Accepted API/library 1.2.13 index 0e0cf1db15a8 activates through guarded API-only plan/apply; exactly API/identity replaced, six sibling IDs and timer states retained, health and final no-change plan pass. Browser paging/detail/mobile/KIMnet checks pass. A 1,200-IRI read-only request (five actual KIMnet IDs plus 1,195 missing IDs) returns the correct five rows/count; median 303.1ms. See docs/home-candidate-fix-20261208.md.
+- Open: User Home acceptance before any renewed Production promotion; the larger matching-object scale test remains the separate disposable fixture.
+- Risks/Assumptions: No imports, model/data changes, Jena update, timer activation or Production mutation. Home first-result median 461.8→486.0ms; supplemental completion 1,517.3→794.7ms with images blocked equally. Foreign setup changes/current.json preserved.
+
 ### Update 2026-12-08 16:17
 - Decisions: Roll back the Production archive paging promotion after the large KIMnet source filter failed acceptance; retain Home unchanged.
 - Implementation: Candidate API/library 1.2.12 + frontend 0.1.63 improved first rows 8.811→0.887s, but the 971-IRI KIMnet request remained pending beyond 60s. Guarded rollback restores API/library 1.2.11 + frontend 0.1.62; all original image IDs, five sibling container IDs and timer properties verified, final plan unchanged. See docs/production-archive-paging-20261208.md.

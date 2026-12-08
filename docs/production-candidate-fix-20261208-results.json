@@ -1,0 +1,385 @@
+{
+  "date": "2026-12-08",
+  "scope": "Production API/identity and frontend image-only promotion of Home-accepted releases",
+  "status": "accepted",
+  "selection": {
+    "api": "lrosenth/oldap-api@sha256:0e0cf1db15a8dea2f440b48f64989133c39daa9c03dafbf8a710ec24bc8f5271",
+    "fasnacht": "lrosenth/fasnachts-page@sha256:59f8d5ac1f4dadea31b1f6a98d023ba52626286cc0fec36a52c9de4b265a4338"
+  },
+  "rollback_selection": {
+    "api": "lrosenth/oldap-api@sha256:32b335b630a82c0c97c0eb2708f9f31af77d6734b1304abe58e4f1374d7f0e2c",
+    "fasnacht": "lrosenth/fasnachts-page@sha256:76cb21effa83f050c5afe6b9c577756ec4cf7e7affcd43084d396f4546f1010f"
+  },
+  "updater_backup": "/opt/oldap/compose/routine-update-20261208T161632633842Z",
+  "host": {
+    "versions": {
+      "api": "1.2.13",
+      "library": "1.2.13",
+      "health": {
+        "services": {
+          "jena": "reachable"
+        },
+        "status": "ok",
+        "version": "v1.2.13"
+      }
+    },
+    "changed_containers": [
+      "fasnachts-page",
+      "oldap-api",
+      "compose-oldap-jena-identity-1"
+    ],
+    "unchanged_containers": [
+      "compose-oldap-jena-1",
+      "oldap-app",
+      "compose-salsah-2-1",
+      "caddy",
+      "redis"
+    ],
+    "timer_state_unchanged": true,
+    "running_container_set_unchanged": true,
+    "selected_images": {
+      "api": "lrosenth/oldap-api@sha256:0e0cf1db15a8dea2f440b48f64989133c39daa9c03dafbf8a710ec24bc8f5271",
+      "fasnacht": "lrosenth/fasnachts-page@sha256:59f8d5ac1f4dadea31b1f6a98d023ba52626286cc0fec36a52c9de4b265a4338"
+    }
+  },
+  "final_plan": "no configuration changes",
+  "frontend": "0.1.63",
+  "source": {
+    "api": "3bcb115",
+    "oldaplib": "33cff63",
+    "oldaplib_release_snapshot": "998853c",
+    "frontend": "31f95acd2d163aedbe8e645f7315fe01fbacd9a7"
+  },
+  "browser_comparison": {
+    "scope": "Three fresh anonymous Production browser contexts before/after; images blocked identically; timings exclude image delivery.",
+    "before": {
+      "ready": 8314.69999999553,
+      "complete": 8315.39999999851,
+      "images": 1008
+    },
+    "after": {
+      "ready": 514.6000000014901,
+      "complete": 1583.9000000059605,
+      "images": 11
+    },
+    "counts_unchanged": true,
+    "tabs": [
+      "Alle 3219",
+      "Medien 1810",
+      "Gegenst\u00e4nde 1394",
+      "Anl\u00e4sse 15"
+    ],
+    "errors": []
+  },
+  "timers": {
+    "oldap-kimnet.timer": {
+      "TimersCalendar": "{ OnCalendar=Sun *-*-* 05:45:00 Europe/Zurich ; next_elapse=Sun 2026-12-13 05:45:00 CET }",
+      "NextElapseUSecRealtime": "Sun 2026-12-13 05:45:00 CET",
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "waiting",
+      "UnitFileState": "enabled"
+    },
+    "oldap-kimnet.service": {
+      "LoadState": "loaded",
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "UnitFileState": "static"
+    },
+    "oldap-harvest.timer": {
+      "TimersCalendar": "{ OnCalendar=Sun *-*-* 05:00:00 Europe/Zurich ; next_elapse=Sun 2026-12-13 05:00:00 CET }",
+      "NextElapseUSecRealtime": "Sun 2026-12-13 05:00:00 CET",
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "waiting",
+      "UnitFileState": "enabled"
+    },
+    "oldap-backup.timer": {
+      "TimersCalendar": "{ OnCalendar=*-*-* 03:15:00 ; next_elapse=(null) }",
+      "NextElapseUSecRealtime": "",
+      "LoadState": "loaded",
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "UnitFileState": "disabled"
+    }
+  },
+  "private_evidence": "/Users/rosenth/Library/Application Support/OLDAP/releases/20261208-production-candidate-fix",
+  "data_model_import_changes": false,
+  "jena_redis_updates": false,
+  "schedule_changes": false,
+  "home_changed": false,
+  "browser": {
+    "version": "0.1.63",
+    "firstPageRows": 48,
+    "lastPageRows": 2,
+    "pagesDisjoint": true,
+    "detailBackRestored": true,
+    "pageOneStable": true,
+    "noDoubleArrows": true,
+    "layouts": [
+      {
+        "viewport": 1440,
+        "width": 980,
+        "scroll": 980,
+        "buttons": [
+          {
+            "left": 654,
+            "right": 698,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "left": 706,
+            "right": 750,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "left": 754,
+            "right": 798,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "left": 802,
+            "right": 846,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "left": 870,
+            "right": 914,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "left": 922,
+            "right": 966,
+            "width": 44,
+            "height": 44
+          }
+        ]
+      },
+      {
+        "viewport": 390,
+        "width": 342,
+        "scroll": 342,
+        "buttons": [
+          {
+            "left": 24,
+            "right": 68,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "left": 95,
+            "right": 139,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "left": 141,
+            "right": 185,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "left": 187,
+            "right": 231,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "left": 251,
+            "right": 295,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "left": 322,
+            "right": 366,
+            "width": 44,
+            "height": 44
+          }
+        ]
+      },
+      {
+        "viewport": 320,
+        "width": 272,
+        "scroll": 272,
+        "buttons": [
+          {
+            "left": 24,
+            "right": 68,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "left": 60,
+            "right": 104,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "left": 106,
+            "right": 150,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "left": 152,
+            "right": 196,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "left": 216,
+            "right": 260,
+            "width": 44,
+            "height": 44
+          },
+          {
+            "left": 252,
+            "right": 296,
+            "width": 44,
+            "height": 44
+          }
+        ]
+      }
+    ],
+    "kimnetRows": 48,
+    "kimnetTotal": 971,
+    "kimnetPages": 21,
+    "kimnetLastPageRows": 11,
+    "filterCompleteMs": 1711.604792,
+    "tabs": [
+      "Alle 2115",
+      "Medien 1144",
+      "Gegenst\u00e4nde 971",
+      "Anl\u00e4sse 0"
+    ],
+    "errors": [],
+    "bad": [],
+    "scope": "Anonymous Production only; externalimagesblocked; no contentwrites"
+  },
+  "kimnet_api": {
+    "candidates": 971,
+    "returned": 971,
+    "unique": 971,
+    "count": 971,
+    "allCandidateIdsMatched": true,
+    "pages": [
+      {
+        "offset": 0,
+        "rows": 48,
+        "ms": 507.77449999999953
+      },
+      {
+        "offset": 48,
+        "rows": 48,
+        "ms": 480.7940000000017
+      },
+      {
+        "offset": 96,
+        "rows": 48,
+        "ms": 483.2119589999984
+      },
+      {
+        "offset": 144,
+        "rows": 48,
+        "ms": 480.27200000000084
+      },
+      {
+        "offset": 192,
+        "rows": 48,
+        "ms": 555.5551250000008
+      },
+      {
+        "offset": 240,
+        "rows": 48,
+        "ms": 506.1017090000005
+      },
+      {
+        "offset": 288,
+        "rows": 48,
+        "ms": 487.20895799999926
+      },
+      {
+        "offset": 336,
+        "rows": 48,
+        "ms": 497.31587500000023
+      },
+      {
+        "offset": 384,
+        "rows": 48,
+        "ms": 581.8462089999994
+      },
+      {
+        "offset": 432,
+        "rows": 48,
+        "ms": 612.9796249999999
+      },
+      {
+        "offset": 480,
+        "rows": 48,
+        "ms": 499.37245899999834
+      },
+      {
+        "offset": 528,
+        "rows": 48,
+        "ms": 501.03204200000255
+      },
+      {
+        "offset": 576,
+        "rows": 48,
+        "ms": 476.5190829999992
+      },
+      {
+        "offset": 624,
+        "rows": 48,
+        "ms": 597.6421250000021
+      },
+      {
+        "offset": 672,
+        "rows": 48,
+        "ms": 475.6369589999995
+      },
+      {
+        "offset": 720,
+        "rows": 48,
+        "ms": 496.92862500000047
+      },
+      {
+        "offset": 768,
+        "rows": 48,
+        "ms": 487.4986250000002
+      },
+      {
+        "offset": 816,
+        "rows": 48,
+        "ms": 489.85712499999863
+      },
+      {
+        "offset": 864,
+        "rows": 48,
+        "ms": 489.5982499999991
+      },
+      {
+        "offset": 912,
+        "rows": 48,
+        "ms": 484.5813339999986
+      },
+      {
+        "offset": 960,
+        "rows": 11,
+        "ms": 451.0761249999996
+      }
+    ],
+    "filterCompleteMs": 1711.604792,
+    "uiPages": 21,
+    "uiLastPageRows": 11,
+    "scope": "Anonymous Production browser TLS; read-only search with original source filter and structured dating; no data writes; images blocked",
+    "page_median_ms": 489.85712499999863,
+    "page_max_ms": 612.9796249999999
+  }
+}

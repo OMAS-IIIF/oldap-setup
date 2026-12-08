@@ -1,8 +1,10 @@
 # OLDAP Setup Context
 
-- Home candidate-query correction 2026-12-08: API/library 1.2.13 is active and verified; frontend 0.1.63 and six sibling containers remain unchanged. Guarded API-only selection: `releases/home-candidate-fix-20261208.json`. Browser and 1,200-IRI read-only Home checks pass; matching 1,200-object/date/permission scale acceptance uses a separate disposable fixture. Production remains 1.2.11/0.1.62. See `docs/home-candidate-fix-20261208.md`.
+- Production candidate-query correction 2026-12-08: API/library 1.2.13 and frontend 0.1.63 are active and verified. Exact Home-accepted image selection: `releases/production-candidate-fix-20261208.json`. Full 971-object KIMnet filter and all 21 API pages/count pass, alongside mobile/navigation and unchanged infrastructure/timer checks. See `docs/production-candidate-fix-20261208.md`.
 
-- Production archive paging attempt 2026-12-08 was rolled back: API/library 1.2.11 and frontend 0.1.62 remain active. Candidate 1.2.12/0.1.63 fails the 971-IRI KIMnet source-filter check; do not redeploy until fixed and verified at scale. Home was not changed by that attempt. Evidence: `docs/production-archive-paging-20261208.md`.
+- Home candidate-query correction 2026-12-08: API/library 1.2.13 is active and verified; frontend 0.1.63 and six sibling containers remain unchanged. Guarded API-only selection: `releases/home-candidate-fix-20261208.json`. Browser and 1,200-IRI read-only Home checks pass; matching 1,200-object/date/permission scale acceptance uses a separate disposable fixture. The later Production promotion is recorded separately above. See `docs/home-candidate-fix-20261208.md`.
+
+- Initial Production archive paging attempt 2026-12-08 was rolled back to API/library 1.2.11 and frontend 0.1.62. Candidate 1.2.12/0.1.63 failed the 971-IRI KIMnet source-filter check; it is superseded by the accepted 1.2.13 correction above. Home was not changed by that attempt. Evidence: `docs/production-archive-paging-20261208.md`.
 
 - Initial Home archive paging release 2026-12-08 verified API/library 1.2.12 and FasnachtsPage 0.1.63; use `releases/home-archive-paging-20261208.json`. Java/Redis/tools/harvesters and Production remain unchanged. Acceptance/rollback: `docs/home-archive-paging-20261208.md`.
 

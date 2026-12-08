@@ -1,3 +1,9 @@
+### Update 2026-12-08 17:18
+- Decisions: Promote Home-accepted API/library 1.2.13 and frontend 0.1.63 to Production after the class-selection correction; preserve all data/model/scheduler state.
+- Implementation: Guarded partial-image plan/apply replaces only API/identity/frontend; health, five retained sibling IDs/images, timer equality and final no-op plan pass. KIMnet browser filter completes in 1,711.6ms; all 971 distinct candidate resources and count verified across 21 API pages (median 489.9ms), with 1,144 media and final UI page of 11 rows. General paging/detail-back/mobile checks pass. See docs/production-candidate-fix-20261208.md.
+- Open: None for this promotion; future data/import or infrastructure changes remain separate work.
+- Risks/Assumptions: Read-only anonymous browser measurements exclude image delivery; three-run first-result median 8,314.7→514.6ms, supplements 8,315.4→1,583.9ms. Home and unrelated setup changes/current.json retained. KIMnet remains Sunday 05:45; existing disabled backup timer unchanged.
+
 ### Update 2026-12-08 17:11
 - Decisions: Deploy the class-selection correction to Home only; retain frontend, Jena, other consumers and all schedules. Production is not contacted.
 - Implementation: Accepted API/library 1.2.13 index 0e0cf1db15a8 activates through guarded API-only plan/apply; exactly API/identity replaced, six sibling IDs and timer states retained, health and final no-change plan pass. Browser paging/detail/mobile/KIMnet checks pass. A 1,200-IRI read-only request (five actual KIMnet IDs plus 1,195 missing IDs) returns the correct five rows/count; median 303.1ms. See docs/home-candidate-fix-20261208.md.

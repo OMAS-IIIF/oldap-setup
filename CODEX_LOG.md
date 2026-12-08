@@ -1,3 +1,9 @@
+### Update 2026-12-08 16:17
+- Decisions: Roll back the Production archive paging promotion after the large KIMnet source filter failed acceptance; retain Home unchanged.
+- Implementation: Candidate API/library 1.2.12 + frontend 0.1.63 improved first rows 8.811→0.887s, but the 971-IRI KIMnet request remained pending beyond 60s. Guarded rollback restores API/library 1.2.11 + frontend 0.1.62; all original image IDs, five sibling container IDs and timer properties verified, final plan unchanged. See docs/production-archive-paging-20261208.md.
+- Open: Fix and test large candidate queries locally before another promotion; successful first-page timings are not release acceptance.
+- Risks/Assumptions: No data/model/import changes or Jena restart. KIMnet Sunday 05:45 retained; unrelated setup work and current.json preserved.
+
 ### Update 2026-12-08 12:44
 - Decisions: Deploy archive paging only to Home, using accepted API/library 1.2.12 and frontend 0.1.63 digests; retain all other services and schedules.
 - Implementation: Image-only plan/apply/no-change replay pass. API/identity/frontend replaced; five other container IDs unchanged, Jena ready. Anonymous paging/filter/detail/mobile checks pass; Home median first rows 1.931→0.616s, external images blocked equally. See docs/home-archive-paging-20261208.md.

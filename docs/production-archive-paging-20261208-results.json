@@ -1,0 +1,251 @@
+{
+  "target": "production",
+  "status": "rolled_back",
+  "previous_images": {
+    "api": "lrosenth/oldap-api@sha256:32b335b630a82c0c97c0eb2708f9f31af77d6734b1304abe58e4f1374d7f0e2c",
+    "fasnacht": "lrosenth/fasnachts-page@sha256:76cb21effa83f050c5afe6b9c577756ec4cf7e7affcd43084d396f4546f1010f"
+  },
+  "timers": {
+    "oldap-kimnet.timer": {
+      "TimersCalendar": "{ OnCalendar=Sun *-*-* 05:45:00 Europe/Zurich ; next_elapse=Sun 2026-12-13 05:45:00 CET }",
+      "NextElapseUSecRealtime": "Sun 2026-12-13 05:45:00 CET",
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "waiting",
+      "UnitFileState": "enabled"
+    },
+    "oldap-kimnet.service": {
+      "LoadState": "loaded",
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "UnitFileState": "static"
+    },
+    "oldap-harvest.timer": {
+      "TimersCalendar": "{ OnCalendar=Sun *-*-* 05:00:00 Europe/Zurich ; next_elapse=Sun 2026-12-13 05:00:00 CET }",
+      "NextElapseUSecRealtime": "Sun 2026-12-13 05:00:00 CET",
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "SubState": "waiting",
+      "UnitFileState": "enabled"
+    },
+    "oldap-backup.timer": {
+      "TimersCalendar": "{ OnCalendar=*-*-* 03:15:00 ; next_elapse=(null) }",
+      "NextElapseUSecRealtime": "",
+      "LoadState": "loaded",
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "UnitFileState": "disabled"
+    }
+  },
+  "scope": {
+    "home_changed": false,
+    "imports_started": false,
+    "schedules_changed": false,
+    "model_changed": false,
+    "jena_service_changed": false
+  },
+  "evidence_bundle": "/Users/rosenth/Library/Application Support/OLDAP/releases/20261208-production-archive-paging",
+  "performance": {
+    "scope": "Three fresh anonymous browser contexts before/after on Production. Images blocked identically; timings exclude image delivery.",
+    "before": {
+      "ready": 8811.29999999702,
+      "complete": 8811.79999999702,
+      "images": 1008
+    },
+    "after": {
+      "ready": 886.6999999955297,
+      "complete": 8245.59999999404,
+      "images": 11
+    },
+    "counts_unchanged": true,
+    "tabs": [
+      "Alle 3219",
+      "Medien 1810",
+      "Gegenst\u00e4nde 1394",
+      "Anl\u00e4sse 15"
+    ],
+    "errors": []
+  },
+  "attempted_versions": {
+    "oldaplib": "1.2.12",
+    "api": "1.2.12",
+    "fasnacht": "0.1.63",
+    "jena": "1.2.9 (unchanged)",
+    "tools": "1.2.7 (unchanged)",
+    "harvesters": "0.1.21 (unchanged)"
+  },
+  "active_versions": {
+    "api": "1.2.11",
+    "oldaplib": "1.2.11",
+    "fasnacht": "0.1.62"
+  },
+  "attempted_images": {
+    "api": "lrosenth/oldap-api@sha256:78f287e0d27722e288b62d578f3611d82d84865d41dfc8a1858a3df389439c8f",
+    "fasnacht": "lrosenth/fasnachts-page@sha256:59f8d5ac1f4dadea31b1f6a98d023ba52626286cc0fec36a52c9de4b265a4338"
+  },
+  "active_images": {
+    "api": "lrosenth/oldap-api@sha256:32b335b630a82c0c97c0eb2708f9f31af77d6734b1304abe58e4f1374d7f0e2c",
+    "fasnacht": "lrosenth/fasnachts-page@sha256:76cb21effa83f050c5afe6b9c577756ec4cf7e7affcd43084d396f4546f1010f"
+  },
+  "rollback_deployment": {
+    "backup": "/opt/oldap/compose/routine-update-20261208T151603935087Z",
+    "plan": [
+      {
+        "component": "api",
+        "configuration_change": true,
+        "current": {
+          "oldap-api": "lrosenth/oldap-api@sha256:78f287e0d27722e288b62d578f3611d82d84865d41dfc8a1858a3df389439c8f",
+          "oldap-jena-identity": "lrosenth/oldap-api@sha256:78f287e0d27722e288b62d578f3611d82d84865d41dfc8a1858a3df389439c8f"
+        },
+        "group": "core",
+        "image": "lrosenth/oldap-api@sha256:32b335b630a82c0c97c0eb2708f9f31af77d6734b1304abe58e4f1374d7f0e2c",
+        "services": [
+          "oldap-api",
+          "oldap-jena-identity"
+        ],
+        "status": "installed"
+      },
+      {
+        "component": "fasnacht",
+        "configuration_change": true,
+        "current": {
+          "fasnachts-page": "lrosenth/fasnachts-page@sha256:59f8d5ac1f4dadea31b1f6a98d023ba52626286cc0fec36a52c9de4b265a4338"
+        },
+        "group": "core",
+        "image": "lrosenth/fasnachts-page@sha256:76cb21effa83f050c5afe6b9c577756ec4cf7e7affcd43084d396f4546f1010f",
+        "services": [
+          "fasnachts-page"
+        ],
+        "status": "installed"
+      }
+    ],
+    "restarted": [
+      "fasnachts-page",
+      "oldap-api",
+      "oldap-jena-identity"
+    ],
+    "status": "updated"
+  },
+  "rollback_verification": {
+    "versions": {
+      "api": "1.2.11",
+      "library": "1.2.11",
+      "health": {
+        "services": {
+          "jena": "reachable"
+        },
+        "status": "ok",
+        "version": "v1.2.11"
+      }
+    },
+    "all_original_image_references_restored": true,
+    "all_original_image_ids_restored": true,
+    "five_sibling_container_ids_unchanged": true,
+    "timer_properties_unchanged": true
+  },
+  "rollback_final_configuration_changes": 0,
+  "browser_failure": {
+    "version": "0.1.63",
+    "passed": false,
+    "passed_checks": [
+      "48-row unfiltered pages",
+      "page3/previous/page1/last30",
+      "disjoint pages",
+      "detail back restores page",
+      "mobile320/390/1440 navigation bounds and44px targets",
+      "no redundant first/last arrows"
+    ],
+    "failure": {
+      "filter": "Kimnet",
+      "candidate_count": 971,
+      "events": 0,
+      "timeout_seconds": 60,
+      "state": "Archiv wird geladen...",
+      "stalled_request": "POST /data/search/fasnacht/class/fasnacht:ArchiveObject",
+      "request_body_bytes": 46984,
+      "javascript_errors": [],
+      "observed_http_errors": []
+    },
+    "limitations": "Test closed browser at timeout, not evidence of eventual backend query duration."
+  },
+  "rollback_browser": {
+    "version": "0.1.62",
+    "kimnetRows": 971,
+    "tabs": [
+      "Alle 2115",
+      "Medien 1144",
+      "Gegenst\u00e4nde 971",
+      "Anl\u00e4sse 0"
+    ],
+    "errors": [],
+    "bad": [],
+    "scope": "Anonymous Production only; externalimagesblocked; no contentwrites"
+  },
+  "candidate_application_deployment": {
+    "backup": "/opt/oldap/compose/routine-update-20261208T151017421056Z",
+    "plan": [
+      {
+        "component": "api",
+        "configuration_change": true,
+        "current": {
+          "oldap-api": "lrosenth/oldap-api@sha256:32b335b630a82c0c97c0eb2708f9f31af77d6734b1304abe58e4f1374d7f0e2c",
+          "oldap-jena-identity": "lrosenth/oldap-api@sha256:32b335b630a82c0c97c0eb2708f9f31af77d6734b1304abe58e4f1374d7f0e2c"
+        },
+        "group": "core",
+        "image": "lrosenth/oldap-api@sha256:78f287e0d27722e288b62d578f3611d82d84865d41dfc8a1858a3df389439c8f",
+        "services": [
+          "oldap-api",
+          "oldap-jena-identity"
+        ],
+        "status": "installed"
+      },
+      {
+        "component": "fasnacht",
+        "configuration_change": true,
+        "current": {
+          "fasnachts-page": "lrosenth/fasnachts-page@sha256:76cb21effa83f050c5afe6b9c577756ec4cf7e7affcd43084d396f4546f1010f"
+        },
+        "group": "core",
+        "image": "lrosenth/fasnachts-page@sha256:59f8d5ac1f4dadea31b1f6a98d023ba52626286cc0fec36a52c9de4b265a4338",
+        "services": [
+          "fasnachts-page"
+        ],
+        "status": "installed"
+      }
+    ],
+    "restarted": [
+      "fasnachts-page",
+      "oldap-api",
+      "oldap-jena-identity"
+    ],
+    "status": "updated"
+  },
+  "candidate_verification": {
+    "versions": {
+      "api": "1.2.12",
+      "library": "1.2.12",
+      "health": {
+        "services": {
+          "jena": "reachable"
+        },
+        "status": "ok",
+        "version": "v1.2.12"
+      }
+    },
+    "changed_containers": [
+      "fasnachts-page",
+      "oldap-api",
+      "compose-oldap-jena-identity-1"
+    ],
+    "unchanged_containers": [
+      "compose-oldap-jena-1",
+      "oldap-app",
+      "compose-salsah-2-1",
+      "caddy",
+      "redis"
+    ],
+    "timer_state_unchanged": true,
+    "running_container_set_unchanged": true
+  },
+  "candidate_final_configuration_changes": 0
+}

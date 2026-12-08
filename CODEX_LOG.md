@@ -1,3 +1,9 @@
+### Update 2026-12-08 12:44
+- Decisions: Deploy archive paging only to Home, using accepted API/library 1.2.12 and frontend 0.1.63 digests; retain all other services and schedules.
+- Implementation: Image-only plan/apply/no-change replay pass. API/identity/frontend replaced; five other container IDs unchanged, Jena ready. Anonymous paging/filter/detail/mobile checks pass; Home median first rows 1.931→0.616s, external images blocked equally. See docs/home-archive-paging-20261208.md.
+- Open: User Home acceptance; Production promotion remains a separate request.
+- Risks/Assumptions: No model/data/import/timer changes or Production access. Exact rollback retained; unrelated setup work and current.json preserved.
+
 ### Update 2026-12-08 01:27
 - Decisions: Complete Home-accepted Production promotion and guarded KIMnet metadata reconciliation; retain existing schedules.
 - Implementation: Accepted API/lib 1.2.11, tools 1.2.7, harvester 0.1.21 and frontend 0.1.62 verified; Java/Redis unchanged. Minimal model delta backed up. Reconciled 971 parents/1,144 images with complete public readback and nine browser checks; timer restored Sunday 05:45. See docs/production-kimnet-deployment-20261208.md.

@@ -1,0 +1,126 @@
+{
+  "target": "home",
+  "status": "deployed-and-verified",
+  "versions": {
+    "oldaplib": "1.2.12",
+    "api": "1.2.12",
+    "fasnacht": "0.1.63",
+    "jena": "1.2.9 (unchanged)",
+    "tools": "1.2.7 (unchanged)",
+    "harvesters": "0.1.21 (unchanged)"
+  },
+  "images": {
+    "api": "lrosenth/oldap-api@sha256:78f287e0d27722e288b62d578f3611d82d84865d41dfc8a1858a3df389439c8f",
+    "fasnacht": "lrosenth/fasnachts-page@sha256:59f8d5ac1f4dadea31b1f6a98d023ba52626286cc0fec36a52c9de4b265a4338"
+  },
+  "previous_images": {
+    "api": "lrosenth/oldap-api@sha256:32b335b630a82c0c97c0eb2708f9f31af77d6734b1304abe58e4f1374d7f0e2c",
+    "fasnacht": "lrosenth/fasnachts-page@sha256:76cb21effa83f050c5afe6b9c577756ec4cf7e7affcd43084d396f4546f1010f"
+  },
+  "application_deployment": {
+    "backup": "/opt/oldap/compose/routine-update-20261208T114246030989Z",
+    "plan": [
+      {
+        "component": "api",
+        "configuration_change": true,
+        "current": {
+          "oldap-api": "lrosenth/oldap-api@sha256:32b335b630a82c0c97c0eb2708f9f31af77d6734b1304abe58e4f1374d7f0e2c",
+          "oldap-jena-identity": "lrosenth/oldap-api@sha256:32b335b630a82c0c97c0eb2708f9f31af77d6734b1304abe58e4f1374d7f0e2c"
+        },
+        "group": "core",
+        "image": "lrosenth/oldap-api@sha256:78f287e0d27722e288b62d578f3611d82d84865d41dfc8a1858a3df389439c8f",
+        "services": [
+          "oldap-api",
+          "oldap-jena-identity"
+        ],
+        "status": "installed"
+      },
+      {
+        "component": "fasnacht",
+        "configuration_change": true,
+        "current": {
+          "fasnachts-page": "lrosenth/fasnachts-page@sha256:76cb21effa83f050c5afe6b9c577756ec4cf7e7affcd43084d396f4546f1010f"
+        },
+        "group": "core",
+        "image": "lrosenth/fasnachts-page@sha256:59f8d5ac1f4dadea31b1f6a98d023ba52626286cc0fec36a52c9de4b265a4338",
+        "services": [
+          "fasnachts-page"
+        ],
+        "status": "installed"
+      }
+    ],
+    "restarted": [
+      "fasnachts-page",
+      "oldap-api",
+      "oldap-jena-identity"
+    ],
+    "status": "updated"
+  },
+  "verification": {
+    "versions": {
+      "api": "1.2.12",
+      "library": "1.2.12",
+      "health": {
+        "status": "ok"
+      },
+      "jena": "ready"
+    },
+    "changed_containers": [
+      "fasnachts-page",
+      "oldap-api",
+      "compose-oldap-jena-identity-1"
+    ],
+    "unchanged_containers": [
+      "compose-oldap-jena-1",
+      "oldap-app",
+      "compose-salsah-2-1",
+      "caddy",
+      "redis"
+    ],
+    "timer_state_unchanged": true,
+    "running_container_set_unchanged": true
+  },
+  "final_configuration_changes": 0,
+  "scope": {
+    "production_contacted": false,
+    "production_changed": false,
+    "imports_started": false,
+    "schedules_changed": false,
+    "model_changed": false,
+    "jena_service_changed": false
+  },
+  "evidence_bundle": "/Users/rosenth/Library/Application Support/OLDAP/releases/20261208-home-archive-paging",
+  "browser": {
+    "version": "0.1.63",
+    "firstPageRows": 48,
+    "lastPageRows": 43,
+    "pagesDisjoint": true,
+    "detailBackRestored": true,
+    "pageOneStable": true,
+    "noDoubleArrows": true,
+    "kimnetRows": 5,
+    "tabs": [
+      "Alle 12",
+      "Medien 7",
+      "Gegenst\u00e4nde 5",
+      "Anl\u00e4sse 0"
+    ],
+    "errors": [],
+    "bad": [],
+    "navigation_widths": [
+      1440,
+      390,
+      320
+    ],
+    "minimum_touch_target_px": 44
+  },
+  "performance": {
+    "scope": "Read-only Home before/after; three fresh browser contexts each; external images blocked identically. Same 427 objects, 15 events and 673 media. No Production calls.",
+    "before_first_results_median_ms": 1930.5,
+    "after_first_results_median_ms": 615.8999999985099,
+    "after_supplements_median_ms": 1517.2000000029802,
+    "before_image_requests": 62,
+    "after_image_requests": 8,
+    "counts_unchanged": true
+  }
+}

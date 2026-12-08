@@ -1,5 +1,7 @@
 # OLDAP Setup Context
 
+- Home archive paging release 2026-12-08: API/library 1.2.12 and FasnachtsPage 0.1.63 are active and verified; use `releases/home-archive-paging-20261208.json`. Java/Redis/tools/harvesters and Production remain unchanged. Acceptance/rollback: `docs/home-archive-paging-20261208.md`.
+
 - Production KIMnet release 2026-12-08 is verified, including original-cohort metadata reconciliation and restored Sunday 05:45 timer. Use releases/production-kimnet-20261208.json; see docs/production-kimnet-deployment-20261208.md.
 
 - Home KIMnet release 2026-12-07: API/library 1.2.11, tools 1.2.7, harvester 0.1.21 and frontend 0.1.62 active; optional classification model minimum verified, no imports/schedules enabled. Production unchanged. See docs/home-kimnet-20261207.md.

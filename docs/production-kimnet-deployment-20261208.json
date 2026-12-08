@@ -1,0 +1,101 @@
+{
+  "target": "production",
+  "verified_at": "2026-12-07T23:36:00.091207+00:00",
+  "status": "deployment-and-minimum-model-update-verified",
+  "images": {
+    "api": "lrosenth/oldap-api@sha256:32b335b630a82c0c97c0eb2708f9f31af77d6734b1304abe58e4f1374d7f0e2c",
+    "tools": "lrosenth/oldap-tools@sha256:eb7e00e554862d60e53399a170477a2b219a3885b5cd0ce2710d8327fe28a394",
+    "harvesters": "lrosenth/oldap-harvesters@sha256:986cb8a46e1136417fd4b06a57f823c91f206569e6904eb3c91effb1acc71d6c",
+    "harvesters_ocr": "lrosenth/oldap-harvesters@sha256:33c54ce86b815fe9d464b521fdb718f293eca008c6fc2213a240b32c9da10659",
+    "fasnacht": "lrosenth/fasnachts-page@sha256:76cb21effa83f050c5afe6b9c577756ec4cf7e7affcd43084d396f4546f1010f"
+  },
+  "versions": {
+    "api": "1.2.11",
+    "api_oldaplib": "1.2.11",
+    "tools": "1.2.7",
+    "harvesters": "0.1.21",
+    "fasnachts_page": "0.1.62",
+    "java_jena_retained": "1.2.9"
+  },
+  "tools_state": "Exact accepted image pulled and offline package versions verified; no persistent tools service or selector created.",
+  "runner": {
+    "status": "updated",
+    "old_sha256": "668fda6360acff25f9bb94696f5e46600627639ca60cede05200eec9b21bb1a4",
+    "runner_sha256": "bb9f34ed354299f0efc244fa4aa1b09db2ed1323cdc7fa23a5bad5d55e46add6",
+    "backup": "/opt/oldap/compose/kimnet-runner-update-xx7aplm9"
+  },
+  "model": {
+    "minCount": 0,
+    "maxCount": 1,
+    "taxonomy_preserved": true,
+    "replay_operations": 0,
+    "only_semantic_change": "ArchiveObject dcterms:type minCount 1 -> 0"
+  },
+  "model_backup": {
+    "path": "/opt/oldap/compose/kimnet-release-20261208-021/model-before.zip",
+    "sha256": "4d98fa3ff2b7d25bd36d52b6aa2a35e6283032c56cbedebd9027c27f370a5b43",
+    "zip_integrity_valid": true,
+    "before_after_snapshots": "/opt/oldap/compose/kimnet-release-20261208-021/model-{before,after}.json",
+    "rollback_caution": "Raising minCount back to one requires checking/reconciling any subsequently created or updated unclassified objects; no automatic full-model restore."
+  },
+  "rollback": {
+    "routine_images": "/opt/oldap/compose/routine-update-20261207T233308539395Z",
+    "kimnet_pin": "/opt/oldap/compose/kimnet-pin-update-kn6mdfgj",
+    "host_runner": "/opt/oldap/compose/kimnet-runner-update-xx7aplm9"
+  },
+  "verification": {
+    "jena_redis_containers_unchanged": true,
+    "api_health": {
+      "api": "1.2.11",
+      "library": "1.2.11",
+      "jena": "ready",
+      "api_http": 200,
+      "mutation_gate_present": false,
+      "recovery_barrier_present": false
+    },
+    "routine_plan": "no-op for all five selections; tools not-installed as persistent service by design",
+    "kimnet_pin_plan": "old_image equals new_image",
+    "unit_file_hashes_unchanged": true
+  },
+  "timer_at_handoff": {
+    "prior_active": true,
+    "prior_enabled": true,
+    "active": false,
+    "enabled": true,
+    "resume_owner": "root agent after metadata reconciliation"
+  },
+  "scope": "No harvesting or metadata reconciliation executed. Exactly one ArchiveObject/dcterms:type minCount1->0 model mutation; backup, full semantic readback, preserved maxCount1/taxonomy and zero-operation replay verified. No production timer resumed.",
+  "final_acceptance": {
+    "metadata_reconciliation": "../../oldap-harvesters/docs/kimnet-production-reconciliation-20261208.json",
+    "updated_parents": 971,
+    "updated_images": 1144,
+    "structured_datings": 195,
+    "conflicts": 0,
+    "public_readbacks": 2115,
+    "replay_remaining_changes": 0,
+    "browser_views": 9,
+    "timer": {
+      "target": "production",
+      "timer_restored": true,
+      "schedule": "Sunday05:45Europe/Zurich",
+      "persistent": false,
+      "service_not_started": true,
+      "timer_state": {
+        "NextElapseUSecRealtime": "Sun 2026-12-13 05:45:00 CET",
+        "LastTriggerUSec": "",
+        "ActiveState": "active",
+        "UnitFileState": "enabled"
+      },
+      "unit_unchanged": true,
+      "mutation_gate_present": false,
+      "recovery_barrier_present": false
+    },
+    "api_health": {
+      "services": {
+        "jena": "reachable"
+      },
+      "status": "ok",
+      "version": "v1.2.11"
+    }
+  }
+}

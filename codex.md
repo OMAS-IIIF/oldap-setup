@@ -1,5 +1,7 @@
 # OLDAP Setup Context
 
+- Production KIMnet release 2026-12-08 is verified, including original-cohort metadata reconciliation and restored Sunday 05:45 timer. Use releases/production-kimnet-20261208.json; see docs/production-kimnet-deployment-20261208.md.
+
 - Home KIMnet release 2026-12-07: API/library 1.2.11, tools 1.2.7, harvester 0.1.21 and frontend 0.1.62 active; optional classification model minimum verified, no imports/schedules enabled. Production unchanged. See docs/home-kimnet-20261207.md.
 
 KIMnet installation uses `scripts/kimnet/` and `docs/kimnet.md`: immutable standard image, existing Jena/policy/credentials, explicit source/Agent references, shared write coordination and source-owned email runner. Installation is inactive; default runs are metadata previews. Unscheduled Home does not acquire new batch infrastructure and rejects writes without a shared lock/mount. Imports and timers require separate activation.

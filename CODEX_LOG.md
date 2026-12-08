@@ -1,3 +1,9 @@
+### Update 2026-12-08 01:27
+- Decisions: Complete Home-accepted Production promotion and guarded KIMnet metadata reconciliation; retain existing schedules.
+- Implementation: Accepted API/lib 1.2.11, tools 1.2.7, harvester 0.1.21 and frontend 0.1.62 verified; Java/Redis unchanged. Minimal model delta backed up. Reconciled 971 parents/1,144 images with complete public readback and nine browser checks; timer restored Sunday 05:45. See docs/production-kimnet-deployment-20261208.md.
+- Open: Normal scheduled-run monitoring; no extra harvest started.
+- Risks/Assumptions: Retain exact image/model backups and resource history; unrelated pending setup changes remain unstaged.
+
 ### Update 2026-12-07 23:49
 - Decisions: Deploy the coordinated KIMnet release exclusively to Home; Production/current release selection unchanged.
 - Implementation: API/library 1.2.11, tools 1.2.7, harvester 0.1.21 and frontend 0.1.62 published and verified on Home. Minimal model delta backed up and checked; private KIMnet pin/runner updated with interruption recovery. Final plan has zero changes; public UI and API health pass. See docs/home-kimnet-20261207.md and its receipt.

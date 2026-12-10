@@ -1,3 +1,9 @@
+### Update 2026-12-11 00:37
+- Decisions: Promote the five Home-accepted grouped archive image digests to Production; update the private KIMnet pin using its existing coordinator.
+- Implementation: Replaced API/identity/frontend and updated standard/OCR jobs and on-demand tools. Final image plans and timer restoration verified. All four complete public IRI sets matched independent reads, including 971 unfiltered KIMnet entries. See docs/production-archive-media-20261211.md.
+- Open: None for this release.
+- Risks/Assumptions: Production tools is available by digest. A rollback must restore the routine selections and the separate private KIMnet pin.
+
 ### Update 2026-12-11 00:23
 - Decisions: Activate the grouped archive and catalogue-image release on Home using five registry digest pins and the verified previous Home selection.
 - Implementation: Replaced API, identity and frontend. Updated tools and batch selectors. Verified health, final no-change plan and anonymous archive queries across 8 and 16 pages. See docs/home-archive-media-20261211.md.

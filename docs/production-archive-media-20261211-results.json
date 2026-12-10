@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-11",
+  "scope": "Production deployment of Home-accepted application images",
+  "images": {
+    "api": "lrosenth/oldap-api@sha256:190bd7c5e80646e8cb9d9fcf6d3eb55680e6733061e0ae61a13a40f8e3f8d672",
+    "tools": "lrosenth/oldap-tools@sha256:27c5f5c5b5a07a9342fc44c9173d781c0ac2f70146503e8716b53e9cb8ad86e7",
+    "harvesters": "lrosenth/oldap-harvesters@sha256:0b7e4f6412b18417a28228a0016f8e3305b57a04e6a63dbb03e3d9ba0f0b17f7",
+    "harvesters_ocr": "lrosenth/oldap-harvesters@sha256:62335b14fd8f3c6bc2a9541e04b92f03c76af6a51d4fcb79cffdda8248382488",
+    "fasnacht": "lrosenth/fasnachts-page@sha256:7f51bf4705384311a298299c1bd6b855b2e97ade40bac522cb556a0000d3f922"
+  },
+  "rollback_images": {
+    "api": "lrosenth/oldap-api@sha256:0e0cf1db15a8dea2f440b48f64989133c39daa9c03dafbf8a710ec24bc8f5271",
+    "tools": "lrosenth/oldap-tools@sha256:eb7e00e554862d60e53399a170477a2b219a3885b5cd0ce2710d8327fe28a394",
+    "harvesters": "lrosenth/oldap-harvesters@sha256:986cb8a46e1136417fd4b06a57f823c91f206569e6904eb3c91effb1acc71d6c",
+    "harvesters_ocr": "lrosenth/oldap-harvesters@sha256:33c54ce86b815fe9d464b521fdb718f293eca008c6fc2213a240b32c9da10659",
+    "fasnacht": "lrosenth/fasnachts-page@sha256:59f8d5ac1f4dadea31b1f6a98d023ba52626286cc0fec36a52c9de4b265a4338"
+  },
+  "versions": {
+    "frontend": "0.1.64",
+    "api": "1.2.14",
+    "library": "1.2.14",
+    "tools": "1.2.8",
+    "standard_and_ocr_harvesters": "0.1.22"
+  },
+  "host": {
+    "versions": {
+      "api": "1.2.14",
+      "library": "1.2.14",
+      "health": {
+        "services": {
+          "jena": "reachable"
+        },
+        "status": "ok",
+        "version": "v1.2.14"
+      }
+    },
+    "routine_post_plan": "no configuration changes; tools image available on demand",
+    "tools_versions": "1.2.8 with oldaplib 1.2.14",
+    "restarted": [
+      "compose-oldap-jena-identity-1",
+      "fasnachts-page",
+      "oldap-api"
+    ],
+    "retained": [
+      "caddy",
+      "compose-oldap-jena-1",
+      "compose-salsah-2-1",
+      "oldap-app",
+      "redis"
+    ],
+    "routine_backup": "/opt/oldap/compose/routine-update-20261210T233601653059Z",
+    "kimnet_backup": "/opt/oldap/compose/kimnet-pin-update-jdzs8ybe",
+    "kimnet_effective_pin": "lrosenth/oldap-harvesters@sha256:0b7e4f6412b18417a28228a0016f8e3305b57a04e6a63dbb03e3d9ba0f0b17f7",
+    "timers_after": {
+      "oldap-kimnet.timer": {
+        "TimersCalendar": "{ OnCalendar=Sun *-*-* 05:45:00 Europe/Zurich ; next_elapse=Sun 2026-12-13 05:45:00 CET }",
+        "NextElapseUSecRealtime": "Sun 2026-12-13 05:45:00 CET",
+        "LastTriggerUSec": "",
+        "Persistent": "no",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "waiting",
+        "UnitFileState": "enabled"
+      },
+      "oldap-kimnet.service": {
+        "LoadState": "loaded",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "UnitFileState": "static"
+      },
+      "oldap-harvest.timer": {
+        "TimersCalendar": "{ OnCalendar=Sun *-*-* 05:00:00 Europe/Zurich ; next_elapse=Sun 2026-12-13 05:00:00 CET }",
+        "NextElapseUSecRealtime": "Sun 2026-12-13 05:00:00 CET",
+        "LastTriggerUSec": "Sun 2026-12-06 05:00:02 CET",
+        "Persistent": "yes",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "waiting",
+        "UnitFileState": "enabled"
+      },
+      "oldap-backup.timer": {
+        "TimersCalendar": "{ OnCalendar=*-*-* 03:15:00 ; next_elapse=(null) }",
+        "NextElapseUSecRealtime": "",
+        "LastTriggerUSec": "",
+        "Persistent": "yes",
+        "LoadState": "loaded",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "UnitFileState": "disabled"
+      },
+      "oldap-jena-backup.timer": {
+        "TimersCalendar": "{ OnCalendar=*-*-* 03:15:00 Europe/Zurich ; next_elapse=Fri 2026-12-11 03:15:00 CET }",
+        "NextElapseUSecRealtime": "Fri 2026-12-11 03:15:00 CET",
+        "LastTriggerUSec": "Thu 2026-12-10 03:15:01 CET",
+        "Persistent": "no",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "waiting",
+        "UnitFileState": "enabled"
+      },
+      "oldap-harvest.service": {
+        "LoadState": "loaded",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "UnitFileState": "static"
+      }
+    },
+    "all_timer_states_match_before": true,
+    "https_archive_status": 200
+  },
+  "catalogue_route": {
+    "request": "OPTIONS",
+    "http": 200,
+    "allow": [
+      "OPTIONS",
+      "POST"
+    ]
+  },
+  "browser": {
+    "scope": "anonymous production archive",
+    "default": {
+      "unique_results": 1322,
+      "pages": 28
+    },
+    "all": {
+      "unique_results": 1695,
+      "pages": 36
+    },
+    "kimnet_default": {
+      "unique_results": 950,
+      "pages": 20
+    },
+    "kimnet_all": {
+      "unique_results": 971,
+      "pages": 21
+    },
+    "all_four_iri_sets_match_independent_reads": true,
+    "first_cards_ms": 2658,
+    "median_page_ms_range": [
+      230,
+      249
+    ],
+    "repeated_search_requests_on_paging": 0,
+    "mackiswil_opened_page": 204,
+    "golden_book_digital_assets": 255,
+    "javascript_errors": 0
+  }
+}

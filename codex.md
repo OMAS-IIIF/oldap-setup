@@ -1,5 +1,7 @@
 # OLDAP Setup Context
 
+- Production grouped archive release 2026-12-11: FasnachtsPage 0.1.64, API/library 1.2.14, tools 1.2.8 and harvesters 0.1.22 are verified, including KIMnet and its weekly schedule. See [Production acceptance and rollback](docs/production-archive-media-20261211.md).
+
 - Home grouped archive release 2026-12-11: FasnachtsPage 0.1.64, API/library 1.2.14, tools 1.2.8 and harvesters 0.1.22 are verified. See [Home acceptance and rollback](docs/home-archive-media-20261211.md).
 
 - Production candidate-query correction 2026-12-08: API/library 1.2.13 and frontend 0.1.63 are active and verified. Exact Home-accepted image selection: `releases/production-candidate-fix-20261208.json`. Full 971-object KIMnet filter and all 21 API pages/count pass, alongside mobile/navigation and unchanged infrastructure/timer checks. See `docs/production-candidate-fix-20261208.md`.

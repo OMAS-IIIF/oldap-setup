@@ -1,3 +1,9 @@
+### Update 2026-12-11 00:23
+- Decisions: Activate the grouped archive and catalogue-image release on Home using five registry digest pins and the verified previous Home selection.
+- Implementation: Replaced API, identity and frontend. Updated tools and batch selectors. Verified health, final no-change plan and anonymous archive queries across 8 and 16 pages. See docs/home-archive-media-20261211.md.
+- Open: Home Docker/root filesystem has 1.4 GiB free after activation.
+- Risks/Assumptions: Dataset storage is separate. Existing batch schedules and running sibling container identities were preserved.
+
 ### Update 2026-12-08 17:18
 - Decisions: Promote Home-accepted API/library 1.2.13 and frontend 0.1.63 to Production after the class-selection correction; preserve all data/model/scheduler state.
 - Implementation: Guarded partial-image plan/apply replaces only API/identity/frontend; health, five retained sibling IDs/images, timer equality and final no-op plan pass. KIMnet browser filter completes in 1,711.6ms; all 971 distinct candidate resources and count verified across 21 API pages (median 489.9ms), with 1,144 media and final UI page of 11 rows. General paging/detail-back/mobile checks pass. See docs/production-candidate-fix-20261208.md.

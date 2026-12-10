@@ -1,5 +1,7 @@
 # OLDAP Setup Context
 
+- Home grouped archive release 2026-12-11: FasnachtsPage 0.1.64, API/library 1.2.14, tools 1.2.8 and harvesters 0.1.22 are verified. See [Home acceptance and rollback](docs/home-archive-media-20261211.md).
+
 - Production candidate-query correction 2026-12-08: API/library 1.2.13 and frontend 0.1.63 are active and verified. Exact Home-accepted image selection: `releases/production-candidate-fix-20261208.json`. Full 971-object KIMnet filter and all 21 API pages/count pass, alongside mobile/navigation and unchanged infrastructure/timer checks. See `docs/production-candidate-fix-20261208.md`.
 
 - Home candidate-query correction 2026-12-08: API/library 1.2.13 is active and verified; frontend 0.1.63 and six sibling containers remain unchanged. Guarded API-only selection: `releases/home-candidate-fix-20261208.json`. Browser and 1,200-IRI read-only Home checks pass; matching 1,200-object/date/permission scale acceptance uses a separate disposable fixture. The later Production promotion is recorded separately above. See `docs/home-candidate-fix-20261208.md`.

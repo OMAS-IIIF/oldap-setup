@@ -1,0 +1,9 @@
+# Europeana provider and harvester release, 2026-12-11
+
+Home and Production now have a public `fasnacht:Organisation` named Europeana at the existing `fasnacht:EuropeanaProvider` IRI. Before creation, 286 media in each database referenced the missing organisation. The scoped graph comparison found all of their triples unchanged. The anonymous detail showed “Europeana” and the contributor filter returned those same 286 distinct media on each system.
+
+Both environments select [harvesters 0.1.23](../releases/europeana-provider-20261211.json) for standard and OCR jobs. The separate KIMnet overlays use the standard digest. Home retains preview-only operation and the Production schedule is active. Each image passed 280 tests. A native Home OCR comparison reproduced the previous 171-byte result, SHA-256 `8aa9da63dfd9749e1164ca511518c18fb966fb31754798cdb199218f8101ede2`. The final routine plans showed zero changes. API and Jena health, running container identities and timer states matched the pre-deployment snapshots.
+
+## Rollback
+
+Use the [previous routine pins](../releases/europeana-provider-20261211-rollback.json) and the established plan/apply workflow for the target. For each private KIMnet overlay, use its environment-specific previous pin and backup paths recorded in the [verification receipt](europeana-provider-20261211-results.json). Home previously used 0.1.21 for the preview overlay, and Production used 0.1.22. For the Production overlay hold the nonpersistent KIMnet timer, apply the [guarded private pin update](kimnet.md#updating-an-installed-image), verify its final plan and restore the timer. For Home follow the [preview installation procedure](home-kimnet-20261207.md). The public organisation can remain in place across an image rollback. Private graph snapshots cover the resource and its existing inbound media and are retained separately.

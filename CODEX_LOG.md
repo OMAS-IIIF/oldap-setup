@@ -1,3 +1,9 @@
+### Update 2026-12-11 01:11
+- Decisions: Create the missing Europeana organisation at its referenced IRI and deploy harvester 0.1.23 on Home before Production.
+- Implementation: Verified anonymous detail and all 286 contributor matches on each host. Updated routine standard/OCR and private KIMnet pins, with unchanged runtime containers and schedules. See docs/europeana-provider-20261211.md.
+- Open: None for this release.
+- Risks/Assumptions: Home and Production have distinct previous KIMnet pins. Use each host's recorded rollback evidence.
+
 ### Update 2026-12-11 00:37
 - Decisions: Promote the five Home-accepted grouped archive image digests to Production; update the private KIMnet pin using its existing coordinator.
 - Implementation: Replaced API/identity/frontend and updated standard/OCR jobs and on-demand tools. Final image plans and timer restoration verified. All four complete public IRI sets matched independent reads, including 971 unfiltered KIMnet entries. See docs/production-archive-media-20261211.md.

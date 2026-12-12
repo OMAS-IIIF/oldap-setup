@@ -1,0 +1,54 @@
+{
+  "version": "0.1.65",
+  "revision": "0c862d51f700cbf63cd65b72eaa1765078ea3625",
+  "previous_image": "lrosenth/fasnachts-page@sha256:7f51bf4705384311a298299c1bd6b855b2e97ade40bac522cb556a0000d3f922",
+  "image": "lrosenth/fasnachts-page@sha256:4dc5f1d44dc4f2bb45d6ed72647136dbc3a558ea476cc4bb20526bea42c82d2d",
+  "backup": "/opt/oldap/compose/routine-update-20261212T230445568389Z",
+  "restarted": [
+    "fasnachts-page"
+  ],
+  "unchanged_containers": [
+    "caddy",
+    "compose-oldap-jena-1",
+    "compose-oldap-jena-identity-1",
+    "compose-salsah-2-1",
+    "oldap-api",
+    "oldap-app",
+    "redis"
+  ],
+  "match_schedules": true,
+  "unchanged_api": {
+    "api": "1.2.14",
+    "library": "1.2.14",
+    "health": {
+      "services": {
+        "jena": "reachable"
+      },
+      "status": "ok",
+      "version": "v1.2.14"
+    }
+  },
+  "http": {
+    "https://fasnacht.digital/archive": 200,
+    "https://fasnacht.digital/admin/archiv": 200,
+    "https://api.oldap.org/health": 200
+  },
+  "final_plan": {
+    "plan": [
+      {
+        "component": "fasnacht",
+        "configuration_change": false,
+        "current": {
+          "fasnachts-page": "lrosenth/fasnachts-page@sha256:4dc5f1d44dc4f2bb45d6ed72647136dbc3a558ea476cc4bb20526bea42c82d2d"
+        },
+        "group": "core",
+        "image": "lrosenth/fasnachts-page@sha256:4dc5f1d44dc4f2bb45d6ed72647136dbc3a558ea476cc4bb20526bea42c82d2d",
+        "services": [
+          "fasnachts-page"
+        ],
+        "status": "installed"
+      }
+    ],
+    "status": "preview"
+  }
+}

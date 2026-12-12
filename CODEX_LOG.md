@@ -1,3 +1,9 @@
+### Update 2026-12-13 00:06
+- Decisions: Deploy only FasnachtsPage 0.1.65 to Production after the scheduled backup.
+- Implementation: Verified the running OCI version and revision, unchanged sibling containers and schedules, public endpoints and a no-change final plan. See docs/production-fasnacht-0.1.65.md.
+- Open: None for this image deployment.
+- Risks/Assumptions: The previous frontend digest is recorded as a scoped rollback selector.
+
 ### Update 2026-12-11 01:11
 - Decisions: Create the missing Europeana organisation at its referenced IRI and deploy harvester 0.1.23 on Home before Production.
 - Implementation: Verified anonymous detail and all 286 contributor matches on each host. Updated routine standard/OCR and private KIMnet pins, with unchanged runtime containers and schedules. See docs/europeana-provider-20261211.md.

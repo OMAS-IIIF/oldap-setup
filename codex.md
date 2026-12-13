@@ -1,8 +1,8 @@
 # OLDAP Setup Context
 
-- Production runs FasnachtsPage 0.1.65 for private archive drafts. See [verification and rollback](docs/production-fasnacht-0.1.65.md).
+- Production runs FasnachtsPage 0.1.66 and harvesters 0.1.24 for KIMnet priority. See [verification and rollback](docs/production-kimnet-priority-20261214.md).
 
-- Europeana provider and harvester 0.1.23 are active on Home and Production. See [verification and rollback](docs/europeana-provider-20261211.md).
+- Home retains harvester 0.1.23. The Europeana provider is active on both hosts. See [verification and rollback](docs/europeana-provider-20261211.md).
 
 - Production grouped archive release 2026-12-11: FasnachtsPage 0.1.64, API/library 1.2.14, tools 1.2.8 and harvesters 0.1.22 are verified, including KIMnet and its weekly schedule. See [Production acceptance and rollback](docs/production-archive-media-20261211.md).
 

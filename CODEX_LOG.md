@@ -1,3 +1,9 @@
+### Update 2026-12-14 00:36
+- Decisions: Deploy KIMnet priority to Production with scoped image pins.
+- Implementation: Activated FasnachtsPage 0.1.66 and harvester 0.1.24, verified OCR parity, unchanged schedules, healthy services and the exact 54 suppressed copies.
+- Open: Verify the next scheduled run on December 20. No import was triggered.
+- Risks/Assumptions: Previous selections and rollback instructions are in oldap-setup/docs/production-kimnet-priority-20261214.md.
+
 ### Update 2026-12-13 00:06
 - Decisions: Deploy only FasnachtsPage 0.1.65 to Production after the scheduled backup.
 - Implementation: Verified the running OCI version and revision, unchanged sibling containers and schedules, public endpoints and a no-change final plan. See docs/production-fasnacht-0.1.65.md.

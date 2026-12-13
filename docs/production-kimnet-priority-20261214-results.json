@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-14",
+  "environment": "production",
+  "selected": {
+    "fasnacht": "lrosenth/fasnachts-page@sha256:0114d3a7d241ae0a925aaefc690781274983629b287e9ce7966cf653c45fd096",
+    "harvesters": "lrosenth/oldap-harvesters@sha256:c5cae62b08c56c61162f35239bc96a4adf0ea520db9eea3f6dd25b1ab4aff76f",
+    "harvesters_ocr": "lrosenth/oldap-harvesters@sha256:0b1c9c789c68ab281385cc4fd13727f34cbdc395a0e05f0d5b50b0796ec4ff24"
+  },
+  "versions": {
+    "fasnacht": "0.1.66",
+    "harvesters": "0.1.24",
+    "harvesters_ocr": "0.1.24"
+  },
+  "frontend_revision": "d7f2deee263ac89ca9ba442f793ccc631cecfe43",
+  "restarted": [
+    "fasnachts-page"
+  ],
+  "unchanged": [
+    "caddy",
+    "compose-oldap-jena-1",
+    "compose-oldap-jena-identity-1",
+    "compose-salsah-2-1",
+    "oldap-api",
+    "oldap-app",
+    "redis"
+  ],
+  "unchanged_schedules": true,
+  "routine_backup": "/opt/oldap/compose/routine-update-20261213T233521085155Z",
+  "kimnet_backup": "/opt/oldap/compose/kimnet-pin-update-an69rdok",
+  "kimnet": "lrosenth/oldap-harvesters@sha256:c5cae62b08c56c61162f35239bc96a4adf0ea520db9eea3f6dd25b1ab4aff76f",
+  "native_ocr": {
+    "image": "lrosenth/oldap-harvesters@sha256:0b1c9c789c68ab281385cc4fd13727f34cbdc395a0e05f0d5b50b0796ec4ff24",
+    "model_sha256": "542970897c3d4d4283e536d3270d86a91708ea2bff9b2bed97a1d5c7f6a569fe",
+    "output_sha256": "8aa9da63dfd9749e1164ca511518c18fb966fb31754798cdb199218f8101ede2",
+    "bytes": 171
+  },
+  "http": {
+    "https://fasnacht.digital/archive": 200,
+    "https://fasnacht.digital/admin/archiv": 200,
+    "https://api.oldap.org/health": 200
+  },
+  "api": {
+    "api": "1.2.14",
+    "library": "1.2.14",
+    "health": {
+      "services": {
+        "jena": "reachable"
+      },
+      "status": "ok",
+      "version": "v1.2.14"
+    }
+  },
+  "browser_counts": {
+    "standard": {
+      "before": 1451,
+      "after": 1397
+    },
+    "all": {
+      "before": 1825,
+      "after": 1771
+    },
+    "europeana": {
+      "before": 286,
+      "after": 286
+    }
+  },
+  "exact_identity_comparison": true,
+  "reviewed_pairs_sha256": "e9f2cf0066d8455f216a1498a5253f6fddcbea518b50b2d95e3420db27b3a1cd",
+  "final_plan": {
+    "plan": [
+      {
+        "component": "fasnacht",
+        "configuration_change": false,
+        "current": {
+          "fasnachts-page": "lrosenth/fasnachts-page@sha256:0114d3a7d241ae0a925aaefc690781274983629b287e9ce7966cf653c45fd096"
+        },
+        "group": "core",
+        "image": "lrosenth/fasnachts-page@sha256:0114d3a7d241ae0a925aaefc690781274983629b287e9ce7966cf653c45fd096",
+        "services": [
+          "fasnachts-page"
+        ],
+        "status": "installed"
+      },
+      {
+        "component": "harvesters",
+        "configuration_change": false,
+        "current": {
+          "oldap-harvesters": "lrosenth/oldap-harvesters@sha256:c5cae62b08c56c61162f35239bc96a4adf0ea520db9eea3f6dd25b1ab4aff76f"
+        },
+        "group": "harvesters",
+        "image": "lrosenth/oldap-harvesters@sha256:c5cae62b08c56c61162f35239bc96a4adf0ea520db9eea3f6dd25b1ab4aff76f",
+        "services": [
+          "oldap-harvesters"
+        ],
+        "status": "installed"
+      },
+      {
+        "component": "harvesters_ocr",
+        "configuration_change": false,
+        "current": {
+          "oldap-harvesters": "lrosenth/oldap-harvesters@sha256:0b1c9c789c68ab281385cc4fd13727f34cbdc395a0e05f0d5b50b0796ec4ff24"
+        },
+        "group": "harvesters_ocr",
+        "image": "lrosenth/oldap-harvesters@sha256:0b1c9c789c68ab281385cc4fd13727f34cbdc395a0e05f0d5b50b0796ec4ff24",
+        "services": [
+          "oldap-harvesters"
+        ],
+        "status": "installed"
+      }
+    ],
+    "status": "preview"
+  }
+}

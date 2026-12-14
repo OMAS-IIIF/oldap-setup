@@ -1,3 +1,9 @@
+### Update 2026-12-14 22:32
+- Decisions: Promote the Home-accepted application and media images to Production.
+- Implementation: Verified the four media services and API, identity and both frontend digests. Recorded production-only pins and rollback details.
+- Open: Monitor media host /var free space (1.1 GB).
+- Risks/Assumptions: Final plan unchanged. Health, public browser and route checks passed. No authenticated edits, imports or schedule changes.
+
 ### Update 2026-12-14 21:40
 - Decisions: Activate the coordinated release on Home only.
 - Implementation: Verified mediahelper and three workers, API/identity, both frontends, routine harvester pins and the private preview overlay. Documented rollback.

@@ -1,6 +1,6 @@
 # OLDAP Setup Context
 
-- Production runs FasnachtsPage 0.1.66 and harvesters 0.1.24 for KIMnet priority. See [verification and rollback](docs/production-kimnet-priority-20261214.md).
+- Production runs API 1.2.15, FasnachtsPage 0.1.67, oldap-app 0.2.13, mediahelper 0.2.18 and harvesters 0.1.24. See [verification and rollback](docs/production-session-20261214.md).
 
 - Home runs API 1.2.15, FasnachtsPage 0.1.67, oldap-app 0.2.13, mediahelper 0.2.18 and harvesters 0.1.24. See [Home verification and rollback](docs/home-session-20261214.md). The Europeana provider is active on both hosts. See [verification and rollback](docs/europeana-provider-20261211.md).
 

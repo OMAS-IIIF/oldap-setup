@@ -1,0 +1,18 @@
+# Explicit installation only. Keep the policy read-only and counters outside the image.
+services:
+  oldap-api:
+    environment:
+      OLDAP_STATISTICS_CONFIG: /etc/oldap/statistics/sites.json
+    volumes:
+      - type: bind
+        source: ./page-statistics
+        target: /etc/oldap/statistics
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: /srv/storage/oldap-data/page-statistics
+        target: /var/lib/oldap/statistics
+        bind: {create_host_path: false}
+  fasnachts-page:
+    environment:
+      PUBLIC_STATISTICS_SITE: fasnacht

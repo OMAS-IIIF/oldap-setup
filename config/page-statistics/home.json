@@ -1,0 +1,31 @@
+{
+  "database": "/var/lib/oldap/statistics/views.sqlite3",
+  "timezone": "Europe/Zurich",
+  "sites": {
+    "fasnacht": {
+      "project": "https://fasnacht.digital",
+      "origins": [
+        "https://fasnacht.home.org"
+      ],
+      "pages": [
+        "landing",
+        "archive",
+        "archive-detail",
+        "stories",
+        "story",
+        "participate"
+      ],
+      "referrers": [
+        "google.ch",
+        "google.com",
+        "google.de",
+        "bing.com",
+        "duckduckgo.com",
+        "instagram.com",
+        "facebook.com",
+        "linkedin.com",
+        "basel.com"
+      ]
+    }
+  }
+}

@@ -1,3 +1,9 @@
+### Update 2026-12-15 00:16
+- Decisions: Prepare an explicit statistics overlay separate from routine image changes.
+- Implementation: Added isolated site policies, persistent storage mapping, scoped rollback pins and deployment checks. 22 offline setup tests passed.
+- Open: Publish accepted images, verify registry pins and plan Home before activation. Production promotion is separate.
+- Risks/Assumptions: No host changes. Country data requires a separate MMDB and verified proxy configuration.
+
 ### Update 2026-12-14 22:32
 - Decisions: Promote the Home-accepted application and media images to Production.
 - Implementation: Verified the four media services and API, identity and both frontend digests. Recorded production-only pins and rollback details.

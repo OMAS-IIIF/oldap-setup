@@ -1,3 +1,9 @@
+### Update 2026-12-14 21:40
+- Decisions: Activate the coordinated release on Home only.
+- Implementation: Verified mediahelper and three workers, API/identity, both frontends, routine harvester pins and the private preview overlay. Documented rollback.
+- Open: Production promotion remains separate.
+- Risks/Assumptions: Final plan clean. Jena and Redis unchanged. HTTP and anonymous browser smoke checks passed.
+
 ### Update 2026-12-14 21:26
 - Decisions: Use scoped Home image selections and retain independent rollback pins.
 - Implementation: Prepared API 1.2.15, FasnachtsPage 0.1.67, oldap-app 0.2.13, harvesters 0.1.24 and unchanged tools 1.2.8. Verified the installed preview pin separately.

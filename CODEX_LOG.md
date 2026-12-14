@@ -1,3 +1,9 @@
+### Update 2026-12-15 00:39
+- Decisions: Enable production page counts and local DB-IP Country Lite lookup.
+- Implementation: Applied verified API/identity and frontend pins plus explicit storage and site policy. Confirmed two landing checks (VPN unknown, external CH), unchanged infrastructure and a clean final plan.
+- Open: Refresh the MMDB manually and recheck the peer after network changes.
+- Risks/Assumptions: IP-based country estimates may be unknown. No named production login used.
+
 ### Update 2026-12-15 00:27
 - Decisions: Publish versioned images and enable page statistics on Home only.
 - Implementation: Applied scoped image pins and the separate Home policy. Verified two persistent views, unchanged infrastructure and a clean final plan.

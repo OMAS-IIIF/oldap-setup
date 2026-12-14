@@ -28,5 +28,9 @@
         "basel.com"
       ]
     }
-  }
+  },
+  "country_database": "/etc/oldap/statistics/Country.mmdb",
+  "trusted_proxies": [
+    "172.18.0.7/32"
+  ]
 }

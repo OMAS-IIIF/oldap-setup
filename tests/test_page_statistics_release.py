@@ -21,6 +21,12 @@ class StatisticsRelease(unittest.TestCase):
                 config = json.loads((ROOT / f"config/page-statistics/{host}.json").read_text())
                 self.assertEqual(config["database"], "/var/lib/oldap/statistics/views.sqlite3")
                 self.assertEqual(config["timezone"], "Europe/Zurich")
+                if host == "production":
+                    self.assertEqual(config["country_database"], "/etc/oldap/statistics/Country.mmdb")
+                    self.assertEqual(config["trusted_proxies"], ["172.18.0.7/32"])
+                else:
+                    self.assertNotIn("country_database", config)
+                    self.assertNotIn("trusted_proxies", config)
                 site = config["sites"]["fasnacht"]
                 self.assertEqual(site["origins"], origins)
                 self.assertEqual(site["project"], "https://fasnacht.digital")

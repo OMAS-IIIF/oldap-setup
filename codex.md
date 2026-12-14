@@ -1,8 +1,8 @@
 # OLDAP Setup Context
 
-- [Page statistics](docs/page-statistics-20261215.md) require an explicit per-host policy, persistent storage and a separate Compose overlay. Collection is enabled on Home only.
+- [Page statistics](docs/page-statistics-20261215.md) require an explicit per-host policy, persistent storage and a separate Compose overlay. Home counts views. [Production](docs/production-statistics-20261215.md) also resolves countries locally.
 
-- Production runs API 1.2.15, FasnachtsPage 0.1.67, oldap-app 0.2.13, mediahelper 0.2.18 and harvesters 0.1.24. See [verification and rollback](docs/production-session-20261214.md).
+- Production runs API 1.2.16, FasnachtsPage 0.1.69, oldap-app 0.2.13, mediahelper 0.2.18 and harvesters 0.1.24. See [verification and rollback](docs/production-statistics-20261215.md).
 
 - Home runs API 1.2.16, FasnachtsPage 0.1.68, oldap-app 0.2.13, mediahelper 0.2.18 and harvesters 0.1.24. See [Home verification and rollback](docs/page-statistics-20261215.md). The Europeana provider is active on both hosts. See [verification and rollback](docs/europeana-provider-20261211.md).
 

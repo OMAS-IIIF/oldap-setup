@@ -1,3 +1,9 @@
+### Update 2026-12-15 00:27
+- Decisions: Publish versioned images and enable page statistics on Home only.
+- Implementation: Applied scoped image pins and the separate Home policy. Verified two persistent views, unchanged infrastructure and a clean final plan.
+- Open: Production promotion is separate.
+- Risks/Assumptions: Country unknown without MMDB. Authenticated reporting verified with local fixtures only.
+
 ### Update 2026-12-15 00:16
 - Decisions: Prepare an explicit statistics overlay separate from routine image changes.
 - Implementation: Added isolated site policies, persistent storage mapping, scoped rollback pins and deployment checks. 22 offline setup tests passed.

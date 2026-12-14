@@ -28,3 +28,11 @@ If activation fails, restore the private pre-overlay selector with locks held an
 - API commit `d7d222a`. Each architecture passed 119 installed-image tests including both host policies, dependency checks and isolated Jena 1.2.9 transaction, network and restart checks. The complete service manifest matched. Both architectures resolved identical dependency lists, including maxminddb 3.3.0. The build resolved nine other dependency updates compared with 1.2.15. See deps-15 and deps-16 in the local release directory.
 - Frontend commit `f7dd4c5`. Local tag `lrosenth/fasnachts-page:local-0.1.68-f7dd4c5bdd31`, local index `sha256:ec7eefaac587da71a1bebace9ef519029d443e5edafe261921d58391eaca7bac`. Both architectures served all seven smoke-test routes. Chromium checked collection, permissions, reporting, export and disabled operation against the ARM64 container with intercepted API responses.
 - 22 setup tests passed, including Compose resolution on an isolated fixture. No live deployment plan, server changes or registry publication performed.
+
+## Home deployment, 2026-12-15
+
+Published both versioned multi-platform images, verified AMD64 and ARM64 manifests and retained latest. [Home digest pins](../releases/home-statistics-20261215.json) replaced only API, identity and FasnachtsPage. The final image plan showed no changes. Jena, Redis, Caddy and SALSAH retained their IDs. The installed Home policy matches the frontend origin and uses the private persistent statistics directory. No GeoIP database is configured.
+
+Two intentional browser views (landing, stories) produced one direct and one internal count. Query change, login and denied admin navigation added no views. Anonymous report access returned HTTP 401. The two counts survived an API-only restart. API 1.2.16 reports Jena reachable. Authenticated dashboard and CSV were tested locally with fixtures only.
+
+Private pre-overlay selector backup: /opt/oldap/compose/statistics-backup-3dsbzyaa/.env. Routine image backup: /opt/oldap/compose/routine-update-20261214T232558540506Z. Before restoring selectors check for subsequent deployment changes. Use the Home rollback pins above and preserve accumulated data. Production remains unchanged.

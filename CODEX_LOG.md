@@ -1,3 +1,9 @@
+### Update 2026-12-14 21:26
+- Decisions: Use scoped Home image selections and retain independent rollback pins.
+- Implementation: Prepared API 1.2.15, FasnachtsPage 0.1.67, oldap-app 0.2.13, harvesters 0.1.24 and unchanged tools 1.2.8. Verified the installed preview pin separately.
+- Open: Activate after mediahelper acceptance.
+- Risks/Assumptions: Plan verified against installed images. Offline Home OCR output matched the 171-byte reference. No imports or schedules.
+
 ### Update 2026-12-14 00:36
 - Decisions: Deploy KIMnet priority to Production with scoped image pins.
 - Implementation: Activated FasnachtsPage 0.1.66 and harvester 0.1.24, verified OCR parity, unchanged schedules, healthy services and the exact 54 suppressed copies.

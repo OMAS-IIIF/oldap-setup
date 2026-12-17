@@ -255,6 +255,8 @@ def apply(root, images):
                 raise ValueError('Required installed maintenance lock is missing: ' + str(p))
             stream = stack.enter_context(p.open('r+'))
             fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if (Path(LOCK_PATHS[1]).parent / 'maintenance').exists():
+            raise ValueError('Recovery maintenance is active; finish service maintenance first.')
         env_text = (root / '.env').read_bytes().decode('utf-8')
         selected = selections(root, environment(env_text))
         inputs = {p: p.read_bytes() for files in selected.values() for p in files}

@@ -130,6 +130,7 @@
         - tasks/jena-home-stop.yml
         - tasks/jena-home-quiesce.yml
         - tasks/jena-home-start.yml
+        - tasks/jena-home-reopen.yml
         - scripts/check-snapshot-mounts.py
         - scripts/snapshot-images.py
         - scripts/hold-production-cutover-lock.py

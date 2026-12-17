@@ -1,0 +1,5 @@
+---
+# Compatibility entry point restricted to home; both layouts share one workflow.
+- import_playbook: oldap-jena-release.yml
+  vars:
+    jena_release_group: oldap_home

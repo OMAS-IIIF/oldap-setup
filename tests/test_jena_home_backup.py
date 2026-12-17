@@ -13,17 +13,20 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class HomeBackupRecoveryTests(unittest.TestCase):
-    def recovery(self, failure='', console=False, native=False):
+    def recovery(self, failure='', console=False, native=False, closed=False):
         """Run actual recovery tasks with fake Docker and injected command failure."""
         play = yaml.safe_load((ROOT / 'oldap-jena-home-backup.yml').read_text())[0]
         tasks = yaml.safe_load((ROOT / 'tasks/jena-home-start.yml').read_text())
-        for task in tasks:
+        reopen = yaml.safe_load((ROOT / 'tasks/jena-home-reopen.yml').read_text())
+        for task in tasks + reopen:
             task.pop('delegate_to', None)
             task.pop('args', None)  # Production Compose directory is not used locally.
             if 'retries' in task:
                 task.update(retries=1, delay=0)
         with tempfile.TemporaryDirectory() as temporary:
             directory = Path(temporary)
+            (directory / 'tasks').mkdir()
+            (directory / 'tasks/jena-home-reopen.yml').write_text(yaml.safe_dump(reopen))
             log = directory / 'commands.jsonl'
             docker = directory / 'docker'
             docker.write_text(f'#!{sys.executable}\n' + '''import json, os, sys
@@ -43,6 +46,7 @@ if (failure == 'native' and any('8040' in a for a in args) or
             fixture = [{'hosts': 'localhost', 'gather_facts': False,
                         'vars': {'ansible_python_interpreter': sys.executable,
                                  'media_writers': play['vars']['media_writers'],
+                                 'jena_keep_ingress_closed': closed,
                                  'api_running': {'stdout_lines': ['compose-jena-console-1'] if console else []},
                                  **({'jena_admin_ready_key': 'test-only'} if native else {})},
                         'environment': {'PATH': str(directory) + ':' + os.environ['PATH'],
@@ -63,6 +67,14 @@ if (failure == 'native' and any('8040' in a for a in args) or
         self.assertTrue(all('--force-recreate' in c for c in commands if c[0] == 'compose'))
         self.assertEqual(commands[4], ['start', 'caddy'])
         self.assertEqual(commands[-1], ['start', 'oldap-media-caddy'])
+
+    def test_service_update_can_verify_consumers_with_ingress_closed(self):
+        result, commands = self.recovery(closed=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual([c[-1] for c in commands if c[0] == 'compose'],
+                         ['oldap-jena-identity', 'oldap-api'])
+        self.assertNotIn(['start', 'caddy'], commands)
+        self.assertNotIn(['start', 'oldap-media-caddy'], commands)
 
     def test_failed_recovery_never_reopens_ingress(self):
         for failure in ('storage', 'backend', 'identity', 'api'):
@@ -135,6 +147,7 @@ class BackupCompletionOrderingTests(unittest.TestCase):
 
                 fixture = [{'hosts': 'localhost', 'gather_facts': False,
                             'vars': {'ansible_python_interpreter': sys.executable,
+                                     'snapshot_api_host': 'api.home.org',
                                      'home_media_precopy': precopy, 'home_snapshot_publish': True},
                             'tasks': [substitute(task) for task in tasks[start:]]}]
                 path = directory / 'play.yml'

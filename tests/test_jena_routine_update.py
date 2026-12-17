@@ -66,6 +66,13 @@ class UpdateTests(unittest.TestCase):
         for service in services:
             self.images[service] = current[service]['image']
 
+    def test_paused_recovery_refuses_application_update(self):
+        (self.root / 'maintenance').touch()
+        with self.assertRaisesRegex(ValueError, 'maintenance is active'):
+            self.apply({'api': IMAGE})
+        self.assertEqual(self.calls, [])
+        self.assertEqual((self.root / '.env').read_text(), self.env)
+
     def apply(self, images):
         with patch.object(routine, 'LOCK_PATHS', self.locks), patch.object(routine, 'compose', self.compose), \
              patch.object(routine, 'command', self.command), patch.object(routine, 'container', self.container), \

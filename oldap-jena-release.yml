@@ -1,0 +1,215 @@
+---
+# Shared two-phase release for the installed home and production layouts. No initialization, migrations or credential changes.
+- name: Plan or deploy a complete Jena release
+  hosts: '{{ jena_release_group | default("oldap") }}'
+  become: true
+  gather_facts: false
+  vars:
+    oldap_release_apply: false
+    production_release: '{{ inventory_hostname in groups["oldap_prod"] }}'
+    release_api_host: '{{ "dhlab-oldap.dhlab.unibas.ch" if production_release | bool else "api.home.org" }}'
+    media_host: '{{ "dhlab-iii.dhlab.unibas.ch" if production_release | bool else "media.home.org" }}'
+    media_writers: [oldap-mediahelper, oldap-ingest-worker, oldap-export-worker, oldap-mobile-media-worker]
+    mobile_stop_signal: SIGTERM
+    compose_dir: /opt/oldap/compose
+    service_root: '{{ "/srv/storage/oldap-jena-production-20261108" if production_release | bool else "/srv/storage/oldap-jena-home-20261102" }}'
+    service_manifest: '{{ lookup("file", jena_service_manifest) | from_json }}'
+    service_target: '{{ service_root }}/releases/service-{{ service_manifest.files["build.json"] }}'
+  tasks:
+    - name: Require explicit release inputs and plan/apply mode
+      ansible.builtin.assert:
+        that:
+          - ansible_host == release_api_host
+          - ansible_play_hosts_all | length == 1
+          - not ansible_check_mode
+          - jena_service_source is defined
+          - jena_service_manifest is defined
+          - oldap_release_file is defined
+    - name: Verify the complete local service artifact before contacting runtime state
+      ansible.builtin.command:
+        argv: [python3, '{{ playbook_dir }}/scripts/update-jena-service.py', verify, --release, '{{ jena_service_source }}', --manifest, '{{ service_manifest | to_json }}']
+      delegate_to: localhost
+      become: false
+      changed_when: false
+    - name: Require the unscheduled home maintenance boundary
+      ansible.builtin.stat:
+        path: '{{ item }}'
+      loop:
+        - /srv/storage/oldap-data/job-locks
+        - /etc/systemd/system/oldap-jena-backup.service
+        - /etc/systemd/system/oldap-backup.service
+        - /etc/systemd/system/oldap-harvest.service
+        - /opt/oldap/compose/harvest-schedule-compose.yml
+      register: scheduled
+      when: not (production_release | bool)
+    - name: Refuse scheduled installations until coordinated job locking is supported
+      ansible.builtin.assert:
+        that: not item.stat.exists
+        fail_msg: This full-service workflow supports unscheduled home only; use the scheduled maintenance workflow for other installations.
+      loop: '{{ scheduled.results | default([]) }}'
+      loop_control: {label: '{{ item.item }}'}
+      when: not (production_release | bool)
+    - name: Require the installed production backup and harvester lock
+      when: production_release | bool
+      ansible.builtin.stat:
+        path: /srv/storage/oldap-data/job-locks/maintenance.lock
+      register: production_lock
+    - name: Reject missing or redirected production coordination
+      when: production_release | bool
+      ansible.builtin.assert:
+        that:
+          - production_lock.stat.isreg | default(false)
+          - not (production_lock.stat.islnk | default(false))
+    - name: Show the read-only service plan
+      ansible.builtin.script:
+        cmd: >-
+          scripts/update-jena-service.py plan --release {{ service_target | quote }}
+          --manifest {{ service_manifest | to_json | quote }}
+        executable: /usr/bin/python3
+      register: service_plan
+      changed_when: false
+    - ansible.builtin.debug:
+        msg: '{{ service_plan.stdout | trim | from_json }}'
+    - name: Show the read-only application plan
+      ansible.builtin.script:
+        cmd: 'scripts/update-jena-applications.py --images {{ lookup("file", oldap_release_file) | from_json | to_json | quote }}'
+        executable: /usr/bin/python3
+      register: image_plan
+      changed_when: false
+    - ansible.builtin.debug:
+        msg: '{{ image_plan.stdout | trim | from_json }}'
+    - name: Update the service only when explicitly applying a different release
+      when:
+        - oldap_release_apply | bool
+        - (service_plan.stdout | trim | from_json).status != 'unchanged'
+      block:
+        - name: Inventory both hosts before maintenance
+          ansible.builtin.command: docker ps --format '{{ "{{.Names}}" }}'
+          register: api_running
+          changed_when: false
+        - name: Inventory media writers
+          ansible.builtin.command: docker ps --format '{{ "{{.Names}}" }}'
+          delegate_to: '{{ media_host }}'
+          register: media_running
+          changed_when: false
+        - name: Refuse unknown writers or an incomplete installed stack
+          ansible.builtin.assert:
+            that:
+              - api_running.stdout_lines | difference(['compose-salsah-2-1', 'compose-jena-console-1']) | sort == ['oldap-api', 'compose-oldap-jena-1', 'compose-oldap-jena-identity-1', 'redis', 'caddy', 'fasnachts-page', 'oldap-app'] | sort
+              - media_running.stdout_lines | sort == (media_writers + ['oldap-imageserver', 'oldap-media-caddy']) | sort
+        - name: Inspect the immutable target directory
+          ansible.builtin.stat: {path: '{{ service_target }}'}
+          register: target_stat
+        - name: Stage a new artifact without overwriting an existing release
+          ansible.builtin.copy:
+            src: '{{ jena_service_source }}/'
+            dest: '{{ service_target }}/'
+            owner: '1000'
+            group: '1000'
+            mode: preserve
+            directory_mode: '0755'
+          when: not target_stat.stat.exists
+        - name: Verify the remote artifact before interrupting users
+          ansible.builtin.script:
+            cmd: 'scripts/update-jena-service.py verify --release {{ service_target | quote }} --manifest {{ service_manifest | to_json | quote }}'
+            executable: /usr/bin/python3
+          changed_when: false
+        - name: Allocate a private rollback receipt
+          ansible.builtin.tempfile:
+            state: directory
+            path: '{{ compose_dir }}'
+            prefix: service-update-
+          register: receipt_parent
+        - name: Hold production backup and harvester coordination before maintenance
+          when: production_release | bool
+          ansible.builtin.include_tasks: tasks/jena-service-production-lock.yml
+        - name: Reserve exclusive recovery maintenance
+          ansible.builtin.script:
+            cmd: scripts/update-jena-service.py claim
+            executable: /usr/bin/python3
+        - name: Switch with rollback while ingress stays closed
+          block:
+            - name: Drain both hosts using the existing maintenance sequence
+              ansible.builtin.include_tasks: tasks/jena-home-stop.yml
+            - ansible.builtin.set_fact:
+                service_drained: true
+            - name: Select only the verified service mount and retain previous environment
+              ansible.builtin.script:
+                cmd: >-
+                  scripts/update-jena-service.py switch --release {{ service_target | quote }}
+                  --manifest {{ service_manifest | to_json | quote }}
+                  --receipt {{ (receipt_parent.path ~ '/selection') | quote }}
+                executable: /usr/bin/python3
+            - name: Recreate the namespace owner against the existing dataset
+              ansible.builtin.command: docker compose up -d --no-deps --force-recreate oldap-jena
+              args: {chdir: '{{ compose_dir }}'}
+              no_log: true
+            - name: Recreate and verify consumers without reopening ingress
+              ansible.builtin.include_tasks: tasks/jena-home-start.yml
+              vars:
+                jena_keep_ingress_closed: true
+            - name: Verify API and backend readiness before reopening ingress
+              ansible.builtin.command:
+                argv: [docker, exec, oldap-api, python, -c, 'from urllib.request import urlopen; assert urlopen("http://127.0.0.1:3031/health", timeout=10).read().strip()==b"ready"; assert urlopen("http://127.0.0.1:8000/status", timeout=10).status==200']
+              changed_when: false
+            - name: Verify that the running owner uses the selected release
+              ansible.builtin.script:
+                cmd: 'scripts/update-jena-service.py plan --release {{ service_target | quote }} --manifest {{ service_manifest | to_json | quote }}'
+                executable: /usr/bin/python3
+              changed_when: false
+          rescue:
+            - name: Keep partial drain failures closed for operator recovery
+              ansible.builtin.assert:
+                that: service_drained | default(false) | bool
+                fail_msg: Drain failed before a verified clean stop. Maintenance remains active; inspect both hosts before reopening. No service selection rollback is required.
+            - name: Stop possibly started consumers before rollback
+              ansible.builtin.command:
+                argv: '{{ ["docker", "stop", "--timeout", "90", "oldap-api", "compose-oldap-jena-identity-1"] + (["compose-jena-console-1"] if "compose-jena-console-1" in api_running.stdout_lines else []) }}'
+            - name: Stop the namespace owner without killing compaction
+              ansible.builtin.command: docker stop --timeout -1 compose-oldap-jena-1
+            - name: Inspect whether selection preparation completed
+              ansible.builtin.stat: {path: '{{ receipt_parent.path }}/selection/after.env'}
+              register: rollback_selection
+            - name: Restore the exact previous environment with concurrent-edit protection
+              ansible.builtin.script:
+                cmd: 'scripts/update-jena-service.py rollback --receipt {{ (receipt_parent.path ~ "/selection") | quote }}'
+                executable: /usr/bin/python3
+              when: rollback_selection.stat.exists
+            - name: Recreate the previous namespace owner
+              ansible.builtin.command: docker compose up -d --no-deps --force-recreate oldap-jena
+              args: {chdir: '{{ compose_dir }}'}
+              no_log: true
+            - name: Verify previous consumers before reopening
+              ansible.builtin.include_tasks: tasks/jena-home-start.yml
+              vars:
+                jena_keep_ingress_closed: true
+            - name: Verify previous API readiness before reopening
+              ansible.builtin.command:
+                argv: [docker, exec, oldap-api, python, -c, 'from urllib.request import urlopen; assert urlopen("http://127.0.0.1:8000/status", timeout=10).status==200']
+              changed_when: false
+            - name: Reopen only after successful service rollback
+              ansible.builtin.include_tasks: tasks/jena-home-reopen.yml
+            - name: Release production coordination after verified rollback
+              when: production_release | bool
+              ansible.builtin.command:
+                argv: [systemctl, stop, '{{ service_lock_unit }}']
+            - ansible.builtin.fail:
+                msg: 'Service activation failed; previous service restored. Application images were not changed. Private receipt: {{ receipt_parent.path }}'
+        - name: Reopen ingress after successful service activation
+          ansible.builtin.include_tasks: tasks/jena-home-reopen.yml
+        - name: Release production coordination after successful service activation
+          when: production_release | bool
+          ansible.builtin.command:
+            argv: [systemctl, stop, '{{ service_lock_unit }}']
+        - ansible.builtin.debug:
+            msg: 'Service activated. Previous selection retained in {{ receipt_parent.path }}/selection; data/configuration unchanged.'
+    - name: Apply the application release using the existing rollback boundary
+      when: oldap_release_apply | bool
+      ansible.builtin.script:
+        cmd: 'scripts/update-jena-applications.py --images {{ lookup("file", oldap_release_file) | from_json | to_json | quote }} --apply'
+        executable: /usr/bin/python3
+      register: images_applied
+      changed_when: '"\"status\": \"updated\"" in images_applied.stdout'
+    - ansible.builtin.debug:
+        msg: '{{ images_applied.stdout | trim | from_json }}'
+      when: oldap_release_apply | bool

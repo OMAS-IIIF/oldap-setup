@@ -71,11 +71,12 @@ test-deployment-config:
 	python3 -m unittest tests/test_production_auth_config.py
 
 # Routine Jena updates use published immutable images, never sibling HEAD guesses.
-RELEASE_FILE ?= $(CURDIR)/releases/current.json
+# Home has its own verified versions. An explicit RELEASE_FILE still takes priority.
+RELEASE_FILE ?= $(CURDIR)/releases/$(if $(filter %-home,$@),current-home,current).json
 ANSIBLE_BECOME_ARGS ?= --ask-become-pass
 LEGACY_RELEASE_OVERRIDES = $(foreach var,API_VERSION APP_VERSION TOOLS_VERSION HARVESTERS_VERSION FASNACHTS_VERSION SALSAH_VERSION,$(if $(filter command,$(origin $(var))),$(var)))
-.PHONY: plan-home plan-vm show-release
-show-release:
+.PHONY: plan-home plan-vm show-release show-release-home
+show-release show-release-home:
 	@python3 -m json.tool "$(RELEASE_FILE)"
 plan-home plan-vm deploy-home deploy-vm:
 	@test -z "$(strip $(LEGACY_RELEASE_OVERRIDES))" || { echo "Use RELEASE_FILE instead of version overrides: $(strip $(LEGACY_RELEASE_OVERRIDES))" >&2; exit 2; }
@@ -203,3 +204,21 @@ database-sync-prepare:
 database-sync-local:
 	@test "$(CONFIRM)" = local -a "$(QUIESCED)" = yes -a -n "$(DATABASE_SYNC_BUNDLE)" || { echo 'Requires CONFIRM=local QUIESCED=yes and DATABASE_SYNC_BUNDLE'; exit 2; }
 	python3 scripts/sync-database.py reset-local --bundle "$(DATABASE_SYNC_BUNDLE)" --confirm local --quiesced
+
+# Full home/production release: verified service first, then the existing image-only updater.
+.PHONY: plan-release-home deploy-release-home plan-release-vm deploy-release-vm
+# Target-specific defaults leave image-only deployment and build targets unchanged.
+# Override any path on the make command line when preparing the next release.
+plan-release-home deploy-release-home plan-release-vm deploy-release-vm: JENA_SERVICE_MANIFEST = $(CURDIR)/releases/jena-service-1.2.9.json
+plan-release-home deploy-release-home plan-release-vm deploy-release-vm: JENA_SERVICE_RELEASE = $(HOME)/Library/Application Support/OLDAP/releases/20261207-$(if $(filter %-home,$@),home,production)-stack/jena-service
+plan-release-home deploy-release-home plan-release-vm deploy-release-vm:
+	@test -z "$(strip $(LEGACY_RELEASE_OVERRIDES))" || { echo 'Use RELEASE_FILE instead of legacy version overrides'; exit 2; }
+	@test -n "$(JENA_SERVICE_RELEASE)" -a -d "$(JENA_SERVICE_RELEASE)"
+	@test -n "$(JENA_SERVICE_MANIFEST)" -a -f "$(JENA_SERVICE_MANIFEST)"
+	@test -f "$(RELEASE_FILE)"
+	ansible-playbook -i inventory.ini oldap-jena-release.yml \
+		-e 'oldap_release_file="$(RELEASE_FILE)"' \
+		-e 'jena_service_source="$(JENA_SERVICE_RELEASE)"' \
+		-e 'jena_service_manifest="$(JENA_SERVICE_MANIFEST)"' \
+		-e oldap_release_apply=$(if $(filter deploy-release-home deploy-release-vm,$@),true,false) \
+		-l $(if $(filter plan-release-vm deploy-release-vm,$@),oldap_prod,oldap_home) $(ANSIBLE_BECOME_ARGS)

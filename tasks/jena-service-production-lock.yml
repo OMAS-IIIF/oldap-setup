@@ -1,0 +1,44 @@
+---
+# Reuse the installed backup/harvester flock. Keep it after failed recovery.
+- name: Allocate a unique lock unit and readiness path for this receipt
+  ansible.builtin.set_fact:
+    service_lock_unit: 'oldap-service-{{ receipt_parent.path | basename }}'
+    service_lock_ready: '/run/oldap-service-{{ receipt_parent.path | basename }}.ready'
+- name: Verify privileged media access before taking production coordination
+  ansible.builtin.command: /usr/bin/id -u
+  delegate_to: '{{ media_host }}'
+  register: media_identity
+  changed_when: false
+- name: Require privileged peer maintenance access
+  ansible.builtin.assert:
+    that: media_identity.stdout == '0'
+- name: Prepare the existing maintenance helper directory
+  ansible.builtin.file:
+    path: /usr/local/lib/oldap
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+- name: Install the existing reviewed lock holder
+  ansible.builtin.copy:
+    src: scripts/hold-production-cutover-lock.py
+    dest: /usr/local/lib/oldap/hold-production-cutover-lock.py
+    owner: root
+    group: root
+    mode: '0700'
+- name: Refuse an existing readiness marker
+  ansible.builtin.stat: {path: '{{ service_lock_ready }}'}
+  register: service_lock_marker
+- ansible.builtin.assert:
+    that: not service_lock_marker.stat.exists
+- name: Hold the existing lock independently of the SSH session
+  ansible.builtin.command:
+    argv: [systemd-run, '--unit={{ service_lock_unit }}', --collect, --service-type=exec,
+           /usr/bin/python3, /usr/local/lib/oldap/hold-production-cutover-lock.py,
+           /srv/storage/oldap-data/job-locks/maintenance.lock, '{{ service_lock_ready }}']
+- name: Confirm exclusive ownership before stopping any writer
+  ansible.builtin.wait_for:
+    path: '{{ service_lock_ready }}'
+    timeout: 10
+- ansible.builtin.debug:
+    msg: 'Production maintenance held by {{ service_lock_unit }}; retained on incomplete drain/recovery. Receipt: {{ receipt_parent.path }}'

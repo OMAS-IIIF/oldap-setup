@@ -2,9 +2,8 @@
 
 The shared workflow is implemented in `oldap-jena-update.yml` and
 `scripts/update-jena-applications.py`. It supports the installed home overlay
-layout and consolidated production layout. Home preview, application update, browser reads and unchanged replay passed on
-2026-11-10. Production use and a live rollback rehearsal remain separate steps.
-See `home-routine-update-20261110.md`.
+layout and consolidated production layout. See the [Home verification](page-statistics-20261215.md)
+and [production verification](production-holdings-20261218.md).
 
 ## Commands
 
@@ -12,6 +11,7 @@ Run from `OLDAP/oldap-setup`:
 
 ```sh
 make show-release
+make show-release-home
 make plan-home
 make deploy-home
 make plan-vm
@@ -30,11 +30,20 @@ use the explicit plan targets instead.
 
 ## Release selection
 
-`RELEASE_FILE` defaults to `releases/current.json`, containing verified published
-image digests. It is a partial selection: omitted components retain their current
-versions. Currently it selects API/library 1.0.1, tools 1.0.1, FasnachtsPage 0.1.51
-standard/OCR harvesters 0.1.14, SALSAH 0.0.3 and oldap-app 0.2.9.
-Update this file only after publication and image acceptance, recording evidence.
+Production uses [current.json](../releases/current.json) and Home uses
+[current-home.json](../releases/current-home.json). Inspect them with
+`make show-release` and `make show-release-home` respectively.
+The same host selection applies to full service releases.
+
+The 2026-12-18 production selection includes FasnachtsPage 0.1.70 and both
+harvester variants at 0.1.25. Home retains 0.1.68 and 0.1.24. Before promoting
+the new writer to Home, install the three optional ArchiveObject properties
+and review existing records separately. The [KIMnet overlay](kimnet.md#updating-an-installed-image)
+has its own selector. Image-only updates do not migrate data.
+
+An explicit `RELEASE_FILE` overrides the default. Omitted components retain
+their current versions. Record the accepted registry digests separately
+for each environment.
 
 A custom file can select just one component:
 
@@ -118,3 +127,20 @@ for older explicit API/tools image arguments. `oldap-update.yml` is retained onl
 as the legacy GraphDB/Writer updater. The Make targets no longer call it or the
 first-install `oldap-deploy.yml`. Initial provisioning and database/Jena runtime
 upgrades remain separate reviewed operations.
+
+## Property-history promotion (2026-11-11)
+
+The [property-history deployment](property-history-production-20261111.md)
+records the historical API selection and additive ontology updates on November 11.
+
+## Full service releases
+
+`plan-release-home` / `deploy-release-home` and `plan-release-vm` /
+`deploy-release-vm` additionally support verified, backward-compatible Jena service
+updates. Defaults select the host-specific images and the reviewed Jena 1.2.9
+distribution with its complete hash manifest. Command-line paths can override
+them. Production additionally holds the existing backup/harvester lock throughout
+service maintenance. Both targets share the two-host drain/recovery implementation;
+application images follow through the existing image-only boundary.
+See [complete service release](home-service-release.md). Ordinary routine applies
+refuse an active recovery maintenance marker; plan modes remain read-only.

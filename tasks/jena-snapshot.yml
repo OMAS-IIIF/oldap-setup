@@ -24,10 +24,23 @@
     that:
       - api_running.stdout_lines | difference(['compose-salsah-2-1', 'compose-jena-console-1']) | sort == ['oldap-api', 'compose-oldap-jena-1', 'compose-oldap-jena-identity-1', 'redis', 'caddy', 'fasnachts-page', 'oldap-app'] | sort
       - media_running.stdout_lines | sort == (media_writers + ['oldap-imageserver', 'oldap-media-caddy']) | sort
+# Statistics are optional on older installs. Preserve existing counts even
+# after disabling the overlay. Never accept a symlink as an archive root.
+- name: Inspect the private page statistics directory
+  ansible.builtin.stat:
+    path: /srv/storage/oldap-data/page-statistics
+    follow: false
+  register: snapshot_statistics
+- name: Require a real directory for existing page statistics
+  ansible.builtin.assert:
+    that: not snapshot_statistics.stat.exists or snapshot_statistics.stat.isdir
+- name: Select the same API roots for mount checks and offline capture
+  ansible.builtin.set_fact:
+    snapshot_api_paths: "{{ api_paths + ([snapshot_statistics.stat.path[1:]] if snapshot_statistics.stat.exists else []) }}"
 - name: Verify every running API bind mount is covered before maintenance
   ansible.builtin.command:
     argv: [python3, -c, '{{ lookup("file", "scripts/check-snapshot-mounts.py") }}']
-    stdin: '{{ {"containers": api_running.stdout_lines, "roots": api_paths} | to_json }}'
+    stdin: '{{ {"containers": api_running.stdout_lines, "roots": snapshot_api_paths} | to_json }}'
   changed_when: false
 - name: Verify every running media bind mount is covered before maintenance
   ansible.builtin.command:
@@ -104,7 +117,7 @@
       changed_when: false
     - name: Archive stopped dataset, release, API state, Redis and configuration
       ansible.builtin.command:
-        argv: '{{ ["tar", "--acls", "--xattrs", "-cpf", api_backup ~ "/api.tar", "-C", "/"] + api_paths }}'
+        argv: '{{ ["tar", "--acls", "--xattrs", "-cpf", api_backup ~ "/api.tar", "-C", "/"] + snapshot_api_paths }}'
     - name: Archive media directly from stopped sources
       when: not (home_media_precopy | bool)
       ansible.builtin.command:

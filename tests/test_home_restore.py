@@ -306,6 +306,7 @@ class RestoreRestartTests(unittest.TestCase):
 class ExtendedSnapshotRootsTests(unittest.TestCase):
     def test_additional_application_and_proxy_state_stay_bounded(self):
         for role,name in [('api','srv/storage/oldap-data/oldap-app/settings.json'),
+                          ('api','srv/storage/oldap-data/page-statistics/counts.sqlite'),
                           ('media','opt/oldap-mediaserver/caddy-data/certificates/file')]:
             restore.validate_members([tarfile.TarInfo(name)],role)
         for role,name in [('api','srv/storage/oldap-data/other/file'),

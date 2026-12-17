@@ -24,6 +24,7 @@ ALLOWED = {
         "srv/storage/oldap-jena-home-20261102",
         "srv/storage/oldap-data/oldap-api",
         "srv/storage/oldap-data/oldap-app",
+        "srv/storage/oldap-data/page-statistics",
         "srv/storage/caddy",
         "opt/oldap/compose",
     ),

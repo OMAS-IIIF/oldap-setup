@@ -39,3 +39,31 @@ class ProductionSnapshotTests(unittest.TestCase):
             self.assertIn('tasks/jena-snapshot.yml',[t.get('ansible.builtin.include_tasks') for t in play['tasks']])
             self.assertIn('opt/oldap-mediaserver',play['vars']['media_paths'])
             self.assertIn('srv/storage/oldap-data/oldap-app',play['vars']['api_paths'])
+
+    def test_statistics_are_optional_and_captured_only_as_a_directory(self):
+        """Exercise the actual Ansible root selection without touching live data."""
+        tasks = yaml.safe_load((ROOT / 'tasks/jena-snapshot.yml').read_text())
+        start = next(i for i, t in enumerate(tasks) if t.get('register') == 'snapshot_statistics')
+        selection = tasks[start:start + 3]
+        self.assertEqual(selection[0]['ansible.builtin.stat']['path'], '/srv/storage/oldap-data/page-statistics')
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / 'statistics'
+            selection[0]['ansible.builtin.stat']['path'] = str(root)
+            play = Path(directory) / 'check.yml'
+            for state in ('absent', 'directory', 'symlink'):
+                with self.subTest(state=state):
+                    if state == 'directory':
+                        root.mkdir()
+                    elif state == 'symlink':
+                        root.rmdir()
+                        root.symlink_to(directory)
+                    expected = ['base'] + ([str(root)[1:]] if state == 'directory' else [])
+                    check = {'ansible.builtin.assert': {'that': 'snapshot_api_paths == expected'}}
+                    play.write_text(yaml.safe_dump([{
+                        'hosts': 'localhost', 'gather_facts': False,
+                        'vars': {'api_paths': ['base'], 'expected': expected},
+                        'tasks': selection + [check],
+                    }]))
+                    result = subprocess.run(['ansible-playbook', '-i', 'localhost,', '-c', 'local', str(play)],
+                                            capture_output=True, text=True)
+                    self.assertEqual(result.returncode == 0, state != 'symlink', result.stdout + result.stderr)

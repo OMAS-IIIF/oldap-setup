@@ -1,3 +1,9 @@
+### Update 2026-12-18 00:48
+- Decisions: Use scoped production pins and preserve Home and all schedules.
+- Implementation: Verified additive model, guarded backfill, frontend and both harvester selectors plus private KIMnet. See docs/production-holdings-20261218.md.
+- Open: Observe the next scheduled harvest.
+- Risks/Assumptions: Image rollback leaves additive metadata in place.
+
 ### Update 2026-12-14 22:32
 - Decisions: Promote the Home-accepted application and media images to Production.
 - Implementation: Verified the four media services and API, identity and both frontend digests. Recorded production-only pins and rollback details.

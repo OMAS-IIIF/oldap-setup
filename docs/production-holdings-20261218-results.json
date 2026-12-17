@@ -1,0 +1,70 @@
+{
+  "production": "2026-12-18",
+  "versions": {
+    "fasnacht": "0.1.70",
+    "harvesters": "0.1.25",
+    "tools_on_demand": "1.2.8"
+  },
+  "selection": {
+    "fasnacht": "lrosenth/fasnachts-page@sha256:a5e9be6c7b11081ccd1e4dc67aa76553f776e2748a18ab75891e02dc5c71cd82",
+    "harvesters": "lrosenth/oldap-harvesters@sha256:6e8bb63adf34f94c722e887d4ce629df9648cd77d0242a399cf71017a9844517",
+    "harvesters_ocr": "lrosenth/oldap-harvesters@sha256:2291b9e35479fdaba57a9c47daa576f5d85bb3fd92ad9cad7bb4b389e9fddba3"
+  },
+  "previous": {
+    "fasnacht": "lrosenth/fasnachts-page@sha256:5e5f5f223f8cddbe5c51c83e7e2e6003795a0ba06917177248ff9892976bcf95",
+    "harvesters": "lrosenth/oldap-harvesters@sha256:c5cae62b08c56c61162f35239bc96a4adf0ea520db9eea3f6dd25b1ab4aff76f",
+    "harvesters_ocr": "lrosenth/oldap-harvesters@sha256:0b1c9c789c68ab281385cc4fd13727f34cbdc395a0e05f0d5b50b0796ec4ff24"
+  },
+  "backup": "/opt/oldap/compose/routine-update-20261217T234714900668Z",
+  "private_pin_backup": "/opt/oldap/compose/kimnet-pin-update-68lw_0md",
+  "restarted": [
+    "fasnachts-page"
+  ],
+  "model": {
+    "replay_operations": 0,
+    "added": [
+      "fasnacht:sourceInventoryNumber",
+      "fasnacht:sourceCollection",
+      "fasnacht:sourceSubcollection"
+    ]
+  },
+  "sha256": {
+    "model-before.zip": "2843846360d9addc9d0e59a7a154378e191d0e5cb83471f220c19d35b652f378",
+    "creation-evidence.json": "8d8fc2fbc1be6d6310beba4aa2a2d2ef8953972e39f0e2b63a0639bf5a844ea6",
+    "reconciliation-plan.json": "967974044f350adb42ef578ec9d2ca748ada87f9751cb1db1f4e2d362fc7bd88",
+    "reconciliation-journal.jsonl": "6cbc2a1a9c53d3799c1a18e70e4d3f792070f78f9ff7399fdfe564c3ee54c9c4",
+    "reconciliation-result.json": "5b1f55fda3e3729acd97a11075a050351b0226ca690800f642bc77ddb9e5f65b"
+  },
+  "public": {
+    "public_resources": 1088,
+    "parents": 1088,
+    "images": 0,
+    "updated": 1088,
+    "field_counts": {
+      "fasnacht:sourceCollection": 1088,
+      "fasnacht:sourceInventoryNumber": 1088,
+      "fasnacht:sourceSubcollection": 478
+    },
+    "field_mismatches": [],
+    "mapped_and_preserved_fields_verified": true,
+    "api_base": "https://api.oldap.org",
+    "replay_remaining_changes": []
+  },
+  "identical_result_sets": {
+    "standard": 1397,
+    "all": 1771,
+    "europeana": 286
+  },
+  "ocr": {
+    "image": "lrosenth/oldap-harvesters@sha256:2291b9e35479fdaba57a9c47daa576f5d85bb3fd92ad9cad7bb4b389e9fddba3",
+    "model_sha256": "542970897c3d4d4283e536d3270d86a91708ea2bff9b2bed97a1d5c7f6a569fe",
+    "output_sha256": "8aa9da63dfd9749e1164ca511518c18fb966fb31754798cdb199218f8101ede2",
+    "bytes": 171
+  },
+  "routine_replay": [
+    false,
+    false,
+    false
+  ],
+  "schedules_preserved": true
+}

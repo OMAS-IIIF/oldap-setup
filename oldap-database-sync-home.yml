@@ -1,0 +1,87 @@
+---
+# Development reset only. Source production hosts are never targets of this play.
+- name: Plan or reset the unscheduled home database
+  hosts: oldap_home
+  become: true
+  vars:
+    database_sync_apply: false
+    database_sync_quiesced: false
+    media_host: media.home.org
+    mobile_stop_signal: SIGTERM
+    media_writers: [oldap-mediahelper, oldap-ingest-worker, oldap-export-worker, oldap-mobile-media-worker]
+    stage: '/srv/storage/oldap-database-sync/{{ lookup("file", database_sync_bundle ~ "/bundle.json") | hash("sha256") }}'
+    snapshot_restart_extra_services: true
+  tasks:
+    - name: Require explicit home boundaries and a prepared bundle
+      ansible.builtin.assert:
+        that:
+          - ansible_host == 'api.home.org'
+          - database_sync_bundle is defined
+          - not ansible_check_mode
+          - not (database_sync_apply | bool) or (database_sync_quiesced | bool)
+        fail_msg: Use plan mode first; apply requires no pending imports/uploads/exports and exclusive operator maintenance.
+    - name: Refuse scheduled home environments until their maintenance workflow is integrated
+      ansible.builtin.stat:
+        path: '{{ item }}'
+      loop:
+        - /srv/storage/oldap-data/job-locks/maintenance.lock
+        - /etc/systemd/system/oldap-jena-backup.service
+        - /etc/systemd/system/oldap-harvest.service
+      register: scheduled
+    - ansible.builtin.assert:
+        that: not item.stat.exists
+      loop: '{{ scheduled.results }}'
+      loop_control: {label: '{{ item.item }}'}
+    - name: Prepare private staging directory
+      ansible.builtin.file: {path: '{{ stage }}', state: directory, mode: '0700'}
+    - name: Stage prepared database only, never a source service configuration
+      ansible.builtin.copy:
+        src: '{{ database_sync_bundle }}/'
+        dest: '{{ stage }}/'
+        mode: preserve
+        directory_mode: '0700'
+    - name: Verify candidate and show read-only plan
+      ansible.builtin.script:
+        cmd: 'scripts/sync-database.py plan --bundle {{ stage }} --target home'
+        executable: /usr/bin/python3
+      register: reset_plan
+      changed_when: false
+    - ansible.builtin.debug:
+        msg: '{{ reset_plan.stdout | trim | from_json }}'
+    - name: Reset only after explicit apply selection
+      when: database_sync_apply | bool
+      block:
+        - name: Inventory API-host consumers
+          ansible.builtin.command: docker ps --format '{{ "{{.Names}}" }}'
+          register: api_running
+          changed_when: false
+        - name: Inventory media-host consumers
+          ansible.builtin.command: docker ps --format '{{ "{{.Names}}" }}'
+          delegate_to: '{{ media_host }}'
+          register: media_running
+          changed_when: false
+        - name: Refuse unknown or stopped consumers
+          ansible.builtin.assert:
+            that:
+              - api_running.stdout_lines | difference(['compose-salsah-2-1']) | sort == ['oldap-api', 'compose-oldap-jena-1', 'compose-oldap-jena-identity-1', 'redis', 'caddy', 'fasnachts-page', 'oldap-app'] | sort
+              - media_running.stdout_lines | sort == (media_writers + ['oldap-imageserver', 'oldap-media-caddy']) | sort
+        - name: Drain ingress, writers and database using the existing maintenance sequence
+          ansible.builtin.include_tasks: tasks/jena-home-stop.yml
+        - name: Stop remaining frontend containers
+          ansible.builtin.command:
+            argv: '{{ ["docker", "stop", "--timeout", "90", "oldap-app", "fasnachts-page"] + (["compose-salsah-2-1"] if "compose-salsah-2-1" in api_running.stdout_lines else []) }}'
+        - name: Stop media delivery for the reset window
+          ansible.builtin.command: docker stop --timeout 90 oldap-imageserver
+          delegate_to: '{{ media_host }}'
+        - name: Replace verified RDF and reset target Redis, retaining both old directories
+          ansible.builtin.script:
+            cmd: 'scripts/sync-database.py apply --bundle {{ stage }} --target home --confirm home --quiesced'
+            executable: /usr/bin/python3
+          register: reset_result
+        - ansible.builtin.debug:
+            msg: '{{ reset_result.stdout | trim | from_json }}'
+        - name: Recover namespace consumers and reopen ingress only after backend readiness
+          ansible.builtin.include_tasks: tasks/jena-home-start.yml
+      rescue:
+        - ansible.builtin.fail:
+            msg: Database reset/start failed. Keep maintenance in place; inspect the private database-reset receipt and retained previous-dataset/previous-redis. No automatic database overwrite or unsafe reopening was attempted.

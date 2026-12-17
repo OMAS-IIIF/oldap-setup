@@ -1,0 +1,11 @@
+{
+  "fasnacht": {
+    "ssh": "rosenth@dhlab-oldap.dhlab.unibas.ch",
+    "latest": "/srv/storage/oldap-jena-latest.json",
+    "snapshot_root": "/srv/storage",
+    "dataset_prefix": "srv/storage/oldap-jena-production-20261108/data/native/dataset",
+    "runtime_prefix": "srv/storage/oldap-jena-production-20261108",
+    "fuseki_sha256": "67f8b4f6ee0013ee46a8d8cc1a056513ecbb624aee545113f45538c7c1aacc96",
+    "ansible_limit": "oldap_prod"
+  }
+}

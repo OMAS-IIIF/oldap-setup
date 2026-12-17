@@ -176,3 +176,30 @@ image-build image-publish: check-image-bundle
 image-accept: check-image-bundle
 	"$(IMAGE_PYTHON)" scripts/jena-images.py accept --bundle "$(IMAGE_BUNDLE)" \
 		$(if $(JENA_SERVICE_RELEASE),--service-release "$(JENA_SERVICE_RELEASE)",)
+
+# Database resets are one-way and explicit; media files/configuration are retained.
+DATABASE_SYNC_BUNDLE ?=
+.PHONY: database-sync-plan-local database-sync-plan-home database-sync-home
+database-sync-plan-local:
+	python3 scripts/sync-database.py plan --target local --bundle "$(DATABASE_SYNC_BUNDLE)"
+database-sync-plan-home database-sync-home:
+	@test -n "$(DATABASE_SYNC_BUNDLE)"
+	ansible-playbook -i inventory.ini oldap-database-sync-home.yml -l oldap_home \
+		-e 'database_sync_bundle="$(DATABASE_SYNC_BUNDLE)"' \
+		-e database_sync_apply=$(if $(filter database-sync-home,$@),true,false) \
+		-e database_sync_quiesced=$(if $(filter yes,$(QUIESCED)),true,false) $(ANSIBLE_BECOME_ARGS)
+
+DATABASE_SYNC_SOURCE ?= fasnacht
+DATABASE_SYNC_OUTPUT ?=
+DATABASE_SYNC_DOWNLOAD ?=
+.PHONY: database-sync-fetch database-sync-prepare database-sync-local
+database-sync-fetch:
+	@test -n "$(DATABASE_SYNC_OUTPUT)"
+	python3 scripts/sync-database.py --source "$(DATABASE_SYNC_SOURCE)" fetch --output "$(DATABASE_SYNC_OUTPUT)"
+database-sync-prepare:
+	@test -n "$(DATABASE_SYNC_DOWNLOAD)" -a -n "$(DATABASE_SYNC_OUTPUT)"
+	python3 scripts/sync-database.py --source "$(DATABASE_SYNC_SOURCE)" prepare \
+		--archive "$(DATABASE_SYNC_DOWNLOAD)/api.tar" --manifest "$(DATABASE_SYNC_DOWNLOAD)/manifest.json" --output "$(DATABASE_SYNC_OUTPUT)"
+database-sync-local:
+	@test "$(CONFIRM)" = local -a "$(QUIESCED)" = yes -a -n "$(DATABASE_SYNC_BUNDLE)" || { echo 'Requires CONFIRM=local QUIESCED=yes and DATABASE_SYNC_BUNDLE'; exit 2; }
+	python3 scripts/sync-database.py reset-local --bundle "$(DATABASE_SYNC_BUNDLE)" --confirm local --quiesced

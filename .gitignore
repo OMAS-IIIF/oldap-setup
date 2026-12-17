@@ -4,3 +4,7 @@
 /graphdb.license
 /auth-secrets.yml
 *.pyc
+
+# Private RDF snapshots and prepared database copies
+/rdf-bundle-*/
+/rdf-dump-*/

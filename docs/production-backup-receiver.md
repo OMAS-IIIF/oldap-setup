@@ -1,5 +1,30 @@
 # Production receiver: encryption and recovery checkpoint
 
+## Notification correction — 2026-11-11
+
+The November 10 scheduled receiver completed successfully around 04:06 CET.
+Receipt `20261110T021504Z-60ca2638.json` confirms the verified Borg copy;
+the job logged backup success and mail submission, but the owner received no
+notification. The source backup does not need to be repeated.
+
+The likely failure was asynchronous BSD `mail` submission: its sendmail child
+can outlive the parent, while launchd kills remaining job processes on exit.
+Manual notification tests had not exercised that boundary. Source references:
+[Apple mail implementation](https://github.com/apple-oss-distributions/mail_cmds/blob/main/mail/send.c)
+and [launchd process lifecycle](https://github.com/apple-oss-distributions/launchd/blob/main/man/launchd.plist.5).
+The receiver now submits an EmailMessage directly to `/usr/sbin/sendmail -i -t`
+and waits for completion. This confirms queue acceptance, not inbox delivery.
+No launchd process-cleanup protections or backup schedule were changed.
+
+Eight receiver tests pass, including queue failure/timeout handling. The fix was
+installed on the office Mac, retaining the prior script as
+`run-production-backup-receiver.py.before-mail-fix-20261111`. Two separate,
+temporary launchd jobs exercised the SUCCESS and FAILURE notification-only paths:
+both exited 0, the mail queue drained, and the owner confirmed both arrivals.
+The temporary jobs were unloaded. No backup, retention or production downtime
+was triggered. Observe the next scheduled notification to complete overnight
+acceptance.
+
 ## Live production status — 2026-11-09
 
 The first actual production pair `20261108T235609Z-1b5ca95a` passed the complete

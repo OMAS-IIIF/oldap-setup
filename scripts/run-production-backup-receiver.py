@@ -7,6 +7,7 @@ raw logs. Nonzero Borg exits (including warnings) stop acknowledgement/pruning.
 """
 import argparse
 from datetime import datetime, timezone
+from email.message import EmailMessage
 import fcntl
 import hashlib
 import importlib.util
@@ -210,13 +211,22 @@ class Receiver:
 
 
 def notify(success, detail, *, test=False):
-    """Mail only a bounded status; no source data, subprocess output or secrets."""
+    """Wait for local queue acceptance of a bounded status message.
+
+    BSD mail can return before its sendmail child finishes. launchd then kills
+    remaining job children. Invoke sendmail directly and wait for submission;
+    success means local queue acceptance, not recipient delivery confirmation.
+    """
     status = 'SUCCESS' if success else 'FAILURE'
     subject = ('[TEST - no backup] ' if test else '') + status + ': OLDAP Jena office backup'
     body = f'{status}: {detail}\nHost: {socket.gethostname()}\nPrivate logs: {ROOT}/logs\n'
-    result = subprocess.run(['/usr/bin/mail', '-s', subject, 'lukas.rosenthaler@unibas.ch'],
-                            input=body, text=True, timeout=60, stdout=subprocess.DEVNULL,
-                            stderr=subprocess.DEVNULL)
+    message = EmailMessage()
+    message['To'] = 'lukas.rosenthaler@unibas.ch'
+    message['Subject'] = subject
+    message.set_content(body)
+    result = subprocess.run(['/usr/sbin/sendmail', '-i', '-t'],
+                            input=message.as_bytes(), timeout=60,
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     return result.returncode == 0
 
 

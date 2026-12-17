@@ -7,6 +7,8 @@ from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
+from email import message_from_bytes
+import subprocess
 
 spec = importlib.util.spec_from_file_location('receiver', Path(__file__).parents[1] / 'scripts/run-production-backup-receiver.py')
 receiver = importlib.util.module_from_spec(spec)
@@ -27,6 +29,18 @@ def receipt(number):
 
 
 class ReceiverTests(unittest.TestCase):
+    def test_notification_waits_for_queue_and_propagates_failure(self):
+        for code in (0, 75):
+            with patch.object(receiver.subprocess, 'run', return_value=subprocess.CompletedProcess([], code)) as run:
+                self.assertEqual(receiver.notify(True, 'Verified snapshot test', test=True), code == 0)
+                self.assertEqual(run.call_args.args[0], ['/usr/sbin/sendmail', '-i', '-t'])
+                message = message_from_bytes(run.call_args.kwargs['input'])
+                self.assertEqual(message['To'], 'lukas.rosenthaler@unibas.ch')
+                self.assertEqual(message['Subject'], '[TEST - no backup] SUCCESS: OLDAP Jena office backup')
+        with patch.object(receiver.subprocess, 'run', side_effect=subprocess.TimeoutExpired('sendmail', 60)):
+            with self.assertRaises(subprocess.TimeoutExpired):
+                receiver.notify(False, 'Failure', test=True)
+
     def test_freshness_and_fixed_endpoints(self):
         now = datetime(2026, 11, 9, 4, tzinfo=timezone.utc)
         for hours, valid in [(0, True), (11, True), (13, False), (-1, False)]:

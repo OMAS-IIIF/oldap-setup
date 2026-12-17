@@ -1,8 +1,20 @@
+### Update 2026-12-18 00:58
+- Decisions: Preserve separate Home and Production image selections, verify the complete Jena 1.2.9 package and exclude private RDF archives.
+- Implementation: Consolidated pending November and December records, backup and SMTP changes, guarded service releases and development database sync. Verified both distributions, ten image digests, five Ansible syntax checks and 81 tests with 40 subtests.
+- Open: No live application, service or database changes during cleanup. Review the target-specific plan before the next release.
+- Risks/Assumptions: Home retains its existing writer. Mixed incompatible Fuseki evidence blocks snapshot preparation.
+
 ### Update 2026-12-18 00:48
 - Decisions: Use scoped production pins and preserve Home and all schedules.
 - Implementation: Verified additive model, guarded backfill, frontend and both harvester selectors plus private KIMnet. See docs/production-holdings-20261218.md.
 - Open: Observe the next scheduled harvest.
 - Risks/Assumptions: Image rollback leaves additive metadata in place.
+
+### Update 2026-12-15 11:38
+- Decisions: Preserve strict mount checks and include optional statistics in offline API snapshots for both environments.
+- Implementation: Added directory validation, shared archive roots, Home restore allowance, installer reopen dependency and regression tests. Deployed only the shared snapshot task to production. Verified its hash, 11 live preflight checks and 22 local tests. Released the verified lock for 20261215T021503Z-3b4206bd via its systemd unit and checked flock availability.
+- Open: Verify the next matched snapshot and Borg receipt. Last confirmed receipt is 20261214T021500Z-a5da6774.
+- Risks/Assumptions: No daytime downtime or full backup during repair. Receiver correctly rejected stale publication.
 
 ### Update 2026-12-15 00:39
 - Decisions: Enable production page counts and local DB-IP Country Lite lookup.
@@ -130,6 +142,30 @@
 - Open: Host installation/preview receipts, production mail acceptance and separately authorized imports/scheduling.
 - Risks/Assumptions: Home remains without email or write readiness. Existing setup changes are preserved; installation never overwrites configuration or starts a job.
 
+### Update 2026-12-01 23:15
+- Decisions: Deploy FasnachtsPage 0.1.61 with the existing production API relay. Introduce the six server-only front-end SMTP variables through a dedicated Compose overlay.
+- Implementation: Applied the reviewed image and overlay together under maintenance locks, checking the effective configuration against the API SMTP settings. Only fasnachts-page restarted. Selected and previous images are in releases/production-fasnacht-0.1.61{,-rollback}.json.
+- Open: None for the deployment. SMTP receipt is verified separately by the application operator.
+- Risks/Assumptions: All seven peer containers retained their IDs. The final plan is current. Full image, overlay and selector rollback files are in /opt/oldap/compose/routine-update-20261201T221515896830Z on production.
+
+### Update 2026-12-01 23:00
+- Decisions: Reuse the configured OLDAP SMTP relay for workshop enquiries from the FasnachtsPage server.
+- Implementation: Forwarded the six private relay settings to the frontend Node service.
+- Open: Apply the environment configuration when rolling out the workshop form; an image-only selection does not update an installed Compose file.
+- Risks/Assumptions: Each environment needs a reachable relay and an authorised sender.
+
+### Update 2026-11-27 15:10
+- Decisions: Promote the Home-tested artifacts through the production maintenance workflow and align the default image selection.
+- Implementation: Verified actual Jena build and application digests, the affected staging folder, browser error handling, archive counts and search. The final release plan is current; rollback selections and receipts are documented in docs/production-update-20261127.md.
+- Open: None for this deployment.
+- Risks/Assumptions: First lock claim met an active recovery check, before draining. Verified normal operation and retried with fresh coordination. Production uses tools on demand.
+
+### Update 2026-11-27 14:35
+- Decisions: Deploy the coordinated release to Home through the full Jena service and application updater.
+- Implementation: Selected Jena 1.2.6, API 1.2.7, tools 1.2.4, harvesters 0.1.18 and FasnachtsPage 0.1.57. Home inventory, error/retry browser checks, fulltext, archive counters, native OCR and final plan passed. See docs/home-update-20261127.md.
+- Open: Production promotion is a separate step.
+- Risks/Assumptions: Live staging inventory used the Home service account. The browser error test injected HTTP responses in an isolated browser session.
+
 ### Update 2026-11-25 23:41
 - Decisions: Deploy the exact production-accepted FasnachtsPage 0.1.56 image to Home after user authorization; no rebuild.
 - Implementation: Runtime app 0.1.56 / guilib 0.0.28, API/Jena health, unchanged seven peers, Chromium/WebKit viewport and injected-403 tests, and final unchanged plan pass. Recorded Home selection, previous 0.1.54 rollback and sanitized receipt.
@@ -148,6 +184,18 @@
 - Open: Existing WebKit ResizeObserver warning remains; original aged named-user Safari session not exercised.
 - Risks/Assumptions: Only frontend/imageserver recreated. No data writes, Home changes or image-cache deletion. Keep external policy selected until a bundled release includes it.
 
+### Update 2026-11-25 22:36
+- Decisions: Deploy Home-accepted API 1.2.6, harvester 0.1.17 and Jena service 1.2.5/Fuseki 6.3.0 to production; preserve current frontends and absent tools service.
+- Implementation: Applied verified service/image selections under the existing production maintenance lock and two-host drain. API/fulltext/browser checks and final unchanged plan pass; rollback selections and sanitized receipt recorded in docs/production-update-20261125*.
+- Open: None for deployment; no imports requested or started.
+- Risks/Assumptions: No RDF/ontology writes. Maintenance released, recovery resumed, backup/harvest schedules preserved. OCR fingerprint changes cause future re-extraction. Unrelated working-tree changes retained.
+
+### Update 2026-11-25 15:00
+- Decisions: Update Home only to API 1.2.6, harvester 0.1.17 and Jena service 1.2.5/Fuseki 6.3.0; retain current tools/frontends.
+- Implementation: Published accepted API images, verified equivalent service artifact, applied coordinated two-host service and image update. 41 deployment tests, native AMD64 OCR, API health/fulltext, browser smoke and final unchanged plan pass. Added exact selection, rollback manifests and sanitized deployment receipt.
+- Open: No deployment tasks; production unchanged.
+- Risks/Assumptions: No imports or RDF/ontology writes. Updated OCR fingerprints cause future re-extraction. All unrelated pending setup changes preserved.
+
 ### Update 2026-11-20 00:29
 - Decisions: Deploy production-accepted API/identity 1.2.4 and on-demand tools 1.2.3 to home, both with oldaplib 1.2.3.
 - Implementation: Added explicit selection, rollback and receipt. Only API/identity containers changed.
@@ -160,6 +208,54 @@
 - Open: None for this release. Tools is not installed on production; its image is available for explicit use.
 - Risks/Assumptions: 68 wheel tests, 36 API tests, 201 tools tests and 126 installed tests per architecture pass, plus subtests and packaged Jena checks. Live archive/fulltext/TGB checks pass; final deployment plan has no changes. No business-data writes.
 
+### Update 2026-11-19 23:52
+- Decisions: Apply the authorized frontend-only 0.2.10 production release using its immutable digest.
+- Implementation: Added partial release/rollback selections and receipt; current.json app selection updated. Shared updater replaced only oldap-app; seven sibling containers retained. No home update or data migration.
+- Open: Authenticated interactive acceptance remains with the user; no live content writes performed.
+- Risks/Assumptions: Both image architectures, public browser/HTTP, API/Jena health and final no-change plan pass. Evidence and rollback: docs/oldap-app-0.2.10-release.md.
+
+### Update 2026-11-19 23:34
+- Decisions: Promote home-accepted API/identity 1.2.3 with oldaplib 1.2.2 to production. Tools is not installed; no provisioning or harvester release needed.
+- Implementation: Added production selection, exact rollback selection and receipt; existing routine updater replaced only API/identity containers.
+- Open: None for this deployment.
+- Risks/Assumptions: Health, public/authenticated archive and fulltext checks pass; final plan has no changes. No business-data writes, migrations or frontend/infrastructure changes. See docs/patch-production-1.2.3.md.
+
+### Update 2026-11-19 23:31
+- Decisions: Deploy published API/identity 1.2.3 and on-demand tools 1.2.2 to home only; both include oldaplib 1.2.2. Harvester test changes require no runtime release.
+- Implementation: Added explicit home selection, exact prior-image rollback selection and deployment receipt. Existing routine updater changed only API/identity containers.
+- Open: Production promotion remains separate.
+- Risks/Assumptions: 20 updater tests and live public/authenticated archive/fulltext checks pass; final plan has no changes. No business-data writes or infrastructure/frontend changes. See docs/patch-home-1.2.3.md.
+
+### Update 2026-11-16 00:13
+- Decisions: Promote only the authorized API 1.2.2 and frontend 0.1.52, using exact home-tested immutable images; retain database and unrelated services.
+- Implementation: Routine production plan/apply with private rollback backup; API/identity/frontend replaced. Added scoped release/rollback selections and deployment evidence. Setup default harvester refs reconciled to already-installed images without deployment.
+- Open: No requested deployment work remains; production write/restore acceptance was intentionally not performed.
+- Risks/Assumptions: Twenty updater tests, readiness, HTTP/version, actual authenticated archive workflow and desktop/mobile public checks pass. Public/authenticated placement counts and history-read checks pass. Five other running container IDs unchanged, no data migration or content writes. Final scoped plan has no changes; exact rollback in setup deployment documentation.
+
+### Update 2026-11-15 23:59
+- Decisions: Completed authorized frontend patch release and home-only deployment; preserved existing image tags and unrelated services.
+- Implementation: Pushed source/tag v0.1.52, published tested AMD64/ARM64 images at index 3c355e580544, activated only fasnachts-page through the routine updater. Added release receipt and rollback documentation.
+- Open: No requested frontend release work remains. Production promotion is outside this release.
+- Risks/Assumptions: Both image/browser checks and real home read-only acceptance pass with no writes/JS errors; runtime 0.1.52, API 1.2.2, seven sibling IDs unchanged, final plan unchanged. Known lint/typecheck baselines remain documented.
+
+### Update 2026-11-15 23:38
+- Decisions: Owner authorized API-only 1.2.2 Docker release and home deployment; retain unrelated setup edits and production selections.
+- Implementation: Added releases/home-1.2.2.json selecting verified digest aff1d3dd2a13; routine preview/apply/final plan passed. Only API/identity changed; six other container IDs retained. Added deployment receipt and rollback documentation.
+- Open: No requested home deployment work remains. Frontend release is separate.
+- Risks/Assumptions: API/library report 1.2.2/1.2.1. Public/configured-account placement checks each verify 20 media and three entry totals; 255-medium request ~0.15s. Health/archive HTTPS pass, no business-data writes. Existing setup changes were not committed as part of API publication.
+
+### Update 2026-11-15 00:31
+- Decisions: Completed owner-authorized production promotion of home-accepted patch 1.2.1.
+- Implementation: Updated API/identity through shared locked updater; recorded versions, HTTP/search checks and rollback. Added production-1.2.1 selection and changed only API/tools entries in current.json.
+- Open: No requested production deployment work remains. Tools service is absent; no provisioning performed.
+- Risks/Assumptions: Six sibling containers unchanged; no migration or live business-data write acceptance. Media/batch services unchanged; unrelated working-tree edits preserved.
+
+### Update 2026-11-15 00:19
+- Decisions: Completed owner-authorized full home promotion of published core patch 1.2.1; retain unrelated applications and production.
+- Implementation: Added immutable home-1.2.1 selection; shared updater replaced API/identity and updated on-demand tools. Recorded versions, unchanged sibling IDs, HTTP/search acceptance and rollback in docs/patch-home-1.2.1.md and receipt.
+- Open: No requested home deployment work remains; future home updates must use the new explicit selection.
+- Risks/Assumptions: No database migration required or business-data write acceptance performed. Jena 1.1.0 retained; final plan has no changes. Existing unrelated working-tree changes preserved.
+
 ### Update 2026-11-14 23:25
 - Decisions: Owner-authorized production promotion of the home-tested reification 1.2.0 release completed.
 - Implementation: Deployed exact API/identity images through shared updater; added nine ontology triples under batch/recovery locks with before-graph and rollback. Updated production and current API/tools release selections; retained unrelated selections and pending setup edits.
@@ -171,6 +267,54 @@
 - Implementation: Added immutable releases/home-1.2.0.json; deployed accepted API/identity images and future tools pin through shared updater. Added nine oldap:onto triples under recovery lock, retaining before-graph and additive rollback. Documented full digests and acceptance.
 - Open: Use explicit home-1.2.0 selection for future home updates. No deployment work remains for this request.
 - Risks/Assumptions: API/library 1.2.0, public HTTP and ontology readback pass; six sibling containers unchanged. Jena remains 1.1.0; production and other pending setup work untouched. No live business-data write acceptance.
+
+### Update 2026-11-11 17:58
+- Decisions: Fix delegated media connection configuration rather than increasing sudo timeouts.
+- Implementation: Added explicit media inventory hosts outside the API target group; home pins sudo.ws/Python, production pins Python. Added inventory regression and deployment troubleshooting documentation.
+- Open: Owner may retry the deployment after connection validation; no deployment performed by this fix.
+- Risks/Assumptions: Reported failure occurred at media inventory before maintenance. Inventory regression passes; real delegated home-to-media Ansible id check returns UID 0 with changed=0, no timeout or interpreter warning. Normal production sudo retained.
+
+### Update 2026-11-11 17:50
+- Decisions: Prepare equivalent full-release commands for oldap.org, sharing verified artifacts and orchestration with home; no server operations.
+- Implementation: Added plan-release-vm/deploy-release-vm defaults and production selection; shared release play with fixed target peers/roots; reused persistent production backup/harvester lock. Consolidated installs select an immutable mount-only Compose override, retaining base files and rollback. Home compatibility wrapper retained.
+- Open: Remote previews and deployments remain owner-triggered; scheduled home stays unsupported.
+- Risks/Assumptions: Two-phase backward-compatible service/application release. Incomplete production recovery retains the coordination lock. 48 local tests and 12 subtests pass, including real Compose, both Make targets, Ansible failure paths and lock regressions. Syntax/host-selection checks pass; no live validation or deployment.
+
+### Update 2026-11-11 17:41
+- Decisions: Make the two full-home release commands work without exported paths.
+- Implementation: Added target-specific 1.1.0 path defaults, removed the explicit-variable-origin guard, and updated operator instructions. Command-line overrides remain supported.
+- Open: Remote plan/deployment remain owner-triggered.
+- Risks/Assumptions: The prepared local service artifact must remain at its documented path. Existing file/hash checks remain; other Make targets retain their defaults. No deployment.
+
+### Update 2026-11-11 17:36
+- Decisions: Prepare a separate home-only, two-phase release command; no remote deployment. Keep image-only targets unchanged and reject scheduled layouts for service replacement.
+- Implementation: Added complete service hash manifest and release selection, read-only plan, guarded mount-only switch/rollback, recovery-maintenance exclusion, and existing two-host drain/start orchestration. Shared ingress reopening allows readiness checks before public access. Documented commands and partial-failure semantics.
+- Open: First remote plan and deployment remain owner-triggered; production/scheduled service updates are outside this workflow.
+- Risks/Assumptions: Jena 1.1.0 is backward-compatible with the preceding service/data format. No data migration or automatic database restore. 45 local tests and 21 subtests pass, including artifact/real Compose validation and Ansible activation/rollback paths; syntax checks pass. See docs/home-service-release.md. Existing unrelated setup edits are retained.
+
+### Update 2026-11-11 16:07
+- Decisions: Owner-authorized production promotion of the exact home-tested image and ontology patch; Jena/Fuseki only, no additional SHACL or feature-validation campaign.
+- Implementation: Activated digest 9064a52835c3cdf4f4963a58c71c32b81ab960c2a87902a726cc2b5e08e8c5a0 (library/API 1.0.1+jena.rc1.f4621e4dee0b). Added 21 history-definition triples under installed batch/recovery locks, preserving the original ontology and additive rollback. Updated setup's current API selection and production evidence.
+- Open: Frontend admin integration remains separate. Tools/harvester library pins are unchanged; no new stable package release or Git publication requested.
+- Risks/Assumptions: Installed source hashes match home; API/Jena health and Fasnacht HTTP 200 pass. Only API/identity restarted; six other container IDs unchanged. No production business-data write tests. Compose rollback: /opt/oldap/compose/routine-update-20261111T150600672366Z; ontology recovery is documented in setup docs/property-history-production-20261111.md.
+
+### Update 2026-11-11 14:56
+- Decisions: Owner-authorized home-only deployment and OLDAP ontology addition; Jena/Fuseki only, no new SHACL validation campaign.
+- Implementation: Published/activated library/API candidate 1.0.1+jena.rc1.f4621e4dee0b (multiarch digest 9064a52835c3cdf4f4963a58c71c32b81ab960c2a87902a726cc2b5e08e8c5a0). Added 21 triples across seven history subjects; preserved existing ontology/data. Saved ontology and Compose rollback artifacts; recorded the home-only release selection.
+- Open: Frontend admin integration and any stable/production promotion remain separate. Use the explicit home release file to avoid reverting to the previous API. Tools/harvester pins retain their prior libraries.
+- Risks/Assumptions: Existing isolated image-publication gate passed on both architectures. Exact installed source hashes and public readiness pass; only API/identity container IDs changed. No home business-data writes, frontend changes or additional SHACL tests. Recovery: setup docs/property-history-home-20261111.md.
+
+### Update 2026-11-11 00:52
+- Decisions: Treat the missing office notification separately from backup integrity; do not repeat the completed snapshot.
+- Implementation: Verified November 10 receipt and successful scheduled job. Replaced asynchronous BSD mail wrapper with synchronous sendmail submission; added failure/timeout tests (8 receiver tests pass). Installed on office Mac with prior script retained. Two authorized notification-only launchd jobs exited 0, queue emptied, owner confirmed both messages; test jobs unloaded.
+- Open: Observe next scheduled SUCCESS delivery. Exact historical child termination was not captured; process-lifetime race is the evidence-supported cause.
+- Risks/Assumptions: Queue acceptance is not final inbox delivery. No snapshot, pruning, schedule modification or production interruption performed.
+
+### Update 2026-11-10 23:41
+- Decisions: Default to the last successful production snapshot; fresh snapshots require an explicit separate action. Replace development RDF only, preserving target configuration and media.
+- Implementation: Added verified SSH fetch, safe extraction, source profiles, local/home plans and controlled reset, retained RDF/Redis rollback, Make commands and operator documentation. 13 tests, isolated fixture query and home preview pass; actual production snapshot fetched/prepared and local compatibility plan passes.
+- Open: Real target reset and application acceptance; home rollback remains an operator-controlled shared maintenance sequence.
+- Risks/Assumptions: No pending media jobs; compatible application releases. Home wrapper refuses scheduled environments. Full source archives contain private data/secrets; crash-interrupted switches require receipt/directory inspection. No active target or production data changed.
 
 ### Update 2026-11-10 22:49
 - Decisions: Align home with the production-accepted oldap-app 0.2.9 artifact.

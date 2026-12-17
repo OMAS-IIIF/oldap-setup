@@ -1,5 +1,9 @@
 # OLDAP Setup Context
 
+- Routine and full releases use separate image selections. Inspect Production with `make show-release` and Home with `make show-release-home`. Explicit `RELEASE_FILE` overrides take priority. Full releases verify the Jena 1.2.9 distribution. See [release commands](docs/home-service-release.md).
+
+- Keep RDF snapshots out of Git. [Database sync](docs/database-sync.md) checks the configured target runtime and refuses incompatible Fuseki evidence. A restore replaces development data.
+
 - [Page statistics](docs/page-statistics-20261215.md) require an explicit per-host policy, persistent storage and a separate Compose overlay. Home counts views. [Production](docs/production-statistics-20261215.md) also resolves countries locally.
 
 - Production runs API 1.2.16, FasnachtsPage 0.1.70, oldap-app 0.2.13, mediahelper 0.2.18 and harvesters 0.1.25. See [verification and rollback](docs/production-holdings-20261218.md).
@@ -24,9 +28,43 @@
 
 KIMnet installation uses `scripts/kimnet/` and `docs/kimnet.md`: immutable standard image, existing Jena/policy/credentials, explicit source/Agent references, shared write coordination and source-owned email runner. Installation is inactive; default runs are metadata previews. Unscheduled Home does not acquire new batch infrastructure and rejects writes without a shared lock/mount. Imports and timers require separate activation.
 
+- Production deployed the Home-accepted stack on 2026-11-27. See [verified production release and rollback](docs/production-update-20261127.md).
+
+- Home deployed the coordinated stack on 2026-11-27. See [Home release and rollback](docs/home-update-20261127.md).
+
+- Production update (2026-11-25): API/identity 1.2.6, Jena service 1.2.5/Fuseki 6.3.0 and harvester 0.1.17 standard/OCR are selected; existing frontend releases and schedules preserved. No tools service is installed. Live checks and final plan pass; rollback/evidence: docs/production-update-20261125.md.
+
+- Home update (2026-11-25): API/identity 1.2.6, Jena service 1.2.5/Fuseki 6.3.0 and harvester 0.1.17 standard/OCR are selected. Tools 1.2.3 and frontend releases remain current. Native AMD64 OCR and read-only live acceptance pass; production unchanged. Exact selections and rollback: docs/home-update-20261125.md.
+
+- OLDAP App 0.2.10 production active (2026-11-19): immutable app-only deployment, seven sibling containers unchanged, public browser/HTTP/API health and final no-change plan pass. No home update. Evidence/rollback: docs/oldap-app-0.2.10-release.md.
+
+- Production promotion (2026-11-16): Production API 1.2.2/frontend 0.1.52 active via production-20261116.json. Only API/identity/frontend replaced. Read-only acceptance passed; stale default harvester refs reconciled to already installed selection. See docs/api-1.2.2-fasnacht-0.1.52-production.md.
+
+- Home frontend 0.1.52 active (2026-11-15): releases/home-fasnacht-0.1.52.json pins index 3c355e580544. Only frontend replaced; seven siblings including API 1.2.2 retained. Read-only browser acceptance and final no-change plan passed. Evidence/rollback: docs/fasnacht-0.1.52-home.md.
+
+- Home API 1.2.2 active (2026-11-15): `releases/home-1.2.2.json` selects API/identity digest aff1d3dd2a13 with library 1.2.1. Jena placement correctness/performance patch; home 255-medium status ~0.15s. Six other running containers unchanged, no migration or production deployment. Evidence and rollback: docs/patch-home-1.2.2.md.
+
+- Production patch 1.2.1 live (2026-11-15): Promoted exact home-tested API/identity images; runtime API/library 1.2.1 verified. Public health, frontends and anonymous-token search pass; final plan unchanged. Six sibling containers and Jena 1.1.0 retained, no migration. Tools is not installed; production/current selections pin its 1.2.1 image. Evidence/rollback: docs/patch-production-1.2.1.md and receipt.
+
+- Home patch 1.2.1 live (2026-11-15): API/identity and on-demand tools now select published immutable 1.2.1 images; API/library and tools/library versions verified. Only API/identity containers changed; six sibling containers retained. HTTP, anonymous-token search and final no-change plan pass. No ontology migration or production change. Use releases/home-1.2.1.json for subsequent home updates. Evidence/rollback: docs/patch-home-1.2.1.md and receipt.
+
 - Reification 1.2.0 production live (2026-11-14): Exact home-tested API/identity images deployed; API/library report 1.2.0. Nine additive ontology triples verified with backup/rollback under batch/recovery locks. Production/current API/tools selections updated; tools has no installed service. Six sibling containers and Jena 1.1.0 unchanged. Public health and Fasnacht checks pass. See docs/reification-production-1.2.0.md and receipt.
 
 - Reification 1.2.0 home deployment (2026-11-14): Published API/tools v1.2.0 multiarch images selected by releases/home-1.2.0.json. Home API/library report 1.2.0; nine additive ontology triples verified, before-graph/rollback retained. Only API/identity restarted. Jena 1.1.0, other containers and production selection unchanged. Explicit home release file is required for future updates. See docs/reification-home-1.2.0.md and receipt.
+
+- Delegated media connection settings (2026-11-11): both media peers are explicit inventory hosts outside oldap. Home media uses sudo.ws and a fixed Python interpreter; production retains normal sudo. Delegated tasks must use target-host connection settings.
+
+- Full production release preparation (2026-11-11): plan-release-vm/deploy-release-vm initially shared oldap-jena-release.yml with Home using the 1.1.0 artifacts. Fixed production peer/root and persistent existing backup/harvester lock protect the service phase. Consolidated Compose uses an immutable mount-only override with exact environment rollback. No deployment. See docs/home-service-release.md for both target command pairs and failure semantics.
+
+- Full home release preparation (2026-11-11): plan-release-home/deploy-release-home initially used the 1.1.0 release paths and added a verified, versioned Jena service phase before routine application updates. Complete distribution hashes and immutable 1.1.0 inputs are retained in releases/. Existing home drain/start is reused with deferred ingress; service activation failure restores the previous selection, while later application failures retain the accepted service. Unscheduled home only; no deployment or current.json change. See docs/home-service-release.md.
+
+- Production property-history deployment (2026-11-11): Property history is now active on production as well as home: exact home-tested library/API 1.0.1+jena.rc1.f4621e4dee0b (API digest 9064a52835c3). Added 21 history-vocabulary triples to production oldap:onto under batch/recovery locks with before-graph and additive rollback. Only API/identity restarted; public health and Fasnacht HTTP checks pass. Setup releases/current.json now retains this API image; no frontend changes. Recovery/evidence: docs/property-history-production-20261111.md. Older pending-production entries below are historical.
+
+- Home property-history deployment (2026-11-11): Property history is active on home.org: library/API 1.0.1+jena.rc1.f4621e4dee0b, immutable API digest 9064a52835c3. Added the 21 history-vocabulary triples to oldap:onto with a saved before-graph and additive rollback; no SHACL changes. Only API/identity restarted; production unchanged. Home requires the explicit setup release selection releases/home-property-history-20261111.json; stable current.json still selects the prior API. See docs/property-history-home-20261111.md.
+
+- Office backup notification (2026-11-11): November 10 Borg receipt confirms successful backup despite missing email. Receiver now waits for direct sendmail queue acceptance, avoiding the BSD mail/launchd child-lifetime race. Both notification-only launchd tests reached the owner; next scheduled arrival remains to be observed. See docs/production-backup-receiver.md.
+
+- Database synchronization (2026-11-10): `scripts/sync-database.py`, Make targets and `oldap-database-sync-home.yml` support verified latest-production-backup preparation and explicit local/home replacement. Preserve target configuration/media; retain RDF and Redis for rollback. Fresh production snapshots are separately opt-in. Source profiles support independent future installations. See docs/database-sync.md for commands, acceptance and current unscheduled-home boundary. Production fetch/prepare and local/home previews pass; real target replacement remains pending.
 
 - oldap-app 0.2.9 (2026-11-10): multi-platform image 0a5bd7223775 accepted and published; production image-only update passed, seven other container IDs unchanged, public HTTP/API health and browser shell pass. Owner accepts existing functional gaps pending a later review. Home now runs the identical digest; HTTP/API health, browser shell and unchanged sibling IDs verified. Selection/rollback: docs/oldap-app-0.2.9-release.md.
 

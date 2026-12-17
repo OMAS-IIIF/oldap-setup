@@ -1,0 +1,5 @@
+{
+  "fasnacht": "lrosenth/fasnachts-page@sha256:a5e9be6c7b11081ccd1e4dc67aa76553f776e2748a18ab75891e02dc5c71cd82",
+  "harvesters": "lrosenth/oldap-harvesters@sha256:6e8bb63adf34f94c722e887d4ce629df9648cd77d0242a399cf71017a9844517",
+  "harvesters_ocr": "lrosenth/oldap-harvesters@sha256:2291b9e35479fdaba57a9c47daa576f5d85bb3fd92ad9cad7bb4b389e9fddba3"
+}

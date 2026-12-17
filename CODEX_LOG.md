@@ -1,3 +1,9 @@
+### Update 2026-12-18 00:48
+- Decisions: Use scoped production pins and preserve Home and all schedules.
+- Implementation: Verified additive model, guarded backfill, frontend and both harvester selectors plus private KIMnet. See docs/production-holdings-20261218.md.
+- Open: Observe the next scheduled harvest.
+- Risks/Assumptions: Image rollback leaves additive metadata in place.
+
 ### Update 2026-12-15 00:39
 - Decisions: Enable production page counts and local DB-IP Country Lite lookup.
 - Implementation: Applied verified API/identity and frontend pins plus explicit storage and site policy. Confirmed two landing checks (VPN unknown, external CH), unchanged infrastructure and a clean final plan.

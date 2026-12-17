@@ -1,0 +1,75 @@
+{
+  "deployed_at": "2026-11-15T00:19:50.130031+01:00",
+  "target": "api.home.org",
+  "versions": {
+    "oldap-api": "1.2.1",
+    "oldaplib": "1.2.1",
+    "oldap-tools": "1.2.1"
+  },
+  "selection": {
+    "api": "lrosenth/oldap-api@sha256:415a617ec69500b0088a365d65565faeec6cf8e730cfdafd61dc58326aa4c084",
+    "tools": "lrosenth/oldap-tools@sha256:6c182c5a636831224945f73a5ca64e13bf69ba0b6bb7a53be4e7b331c13e3767"
+  },
+  "changed_containers": [
+    "oldap-api",
+    "compose-oldap-jena-identity-1"
+  ],
+  "unchanged_containers": [
+    "compose-oldap-jena-1",
+    "oldap-app",
+    "compose-salsah-2-1",
+    "fasnachts-page",
+    "caddy",
+    "redis"
+  ],
+  "http": {
+    "https://api.home.org/health": {
+      "status": 200,
+      "bytes": 67,
+      "body": {
+        "services": {
+          "jena": "reachable"
+        },
+        "status": "ok",
+        "version": "v1.2.1"
+      }
+    },
+    "https://api.home.org/status": {
+      "status": 200,
+      "bytes": 16
+    },
+    "https://fasnacht.home.org": {
+      "status": 200,
+      "bytes": 15689
+    },
+    "https://app.home.org": {
+      "status": 200,
+      "bytes": 4345
+    },
+    "https://api.home.org/admin/datamodel/shared/reifier-shape/shared:VisitShape": {
+      "status": 401,
+      "bytes": 39
+    },
+    "https://api.home.org/data/search/fasnacht/class/shared:MediaObject?limit=3": {
+      "status": 200,
+      "authentication": "anonymous short-lived token",
+      "bytes": 293,
+      "response_keys": []
+    }
+  },
+  "installed_package_versions": "API/library verified in running API; tools/library verified in network-disabled ephemeral container on home",
+  "final_plan": "no configuration changes",
+  "rollback": {
+    "compose_backup": "/opt/oldap/compose/routine-update-20261114T231736631877Z",
+    "image_selection": "releases/home-1.2.0.json"
+  },
+  "jena": "existing 1.1.0 retained",
+  "ontology_migration": "not required for this patch",
+  "production": "not changed",
+  "tools": "updated on-demand image selection; no import/job started",
+  "limits": [
+    "No live business-data write acceptance",
+    "HTTP checks used macOS system trust via curl; Python certifi does not include the home CA"
+  ],
+  "private_evidence": "/Users/rosenth/Library/Application Support/OLDAP/releases/20261115-1.2.1"
+}

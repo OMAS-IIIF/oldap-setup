@@ -1,0 +1,130 @@
+{
+  "verified_at": "2026-11-25T15:00:02.404460+01:00",
+  "target": "home.org",
+  "versions": {
+    "api": "1.2.6",
+    "oldaplib": "1.2.5",
+    "tools": "1.2.3",
+    "harvesters": "0.1.17",
+    "app": "0.2.11",
+    "fasnacht": "0.1.54",
+    "jena_service": "1.2.5",
+    "fuseki": "6.3.0"
+  },
+  "images": {
+    "app": "lrosenth/oldap-app@sha256:3e084fe78b30b27867e0d916fe2104b73936e05078e87615e82c0e91d0397333",
+    "fasnacht": "lrosenth/fasnachts-page@sha256:252cf39b323b8cc8dcba7a4eac81e6e9dd3da7a3232f2f1634ba0bf5b54947ec",
+    "api": "lrosenth/oldap-api@sha256:94dd8aa92c444d79d3e4159031a3210201bb5965b0cc9624c6a1c3d48edf4e43",
+    "tools": "lrosenth/oldap-tools@sha256:4e2a4e80e7a9adeee737d6af2875fc8eda2a438ed94cea137d6416f15bddf378",
+    "harvesters": "lrosenth/oldap-harvesters@sha256:003e52976fc9feefaabc506aafb999d7d725796439ba96096e4036e6e2e48bd2",
+    "harvesters_ocr": "lrosenth/oldap-harvesters@sha256:71837f94a757500262a31c1bb01531c3a4dd75b8221dd4c4bfb35ac97c3f8281"
+  },
+  "changed_containers": [
+    "compose-oldap-jena-1",
+    "compose-oldap-jena-identity-1",
+    "oldap-api"
+  ],
+  "unchanged_containers": [
+    "caddy",
+    "compose-salsah-2-1",
+    "fasnachts-page",
+    "oldap-app",
+    "redis"
+  ],
+  "api_smoke": {
+    "health": {
+      "status": "ok"
+    },
+    "api": "1.2.6",
+    "library": "1.2.5",
+    "redis_client": "8.2.0",
+    "fulltext": [
+      {
+        "field": "archiveMediaObjectTitle",
+        "term": "Laterne",
+        "sample_hits": 5
+      },
+      {
+        "field": "archiveMediaObjectText",
+        "term": "Fasnacht",
+        "sample_hits": 5
+      }
+    ]
+  },
+  "native_amd64_ocr": {
+    "exit": 0,
+    "seconds": 21.58,
+    "lines": 39,
+    "characters": 1184,
+    "model_sha256": "542970897c3d4d4283e536d3270d86a91708ea2bff9b2bed97a1d5c7f6a569fe",
+    "page_sha256": "98ba3cd941c6f2e3c3e0992536c0dba7e69815e95afc5afcc5109d6c781e8b3d",
+    "text_sha256": "dbfe9d7ff5edd4cbfb7f32a81344b20bb5a5176474bfd06dadd2f46673a87e3f"
+  },
+  "browser": [
+    {
+      "url": "https://app.home.org/en",
+      "finalUrl": "https://app.home.org/en",
+      "status": 200,
+      "javascriptErrors": [],
+      "textExcerpt": "About\nen\nProjects\nHello\n\u00d7\nHello World\n\u00a9 Lukas & Manuel Rosenthaler (2025, 2026)\nPath: /en \u00a0"
+    },
+    {
+      "url": "https://fasnacht.home.org/",
+      "finalUrl": "https://fasnacht.home.org/landingpage",
+      "status": 200,
+      "javascriptErrors": [],
+      "textExcerpt": "Erz\u00e4hlen. Bewahren. Weitergeben.\n\nDie Basler Fasnacht ist seit 2017 immaterielles Weltkulturerbe der UNESCO. D"
+    },
+    {
+      "url": "https://fasnacht.home.org/archive",
+      "finalUrl": "https://fasnacht.home.org/archive",
+      "status": 200,
+      "javascriptErrors": [],
+      "textExcerpt": "Home\n/\nArchiv\nSuchen\nAktualisieren\nFilter +\nAlle 0\nMedien 0\nGegenst\u00e4nde 0\nAnl\u00e4sse 0\nAlle Daten: 0\nSortierung:\n"
+    },
+    {
+      "url": "https://fasnacht.home.org/geschichten",
+      "finalUrl": "https://fasnacht.home.org/geschichten",
+      "status": 200,
+      "javascriptErrors": [],
+      "textExcerpt": "Home\n/\nGeschichten\n\nDie Fasnacht schreibt viele Geschichten \u2013 hier werden sie erz\u00e4hlt: Ob aus den Vereinen, de"
+    },
+    {
+      "url": "https://fasnacht.home.org/mitmachen",
+      "finalUrl": "https://fasnacht.home.org/mitmachen",
+      "status": 200,
+      "javascriptErrors": [],
+      "textExcerpt": "Home\n/\nMitmachen\n\nDie Fasnacht wird von vielen getragen \u2013 und bleibt dadurch lebendig. Unter Mitmachen findest"
+    },
+    {
+      "url": "https://fasnacht.home.org/login",
+      "finalUrl": "https://fasnacht.home.org/login",
+      "status": 200,
+      "javascriptErrors": [],
+      "textExcerpt": "Sign in\n\nAnmeldung zu fasnacht.digital\n\nUser-ID\nPasswort\nPasswort vergessen?\nAnmelden"
+    },
+    {
+      "url": "https://fasnacht.home.org/admin",
+      "finalUrl": "https://fasnacht.home.org/admin",
+      "status": 200,
+      "javascriptErrors": [],
+      "textExcerpt": "Keine Berechtigung\n\nDu bist nicht eingeloggt oder deine Sitzung ist abgelaufen.\n\nZum Login"
+    }
+  ],
+  "deployment_tests": 41,
+  "final_plan": "Service unchanged; all six application selections unchanged.",
+  "service_rollback_receipt": "/opt/oldap/compose/service-update-4269172q/selection",
+  "application_rollback_receipt": "/opt/oldap/compose/routine-update-20261125T135811356591Z",
+  "business_data_writes": false,
+  "production_changed": false,
+  "private_evidence": "/Users/rosenth/Library/Application Support/OLDAP/releases/20261125-home-update",
+  "archive_browser": {
+    "loaded": true,
+    "total": 1103,
+    "media": 666,
+    "objects": 422,
+    "events": 15,
+    "unexpected_http_failures": [],
+    "anonymous_refresh_401": "Expected for a new unauthenticated browser session."
+  }
+}

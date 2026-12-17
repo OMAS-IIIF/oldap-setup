@@ -1,0 +1,74 @@
+{
+  "deployed_at": "2026-11-15T00:31:23.899147+01:00",
+  "target": "dhlab-oldap.dhlab.unibas.ch",
+  "public_api": "https://api.oldap.org",
+  "versions": {
+    "oldap-api": "1.2.1",
+    "oldaplib": "1.2.1"
+  },
+  "selection": {
+    "api": "lrosenth/oldap-api@sha256:415a617ec69500b0088a365d65565faeec6cf8e730cfdafd61dc58326aa4c084",
+    "tools": "lrosenth/oldap-tools@sha256:6c182c5a636831224945f73a5ca64e13bf69ba0b6bb7a53be4e7b331c13e3767"
+  },
+  "provenance": "Exact home-accepted immutable 1.2.1 images; no rebuild",
+  "changed_containers": [
+    "oldap-api",
+    "compose-oldap-jena-identity-1"
+  ],
+  "unchanged_containers": [
+    "compose-oldap-jena-1",
+    "oldap-app",
+    "compose-salsah-2-1",
+    "fasnachts-page",
+    "caddy",
+    "redis"
+  ],
+  "http": {
+    "https://api.oldap.org/health": {
+      "status": 200,
+      "bytes": 67,
+      "body": {
+        "services": {
+          "jena": "reachable"
+        },
+        "status": "ok",
+        "version": "v1.2.1"
+      }
+    },
+    "https://api.oldap.org/status": {
+      "status": 200,
+      "bytes": 16
+    },
+    "https://fasnacht.digital": {
+      "status": 200,
+      "bytes": 15693
+    },
+    "https://app.oldap.org": {
+      "status": 200,
+      "bytes": 4349
+    },
+    "https://api.oldap.org/admin/datamodel/shared/reifier-shape/shared:VisitShape": {
+      "status": 401,
+      "bytes": 39
+    },
+    "https://api.oldap.org/data/search/fasnacht/class/shared:MediaObject?limit=3": {
+      "status": 200,
+      "authentication": "anonymous short-lived token",
+      "returned_records": 3
+    }
+  },
+  "final_plan": "no configuration changes",
+  "rollback": {
+    "compose_backup": "/opt/oldap/compose/routine-update-20261114T232952198888Z",
+    "image_selection": "releases/production-1.2.0.json"
+  },
+  "tools": "No installed tools service; release selection pins 1.2.1 without provisioning",
+  "jena": "Existing 1.1.0 retained",
+  "ontology_migration": "Not required for this patch",
+  "current_selection": "Only API/tools entries updated; other entries preserved",
+  "limits": [
+    "No production business-data writes used for acceptance",
+    "No media VM deployment or batch jobs started"
+  ],
+  "private_evidence": "/Users/rosenth/Library/Application Support/OLDAP/releases/20261115-1.2.1-production"
+}

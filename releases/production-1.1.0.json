@@ -1,0 +1,6 @@
+{
+  "api": "lrosenth/oldap-api@sha256:b85f35e78784106544485011e07769dd0e4c7859b556cd39a63b0df6a272c19e",
+  "tools": "lrosenth/oldap-tools@sha256:11cd0eb3484b5824f3d709208c18e343f9848aa5b7954ea13106c6bcd168ee3c",
+  "harvesters": "lrosenth/oldap-harvesters@sha256:9f89800e0170ee786794a335e2656afe0c4b06dc1339bd6f57d858667984b4f2",
+  "harvesters_ocr": "lrosenth/oldap-harvesters@sha256:494840035fd3c11fdfac2983b085ae1e25d6c60617b8cbd9cda6d6768905abf5"
+}

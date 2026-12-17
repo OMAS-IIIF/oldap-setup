@@ -1,0 +1,68 @@
+{
+  "target": "production",
+  "verified_at": "2026-11-27T15:09:21.843901+01:00",
+  "images": {
+    "app": "lrosenth/oldap-app@sha256:3e084fe78b30b27867e0d916fe2104b73936e05078e87615e82c0e91d0397333",
+    "fasnacht": "lrosenth/fasnachts-page@sha256:13cdec0625e6b02ea965b98d2a5be73d150ce8e2f835f3a867d629538a75dc6f",
+    "api": "lrosenth/oldap-api@sha256:f856a177970daa928a84360f80c00e019de9e7964252e455007a51f2079aef92",
+    "tools": "lrosenth/oldap-tools@sha256:89e8ab98235342c4a4cc6c001894033dadd3037b9806be4661828c1290b41ae7",
+    "harvesters": "lrosenth/oldap-harvesters@sha256:e649176b77104a0a008a0af34162f03f3b7c0c453a3fb280000887817fa66e7d",
+    "harvesters_ocr": "lrosenth/oldap-harvesters@sha256:cddc7d7932d775995789a4f468ee2bf89980f2f967366b8436bf6a577a44638f"
+  },
+  "versions": {
+    "api": "1.2.7",
+    "library": "1.2.6",
+    "jena": "1.2.6",
+    "fasnacht": "0.1.57",
+    "tools_image": "1.2.4",
+    "harvesters": "0.1.18"
+  },
+  "tools": "On-demand image verified; no production Compose service configured.",
+  "final_plan": "Jena and all installed selections current",
+  "lock_released": "oldap-service-service-update-6lqa3izd",
+  "timers_active": true,
+  "service_rollback": "/opt/oldap/compose/service-update-6lqa3izd/selection",
+  "application_rollback": "/opt/oldap/compose/routine-update-20261127T140901271785Z",
+  "api": {
+    "health": {
+      "status": "ok"
+    },
+    "api": "1.2.7",
+    "library": "1.2.6",
+    "redis_client": "8.2.0",
+    "fulltext": [
+      {
+        "field": "archiveMediaObjectTitle",
+        "term": "Laterne",
+        "sample_hits": 5
+      },
+      {
+        "field": "archiveMediaObjectText",
+        "term": "Fasnacht",
+        "sample_hits": 5
+      }
+    ]
+  },
+  "staging": {
+    "folder": "[private staging folder]",
+    "account_source": "production API service account",
+    "status": 200,
+    "elapsed_seconds": 2.46,
+    "visible_entries": 1,
+    "expected_visible_file": "002.jpg",
+    "api": "1.2.7",
+    "library": "1.2.6"
+  },
+  "archive_counters": [
+    "Alle 1104",
+    "Medien 666",
+    "Gegenst\u00e4nde 423",
+    "Anl\u00e4sse 15"
+  ],
+  "browser": "Deployed frontend with simulated HTTP 503: retry, populated folder, empty folder and stale response after navigation passed.",
+  "first_attempt": "Recovery check held the recovery lock before drain. Verified service health and absent maintenance marker, released that attempt\u2019s coordination and retried.",
+  "backup_schedule": "Daily 03:15 Europe/Zurich",
+  "harvest_schedule": "Sunday 05:00 Europe/Zurich",
+  "media_containers_preserved": true,
+  "rollback_images": "releases/production-20261127-rollback.json"
+}

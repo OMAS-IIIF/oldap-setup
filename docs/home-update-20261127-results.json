@@ -1,0 +1,106 @@
+{
+  "target": "home.org",
+  "verified_at": "2026-11-27T14:34:56.922149+01:00",
+  "versions": {
+    "api": "1.2.7",
+    "oldaplib": "1.2.6",
+    "jena": "1.2.6",
+    "fuseki": "6.3.0",
+    "fasnacht": "0.1.57",
+    "tools": "1.2.4",
+    "harvesters": "0.1.18"
+  },
+  "images": {
+    "app": "lrosenth/oldap-app@sha256:3e084fe78b30b27867e0d916fe2104b73936e05078e87615e82c0e91d0397333",
+    "fasnacht": "lrosenth/fasnachts-page@sha256:13cdec0625e6b02ea965b98d2a5be73d150ce8e2f835f3a867d629538a75dc6f",
+    "api": "lrosenth/oldap-api@sha256:f856a177970daa928a84360f80c00e019de9e7964252e455007a51f2079aef92",
+    "tools": "lrosenth/oldap-tools@sha256:89e8ab98235342c4a4cc6c001894033dadd3037b9806be4661828c1290b41ae7",
+    "harvesters": "lrosenth/oldap-harvesters@sha256:e649176b77104a0a008a0af34162f03f3b7c0c453a3fb280000887817fa66e7d",
+    "harvesters_ocr": "lrosenth/oldap-harvesters@sha256:cddc7d7932d775995789a4f468ee2bf89980f2f967366b8436bf6a577a44638f"
+  },
+  "staging": {
+    "folder": "[private staging folder]",
+    "account_source": "Home API service account",
+    "status": 200,
+    "elapsed_seconds": 0.75,
+    "visible_entries": 1,
+    "expected_visible_file": "002.jpg",
+    "api": "1.2.7",
+    "library": "1.2.6"
+  },
+  "api": {
+    "health": {
+      "status": "ok"
+    },
+    "api": "1.2.7",
+    "library": "1.2.6",
+    "redis_client": "8.2.0",
+    "fulltext": [
+      {
+        "field": "archiveMediaObjectTitle",
+        "term": "Laterne",
+        "sample_hits": 5
+      },
+      {
+        "field": "archiveMediaObjectText",
+        "term": "Fasnacht",
+        "sample_hits": 5
+      }
+    ]
+  },
+  "final_plan": "Jena and all six selected image components are current.",
+  "ocr": {
+    "host": "api.home.org",
+    "image": "lrosenth/oldap-harvesters@sha256:cddc7d7932d775995789a4f468ee2bf89980f2f967366b8436bf6a577a44638f",
+    "platform": "linux/amd64",
+    "exit": 0,
+    "seconds": 21.2,
+    "lines": 39,
+    "characters": 1184,
+    "model_sha256": "542970897c3d4d4283e536d3270d86a91708ea2bff9b2bed97a1d5c7f6a569fe",
+    "page_sha256": "98ba3cd941c6f2e3c3e0992536c0dba7e69815e95afc5afcc5109d6c781e8b3d",
+    "text_sha256": "dbfe9d7ff5edd4cbfb7f32a81344b20bb5a5176474bfd06dadd2f46673a87e3f"
+  },
+  "staging_before": {
+    "folder": "[private staging folder]",
+    "account_source": "Home API service account",
+    "status": 200,
+    "elapsed_seconds": 2.12,
+    "visible_entries": 1,
+    "expected_visible_file": "002.jpg",
+    "api": "1.2.6",
+    "library": "1.2.5"
+  },
+  "archive": {
+    "counters": [
+      "Alle 1103",
+      "Medien 666",
+      "Gegenst\u00e4nde 422",
+      "Anl\u00e4sse 15"
+    ],
+    "public_fulltext": [
+      {
+        "field": "archiveMediaObjectTitle",
+        "term": "Laterne",
+        "sample_hits": 5
+      },
+      {
+        "field": "archiveMediaObjectText",
+        "term": "Fasnacht",
+        "sample_hits": 5
+      }
+    ]
+  },
+  "browser": {
+    "target": "deployed Home frontend",
+    "api_responses": "simulated",
+    "result": "Browser passed: 503, retry, populated folder and genuinely empty folder.",
+    "late_failure_after_navigation": "passed"
+  },
+  "rollback": {
+    "previous_images": "releases/home-20261127-rollback.json",
+    "previous_service": "releases/jena-service-1.2.5.json",
+    "service_selection": "/opt/oldap/compose/service-update-gds9h5yt/selection",
+    "application_receipt": "/opt/oldap/compose/routine-update-20261127T133415898286Z"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "version": "1.2.6",
+  "files": {
+    "FUSEKI_LICENSE": "bad8fc8b3ec3c71fef57db91c8f5499c0b67280d81c1726859ccab0ae69c0247",
+    "FUSEKI_NOTICE": "ed36f7063783e0cf2030906d37d3b9c6e89f52890d985593c4ea537848243c4b",
+    "backup.py": "ed116b48c4ef6fe3597464414089dc3d76ee6fb87cb773412b412ba53e3b6ce1",
+    "build.json": "d70270d38a910c4ed69e61b8c6f9bea6254b4d75ed47ac430b6517df5a05333b",
+    "lib/fuseki-server.jar": "67f8b4f6ee0013ee46a8d8cc1a056513ecbb624aee545113f45538c7c1aacc96",
+    "lib/oldap-jena-service-1.2.6.jar": "b68a03f16883713da8fa8b36dba5ceab7f1718b6595317ed34f5789038b644fe",
+    "start": "402f336b612a6fe0a76dee0d689a254470562b937fe8defdc9fd3c0bf6a2a224"
+  }
+}

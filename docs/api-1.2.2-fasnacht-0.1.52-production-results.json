@@ -1,0 +1,176 @@
+{
+  "deployed_at": "2026-11-16T00:13:11.918517+01:00",
+  "target": "dhlab-oldap.dhlab.unibas.ch",
+  "versions": {
+    "oldap-api": "1.2.2",
+    "oldaplib": "1.2.1",
+    "fasnachts-page": "0.1.52"
+  },
+  "selection": {
+    "api": "lrosenth/oldap-api@sha256:aff1d3dd2a133290358ff3951c1a976a98ef82df9df86fe2d2d7927f3d5bcdba",
+    "fasnacht": "lrosenth/fasnachts-page@sha256:3c355e5805444b905c480451d30d15505fcf0df269b4aea31cd243a14dac2231"
+  },
+  "provenance": "Exact published, home-accepted immutable images; no rebuild",
+  "changed_containers": [
+    "oldap-api",
+    "compose-oldap-jena-identity-1",
+    "fasnachts-page"
+  ],
+  "unchanged_containers": [
+    "compose-oldap-jena-1",
+    "redis",
+    "caddy",
+    "oldap-app",
+    "compose-salsah-2-1"
+  ],
+  "http": {
+    "https://api.oldap.org/health": {
+      "status": 200,
+      "bytes": 67,
+      "body": {
+        "services": {
+          "jena": "reachable"
+        },
+        "status": "ok",
+        "version": "v1.2.2"
+      }
+    },
+    "https://api.oldap.org/status": {
+      "status": 200,
+      "bytes": 16
+    },
+    "https://fasnacht.digital/landingpage": {
+      "status": 200,
+      "bytes": 15693
+    },
+    "https://app.oldap.org": {
+      "status": 200,
+      "bytes": 4349
+    }
+  },
+  "browser": {
+    "base": "https://fasnacht.digital",
+    "publicDefault": "object",
+    "retainedTab": true,
+    "sourceDefault": "internal",
+    "publicationAndSourceRequests": true,
+    "checkbox": true,
+    "placementPreview": true,
+    "destinationSelection": true,
+    "nestedDialogOnTop": true,
+    "contentWrites": 0,
+    "javascriptErrors": []
+  },
+  "public_browser": [
+    {
+      "width": 1440,
+      "path": "/landingpage",
+      "status": 200,
+      "bodyTextLength": 423,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "path": "/archive",
+      "status": 200,
+      "bodyTextLength": 277,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "path": "/geschichten",
+      "status": 200,
+      "bodyTextLength": 473,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "path": "/landingpage",
+      "status": 200,
+      "bodyTextLength": 423,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "path": "/archive",
+      "status": 200,
+      "bodyTextLength": 284,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "path": "/geschichten",
+      "status": 200,
+      "bodyTextLength": 8829,
+      "errors": []
+    }
+  ],
+  "placement": {
+    "api": "1.2.2",
+    "library": "1.2.1",
+    "checks": [
+      {
+        "reader": "public",
+        "direct_media": 20,
+        "direct_seconds": 0.185,
+        "entries": [
+          {
+            "media": 255,
+            "unassigned": 255,
+            "seconds": 0.176
+          },
+          {
+            "media": 1,
+            "unassigned": 1,
+            "seconds": 0.195
+          },
+          {
+            "media": 6,
+            "unassigned": 6,
+            "seconds": 0.158
+          }
+        ]
+      },
+      {
+        "reader": "configured-account",
+        "direct_media": 20,
+        "direct_seconds": 0.195,
+        "entries": [
+          {
+            "media": 255,
+            "unassigned": 255,
+            "seconds": 0.205
+          },
+          {
+            "media": 1,
+            "unassigned": 1,
+            "seconds": 0.185
+          },
+          {
+            "media": 7,
+            "unassigned": 6,
+            "seconds": 0.167
+          }
+        ]
+      }
+    ]
+  },
+  "history": {
+    "status": 200,
+    "property": "schema:description",
+    "snapshots": 0,
+    "writes": 0
+  },
+  "rollback": {
+    "compose_backup": "/opt/oldap/compose/routine-update-20261115T230927587875Z",
+    "selection": {
+      "api": "lrosenth/oldap-api@sha256:415a617ec69500b0088a365d65565faeec6cf8e730cfdafd61dc58326aa4c084",
+      "fasnacht": "lrosenth/fasnachts-page@sha256:b53439bad2e4bf170150d32451d7faef771609a6feffeb8850281f7e1b92dd80"
+    }
+  },
+  "final_partial_plan": "No configuration changes",
+  "business_data_writes": false,
+  "migration": false,
+  "default_selection_reconciliation": "Harvester standard/OCR references reconciled to the already installed production-1.1.0 selection; no harvester deployment or jobs",
+  "private_evidence": "/Users/rosenth/Library/Application Support/OLDAP/releases/20261116-api-1.2.2-fasnacht-0.1.52-production"
+}

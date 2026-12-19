@@ -144,3 +144,34 @@ service maintenance. Both targets share the two-host drain/recovery implementati
 application images follow through the existing image-only boundary.
 See [complete service release](home-service-release.md). Ordinary routine applies
 refuse an active recovery maintenance marker; plan modes remain read-only.
+
+## Mobile media on the production API
+
+The optional [API overlay](../mobile-media-api-compose.yml) gives only
+`oldap-api` the private `/opt/oldap/compose/mobile-media-api.env` file.
+Keep it root-owned (0600) with one raw, unquoted value per line. Never
+print the expanded Compose configuration. Include the file in private
+configuration backups. Home and development use independent settings.
+
+- `OLDAP_MOBILE_MEDIA_SERVICE_JWT_SECRET` must match the production media
+  worker's dedicated key. Coordinate rotation on both hosts.
+- `OLDAP_MOBILE_MEDIA_SERVICE_USER` is `mobilemedia`. The active OLDAP account
+  has no project memberships, roles or administrator grants. The API checks
+  the upload owner's permissions separately.
+- `OLDAP_MOBILE_MEDIA_SERVICE_PASSWORD` is the dedicated production password.
+  Never pass it to the media worker or the Jena identity callback.
+
+Select the overlay in the core `COMPOSE_FILE` before `routine-images.yml`.
+Keep batch selectors unchanged. For initial provisioning, hold the standard
+maintenance and recovery locks, retain a private copy of the previous selection,
+and compare resolved services in memory. Only the API's three settings may
+change. The routine image workflow preserves the selected overlay. A credential
+change alone requires API recreation even when the image digest stays the same.
+
+Check the worker's regular lifecycle polls and API errors after activation.
+An empty queue returns HTTP 204. A successful claim can lease real work, so
+use a synthetic worker check only with a confirmed empty outbox. Test upload
+writes and replay on disposable data. An image rollback preserves credentials.
+To undo initial configuration separately, restore the previous selector under
+the same locks after checking for intervening changes, then recreate the API.
+Do not remove a service account while its credentials are in use.

@@ -8,3 +8,6 @@
 # Private RDF snapshots and prepared database copies
 /rdf-bundle-*/
 /rdf-dump-*/
+
+# Private credentials for the optional mobile worker API integration
+/mobile-media-api.env

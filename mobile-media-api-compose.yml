@@ -1,0 +1,8 @@
+# Select explicitly after provisioning the API-only file (root:root, 0600).
+# Raw values preserve the worker's signing secret without Compose interpolation.
+services:
+  oldap-api:
+    env_file:
+      - path: ./mobile-media-api.env
+        format: raw
+        required: true

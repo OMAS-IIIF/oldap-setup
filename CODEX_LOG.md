@@ -1,3 +1,9 @@
+### Update 2026-12-19 02:37
+- Decisions: Deploy API/identity 1.2.20 to production only. Provision mobilemedia without roles, projects or admin permissions. Use the existing media worker signing key and a separate production password.
+- Implementation: Pin the published image and rollback digest. Select mobile-media-api-compose.yml for the API alone. Verify login, private file permissions, empty claims returning HTTP 204 from the worker, four archive checks with 1,397 hits each, and unchanged repeat plan. Passed 21 setup tests.
+- Open: No real upload was created in production. Keep API and media worker secrets synchronized during future rotation.
+- Risks/Assumptions: Image rollback retains the credential overlay. Private backups under /opt/oldap/compose/mobile-media-update-jwoilu0f and /opt/oldap/compose/routine-update-20261219T013638918291Z. Jena, Redis, frontends and media worker were not replaced.
+
 ### Update 2026-12-19 02:18
 - Decisions: Activate Jena service 1.2.16 and API/identity 1.2.19 with oldaplib 1.2.16 on Production. Keep Home on its existing selection.
 - Implementation: Pin production-jena-identity-20261219 and rollback, split service defaults and verify all seven installed files, idle setting, package versions, request IDs and readiness. Repeat plan unchanged. Four Chromium sessions returned 1,397 hits each without 5xx. Service workflow tests passed (16 plus eight subtests).

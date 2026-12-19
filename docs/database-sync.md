@@ -20,6 +20,10 @@ unscheduled home installation and refuses installed backup/harvest coordination
 until that workflow is integrated. Production is never an allowed reset target.
 
 Source and target Fuseki JAR hashes and the OLDAP storage format must match.
+For versioned production releases, prepare reads the archived Compose selection,
+checks the read-only Jena mount and verifies the selected build manifest against
+its directory digest. Older releases retained in the same backup may differ.
+Without a selected override, all archived runtime builds must agree.
 This does not upgrade application images or prove compatibility of arbitrary
 future application versions. Keep source and target application releases aligned.
 

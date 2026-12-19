@@ -119,6 +119,40 @@ def inventory(root):
     return {'files': files, 'directories': directories}
 
 
+def active_build(tar, source):
+    """Resolve the read-only Jena mount from the snapshot's own Compose selection."""
+    compose = 'opt/oldap/compose/'
+
+    def read_unique(name):
+        members = [m for m in tar if m.name == name]
+        if len(members) != 1 or not members[0].isfile():
+            raise ValueError('Missing or ambiguous active release evidence')
+        return tar.extractfile(members[0]).read()
+
+    env = read_unique(compose + '.env').decode().splitlines()
+    selections = [line.split('=', 1)[1] for line in env if line.startswith('COMPOSE_FILE=')]
+    if len(selections) != 1:
+        raise ValueError('Ambiguous Compose selection')
+    overrides = [name for name in selections[0].split(':') if name.startswith('service-release-')]
+    if not overrides:
+        return None
+    if len(overrides) != 1 or not re.fullmatch(r'service-release-[a-f0-9]{64}\.json', overrides[0]):
+        raise ValueError('Missing or ambiguous active service override')
+    override = json.loads(read_unique(compose + overrides[0]))
+    volumes = override['services']['oldap-jena']['volumes']
+    mounts = [v for v in volumes if v['target'] == '/opt/oldap-jena/release']
+    if len(mounts) != 1 or mounts[0]['type'] != 'bind' or mounts[0]['read_only'] is not True:
+        raise ValueError('Invalid Jena release mount')
+    path = mounts[0]['source']
+    prefix = '/' + source['runtime_prefix'] + '/releases/service-'
+    if not path.startswith(prefix) or not re.fullmatch('[a-f0-9]{64}', path[len(prefix):]):
+        raise ValueError('Unexpected Jena release directory')
+    raw = read_unique(path[1:] + '/build.json')
+    if hashlib.sha256(raw).hexdigest() != path[len(prefix):]:
+        raise ValueError('Active build digest mismatch')
+    return json.loads(raw)
+
+
 def prepare(source, source_name, archive, marker, output):
     """Extract only RDF storage/index state; never restore server secrets/configuration."""
     data = manifest(json.loads(ordinary(marker).read_text()), source)
@@ -140,6 +174,11 @@ def prepare(source, source_name, archive, marker, output):
                 selected.append((member, relative))
             elif path.is_relative_to(source['runtime_prefix']) and path.name == 'build.json' and member.isfile():
                 releases.append(json.load(tar.extractfile(member)))
+        # Legacy snapshots without a Compose override must agree across all builds.
+        if any(m.name == 'opt/oldap/compose/.env' for m in tar):
+            active = active_build(tar, source)
+            if active is not None:
+                releases = [active]
         if not selected or not releases or any(r.get('fuseki_sha256') != source['fuseki_sha256'] for r in releases):
             raise ValueError('Missing dataset or incompatible Fuseki release evidence')
         output.mkdir(mode=0o700, parents=True)

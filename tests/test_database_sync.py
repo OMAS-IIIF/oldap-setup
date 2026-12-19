@@ -195,3 +195,32 @@ def test_local_plan_uses_configured_jar_and_rejects_launcher_outside_root(tmp_pa
     agent.write_bytes(plistlib.dumps(settings))
     with pytest.raises(ValueError, match='Unexpected local Jena launcher'):
         sync.target_paths('local')
+
+
+@pytest.mark.parametrize('case', ['active', 'incompatible', 'ambiguous', 'bad_digest', 'missing'])
+def test_snapshot_selects_only_verified_active_build(tmp_path, case):
+    """An inactive build can neither block nor authorize a reset with a selected release."""
+    compose = 'opt/oldap/compose/'
+    name = 'service-release-' + 'a' * 64 + '.json'
+    jar = b'wrong' if case == 'incompatible' else b'fuseki'
+    build = json.dumps({'fuseki_sha256': sync.hashlib.sha256(jar).hexdigest()}).encode()
+    directory = 'runtime/releases/service-' + sync.hashlib.sha256(build).hexdigest()
+    mount = {'source': '/' + directory, 'target': '/opt/oldap-jena/release',
+             'type': 'bind', 'read_only': True}
+    override = {'services': {'oldap-jena': {'volumes': [mount]}}}
+    selection = name + ':' + name if case == 'ambiguous' else name
+    entries = {
+        compose + '.env': f'COMPOSE_FILE=docker-compose.yml:{selection}\n'.encode(),
+        compose + name: json.dumps(override).encode(),
+        'runtime/release/build.json': b'{"fuseki_sha256":"obsolete"}',
+    }
+    if case != 'missing':
+        entries[directory + '/build.json'] = build + (b' ' if case == 'bad_digest' else b'')
+    source, archive, marker, bundle = fixture(tmp_path, entries)
+    if case == 'active':
+        sync.prepare(source, 'fixture', archive, marker, bundle)
+        assert (bundle / 'dataset').is_dir()
+    else:
+        with pytest.raises(ValueError):
+            sync.prepare(source, 'fixture', archive, marker, bundle)
+        assert not bundle.exists()

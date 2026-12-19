@@ -28,6 +28,12 @@
 - Open: Early anonymous archive checks returned 1,441 or 1,451 hits and intermittent 500/503 responses. The final five runs matched the pre-deployment 1,397 hits without server errors. Cause undetermined.
 - Risks/Assumptions: No migration or live permission edits. Private rollback backup in /opt/oldap/compose/routine-update-20261219T001812095106Z.
 
+### Update 2026-12-19 00:16
+- Decisions: Check the active Jena release when snapshots include historical installations.
+- Implementation: Resolve the archived Compose override, verify the mount, build digest and Fuseki hash. Added five regression cases. All 20 database sync tests pass.
+- Open: Media files remain a separate transfer.
+- Risks/Assumptions: Legacy snapshots without a selected override still require matching builds.
+
 ### Update 2026-12-18 00:58
 - Decisions: Preserve separate Home and Production image selections, verify the complete Jena 1.2.9 package and exclude private RDF archives.
 - Implementation: Consolidated pending November and December records, backup and SMTP changes, guarded service releases and development database sync. Verified both distributions, ten image digests, five Ansible syntax checks and 81 tests with 40 subtests.

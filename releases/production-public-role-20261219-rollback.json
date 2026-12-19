@@ -1,0 +1,5 @@
+{
+  "api": "lrosenth/oldap-api@sha256:8652261be213cb58b2fff5702397b1c5e11a4d0657a505b5aac6e208ec6e0759",
+  "app": "lrosenth/oldap-app@sha256:28d0eff7a91b780b85f6b28f45b73a96b7b64856f027b888cae6bdf7bb8dc2fe",
+  "fasnacht": "lrosenth/fasnachts-page@sha256:a5e9be6c7b11081ccd1e4dc67aa76553f776e2748a18ab75891e02dc5c71cd82"
+}

@@ -1,3 +1,9 @@
+### Update 2026-12-19 01:20
+- Decisions: Deploy API 1.2.17 (including identity), app 0.2.14 and FasnachtsPage 0.1.71 to production only.
+- Implementation: Recorded production-public-role-20261219 release and rollback pins. Verified Jena 1.2.9 files, unchanged Jena and Redis containers, API health, public pages and a clean repeat plan.
+- Open: Early anonymous archive checks returned 1,441 or 1,451 hits and intermittent 500/503 responses. The final five runs matched the pre-deployment 1,397 hits without server errors. Cause undetermined.
+- Risks/Assumptions: No migration or live permission edits. Private rollback backup in /opt/oldap/compose/routine-update-20261219T001812095106Z.
+
 ### Update 2026-12-18 00:58
 - Decisions: Preserve separate Home and Production image selections, verify the complete Jena 1.2.9 package and exclude private RDF archives.
 - Implementation: Consolidated pending November and December records, backup and SMTP changes, guarded service releases and development database sync. Verified both distributions, ten image digests, five Ansible syntax checks and 81 tests with 40 subtests.

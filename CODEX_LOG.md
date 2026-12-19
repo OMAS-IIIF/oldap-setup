@@ -1,3 +1,9 @@
+### Update 2026-12-19 01:52
+- Decisions: Promote API 1.2.18 with oldaplib 1.2.15 and FasnachtsPage 0.1.72 to production only.
+- Implementation: Record production-list-prefix-20261219 and rollback pins. Verified installed versions, Jena manifest, unchanged Redis, Jena and app containers, API health and a clean repeat plan. First searches returned 1,640 compact roles, 17 classifications and 1,409 types. Four independent Chromium sessions each returned 1,397 hits with 54 duplicates suppressed.
+- Open: No archive 5xx during verification. Earlier transient errors remain a separate issue.
+- Risks/Assumptions: No data migration. Private backup in /opt/oldap/compose/routine-update-20261219T005124262934Z.
+
 ### Update 2026-12-19 01:20
 - Decisions: Deploy API 1.2.17 (including identity), app 0.2.14 and FasnachtsPage 0.1.71 to production only.
 - Implementation: Recorded production-public-role-20261219 release and rollback pins. Verified Jena 1.2.9 files, unchanged Jena and Redis containers, API health, public pages and a clean repeat plan.

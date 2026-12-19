@@ -1,3 +1,9 @@
+### Update 2026-12-19 23:27
+- Decisions: Deploy API and identity 1.2.21 to production. Keep exporter active without project membership, administrative permissions or roles.
+- Implementation: Pin the accepted multi-architecture image and rollback reference. Verified seven Jena files, unchanged infrastructure, API health, exporter login and listing, 404 for hidden and missing folder estimates, HTTP 200 on worker polls and a clean repeat plan. 21 setup tests passed.
+- Open: No live ZIP job created. Full ZIP workflow exercised in isolation.
+- Risks/Assumptions: Image rollback does not restore permissions. Private backups under /opt/oldap/compose/routine-update-20261219T222616767379Z and /opt/oldap/compose/exporter-permissions-jwa9mncb.
+
 ### Update 2026-12-19 02:37
 - Decisions: Deploy API/identity 1.2.20 to production only. Provision mobilemedia without roles, projects or admin permissions. Use the existing media worker signing key and a separate production password.
 - Implementation: Pin the published image and rollback digest. Select mobile-media-api-compose.yml for the API alone. Verify login, private file permissions, empty claims returning HTTP 204 from the worker, four archive checks with 1,397 hits each, and unchanged repeat plan. Passed 21 setup tests.

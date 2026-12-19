@@ -1,3 +1,9 @@
+### Update 2026-12-19 02:18
+- Decisions: Activate Jena service 1.2.16 and API/identity 1.2.19 with oldaplib 1.2.16 on Production. Keep Home on its existing selection.
+- Implementation: Pin production-jena-identity-20261219 and rollback, split service defaults and verify all seven installed files, idle setting, package versions, request IDs and readiness. Repeat plan unchanged. Four Chromium sessions returned 1,397 hits each without 5xx. Service workflow tests passed (16 plus eight subtests).
+- Open: Monitor archive failures. Periodic 503s on internal mobile-media lifecycle claims predate this update (see docs/production-archive-paging-20261208.md).
+- Risks/Assumptions: No data migration. Rollback receipts under /opt/oldap/compose/service-update-kb8q59h1/selection and /opt/oldap/compose/routine-update-20261219T011713221677Z.
+
 ### Update 2026-12-19 01:52
 - Decisions: Promote API 1.2.18 with oldaplib 1.2.15 and FasnachtsPage 0.1.72 to production only.
 - Implementation: Record production-list-prefix-20261219 and rollback pins. Verified installed versions, Jena manifest, unchanged Redis, Jena and app containers, API health and a clean repeat plan. First searches returned 1,640 compact roles, 17 classifications and 1,409 types. Four independent Chromium sessions each returned 1,397 hits with 54 duplicates suppressed.

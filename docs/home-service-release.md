@@ -22,9 +22,15 @@ also uses the existing media.home.org maintenance path. The normal sudo prompt
 or the existing protected `ANSIBLE_BECOME_ARGS` file can be used.
 
 The Makefile uses `releases/current-home.json` for Home and `releases/current.json`
-for Production. Both use `releases/jena-service-1.2.9.json` with the verified
-distribution at `~/Library/Application Support/OLDAP/releases/20261207-home-stack/jena-service`
-or the corresponding `20261207-production-stack` directory. For another
+for Production. The corresponding manifests and directories under
+`~/Library/Application Support/OLDAP/releases/` are listed below.
+
+| Target | Manifest | Distribution |
+| --- | --- | --- |
+| Production | `releases/jena-service-1.2.16.json` | `20261219-production-jena/jena-service` |
+| Home | `releases/jena-service-1.2.9.json` | `20261207-home-stack/jena-service` |
+
+For another
 release or checkout supply `RELEASE_FILE`, `JENA_SERVICE_MANIFEST` and
 `JENA_SERVICE_RELEASE` on the command line. Use the same inputs for both steps.
 The manifest checks every distribution file, including licenses and build
@@ -120,7 +126,7 @@ configuration migrations require separate review and backups.
 - `tasks/jena-service-production-lock.yml`: existing backup/harvester lock integration.
 - `scripts/update-jena-service.py`: complete artifact checks, read-only plan,
   maintenance claim, mount-only selection and guarded rollback.
-- `releases/jena-service-1.2.9.json` records the complete artifact hashes.
+- The selected service manifest records the complete artifact hashes.
 - `tests/test_jena_service_update.py`: file tampering, symlink/extra-file rejection,
   no-op/drift checks, real Compose resolution, rollback and concurrent edits,
   stopped-consumer enforcement, Make dispatch and local Ansible failure paths.

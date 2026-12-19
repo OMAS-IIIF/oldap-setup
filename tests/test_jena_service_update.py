@@ -190,8 +190,10 @@ class ServiceUpdateTests(unittest.TestCase):
                                         env={k: v for k, v in os.environ.items() if k != 'RELEASE_FILE'})
                 self.assertIn(f'oldap_release_file="{ROOT}/releases/{filename}.json"', result.stdout)
                 if action.endswith('-release'):
-                    self.assertIn(f'20261207-{host}-stack/jena-service', result.stdout)
-                    self.assertIn('releases/jena-service-1.2.9.json', result.stdout)
+                    folder, version = (('20261207-home-stack', '1.2.9') if host == 'home'
+                                       else ('20261219-production-jena', '1.2.16'))
+                    self.assertIn(f'{folder}/jena-service', result.stdout)
+                    self.assertIn(f'releases/jena-service-{version}.json', result.stdout)
 
     def test_make_dispatch_selects_the_requested_host(self):
         exe = self.root / 'ansible-playbook'

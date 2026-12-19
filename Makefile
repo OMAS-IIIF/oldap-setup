@@ -209,8 +209,10 @@ database-sync-local:
 .PHONY: plan-release-home deploy-release-home plan-release-vm deploy-release-vm
 # Target-specific defaults leave image-only deployment and build targets unchanged.
 # Override any path on the make command line when preparing the next release.
-plan-release-home deploy-release-home plan-release-vm deploy-release-vm: JENA_SERVICE_MANIFEST = $(CURDIR)/releases/jena-service-1.2.9.json
-plan-release-home deploy-release-home plan-release-vm deploy-release-vm: JENA_SERVICE_RELEASE = $(HOME)/Library/Application Support/OLDAP/releases/20261207-$(if $(filter %-home,$@),home,production)-stack/jena-service
+plan-release-home deploy-release-home: JENA_SERVICE_MANIFEST = $(CURDIR)/releases/jena-service-1.2.9.json
+plan-release-home deploy-release-home: JENA_SERVICE_RELEASE = $(HOME)/Library/Application Support/OLDAP/releases/20261207-home-stack/jena-service
+plan-release-vm deploy-release-vm: JENA_SERVICE_MANIFEST = $(CURDIR)/releases/jena-service-1.2.16.json
+plan-release-vm deploy-release-vm: JENA_SERVICE_RELEASE = $(HOME)/Library/Application Support/OLDAP/releases/20261219-production-jena/jena-service
 plan-release-home deploy-release-home plan-release-vm deploy-release-vm:
 	@test -z "$(strip $(LEGACY_RELEASE_OVERRIDES))" || { echo 'Use RELEASE_FILE instead of legacy version overrides'; exit 2; }
 	@test -n "$(JENA_SERVICE_RELEASE)" -a -d "$(JENA_SERVICE_RELEASE)"

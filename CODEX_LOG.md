@@ -1,3 +1,15 @@
+### Update 2026-12-21 23:46
+- Decisions: Enable Production SPZ alongside GLB without API or ontology changes.
+- Implementation: Pinned the Fasnacht-only image and rollback. Verified seven release pins, Jena 1.2.16, both SPZ gates, 36 deployment tests and synthetic cleanup. See oldap-setup/docs/production-spz-20261221.md.
+- Open: Physical iPhone measurements and natural token expiry were not tested live.
+- Risks/Assumptions: Preserve compatible readers when disabling new uploads.
+
+### Update 2026-12-21 23:35
+- Decisions: Pin the scoped Home SPZ web image and keep the GLB gate active.
+- Implementation: Applied the frontend-only plan and SPZ overlay. Verified all seven pins and Jena distribution, 36 setup tests, public reads, CORS and complete cleanup. See docs/home-spz-20261221.md.
+- Open: Physical iPhone, separate Production decision and durable API fix for Jena empty-area deletion.
+- Risks/Assumptions: Synthetic model only. One-off guarded reifier serialization removed the empty test workspace. Installed API unchanged.
+
 ### Update 2026-12-21 01:35
 - Decisions: Deploy production-specific AMD64 3D builds and enable UI uploads after verified reads. Preserve existing data and permissions.
 - Implementation: Pinned production API and identity, then frontend after media activation. Verified Jena manifest, repeat plan, both health checks, 32 CORS cases and complete fixture disposal. See docs/production-glb-20261221.md.

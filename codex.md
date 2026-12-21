@@ -6,9 +6,9 @@
 
 - [Page statistics](docs/page-statistics-20261215.md) require an explicit per-host policy, persistent storage and a separate Compose overlay. Home counts views. [Production](docs/production-statistics-20261215.md) also resolves countries locally.
 
-- Production runs [3D builds](docs/production-glb-20261221.md) based on API 1.2.21, FasnachtsPage 0.1.72 and mediahelper 0.2.18, with oldap-app 0.2.13 and harvesters 0.1.25. See [verification and rollback](docs/production-holdings-20261218.md).
+- Production runs [GLB and SPZ builds](docs/production-spz-20261221.md) based on API 1.2.21, FasnachtsPage 0.1.72 and mediahelper 0.2.18, with oldap-app 0.2.13 and harvesters 0.1.25. See [verification and rollback](docs/production-holdings-20261218.md).
 
-- Home runs [3D builds](docs/home-glb-20261221.md) based on API 1.2.16, FasnachtsPage 0.1.68 and mediahelper 0.2.18, with oldap-app 0.2.13 and harvesters 0.1.24. See [Home verification and rollback](docs/page-statistics-20261215.md). The Europeana provider is active on both hosts. See [verification and rollback](docs/europeana-provider-20261211.md).
+- Home runs [GLB and SPZ builds](docs/home-spz-20261221.md) based on API 1.2.16, FasnachtsPage 0.1.68 and mediahelper 0.2.18, with oldap-app 0.2.13 and harvesters 0.1.24. See [Home verification and rollback](docs/page-statistics-20261215.md). The Europeana provider is active on both hosts. See [verification and rollback](docs/europeana-provider-20261211.md).
 
 - Production grouped archive release 2026-12-11: FasnachtsPage 0.1.64, API/library 1.2.14, tools 1.2.8 and harvesters 0.1.22 are verified, including KIMnet and its weekly schedule. See [Production acceptance and rollback](docs/production-archive-media-20261211.md).
 

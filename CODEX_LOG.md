@@ -1,3 +1,15 @@
+### Update 2026-12-21 01:35
+- Decisions: Deploy production-specific AMD64 3D builds and enable UI uploads after verified reads. Preserve existing data and permissions.
+- Implementation: Pinned production API and identity, then frontend after media activation. Verified Jena manifest, repeat plan, both health checks, 32 CORS cases and complete fixture disposal. See docs/production-glb-20261221.md.
+- Open: Physical touchscreen acceptance and Piccolo publication rights.
+- Risks/Assumptions: Browser touch input was emulated. Base package versions are unchanged, so use digest pins.
+
+### Update 2026-12-21 01:07
+- Decisions: Pin scoped Home AMD64 3D backports, retaining Jena and existing production selections. Enable frontend uploads after verified reads.
+- Implementation: API and identity, media services, Caddy and frontend accepted. Confirmed all seven image selections and full service manifest, 22 setup tests, 24 CORS cases, browser rendering and anonymous withdrawal. See docs/home-glb-20261221.md.
+- Open: Private BMG Trash fixture remains after guarded deletion returned 403. No permissions changed.
+- Risks/Assumptions: Controller required explicit Home LAN name mappings. Retain the media image bundle for recovery.
+
 ### Update 2026-12-19 23:27
 - Decisions: Deploy API and identity 1.2.21 to production. Keep exporter active without project membership, administrative permissions or roles.
 - Implementation: Pin the accepted multi-architecture image and rollback reference. Verified seven Jena files, unchanged infrastructure, API health, exporter login and listing, 404 for hidden and missing folder estimates, HTTP 200 on worker polls and a clean repeat plan. 21 setup tests passed.

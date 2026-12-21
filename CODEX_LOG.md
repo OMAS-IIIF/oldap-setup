@@ -1,3 +1,15 @@
+### Update 2026-12-22 00:27
+- Decisions: Deploy additive published media links on Production.
+- Implementation: Pinned API, identity and frontend releases with rollback. Verified all seven selections, Jena 1.2.16, 36 setup tests and synthetic fixture cleanup. See oldap-setup/docs/production-link-20261222.md.
+- Open: No rollout tasks outstanding.
+- Risks/Assumptions: Cleanup used a receipt-bound transaction for the synthetic pair only. Published links remain protected.
+
+### Update 2026-12-22 00:14
+- Decisions: Deploy additive published media links on Home only.
+- Implementation: Pinned the API/identity and frontend backports and recorded rollback. Verified all seven pins, Jena, 36 setup tests and the public synthetic lifecycle. See oldap-setup/docs/home-link-20261222.md.
+- Open: Separate Production decision.
+- Risks/Assumptions: Published links block returns. Cleanup used a receipt-bound transaction for the synthetic pair only. No general unlink command.
+
 ### Update 2026-12-21 23:46
 - Decisions: Enable Production SPZ alongside GLB without API or ontology changes.
 - Implementation: Pinned the Fasnacht-only image and rollback. Verified seven release pins, Jena 1.2.16, both SPZ gates, 36 deployment tests and synthetic cleanup. See oldap-setup/docs/production-spz-20261221.md.

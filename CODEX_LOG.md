@@ -1,3 +1,9 @@
+### Update 2026-12-23 00:19
+- Decisions: Apply the scoped admin preview fix on Home only.
+- Implementation: Replaced fasnachts-page only. The full plan matched all pins. Chrome verified all 37 entries over two pages and back without a rejected search.
+- Open: Separate missing PDF derivatives on Home. See docs/home-previews-20261223.md.
+- Risks/Assumptions: Distinguish this 0.1.73 rebuild by digest. No media, API or Jena updates.
+
 ### Update 2026-12-23 00:10
 - Decisions: Keep the verified 0.1.73 Home frontend selection.
 - Implementation: Applied the scoped release, verified all pins, published a synthetic SPZ through the deployed editor and confirmed anonymous delivery, CORS and cleanup.

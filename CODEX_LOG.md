@@ -1,3 +1,9 @@
+### Update 2026-12-23 00:30
+- Decisions: Select FasnachtsPage 0.1.73 for Production, retaining all other images.
+- Implementation: Verified the full installed release and scoped image plan. Restored two absent Protokolle previews using the installed PDF renderer and verified both payloads.
+- Open: Apply the frontend selection and verify publication and list previews.
+- Risks/Assumptions: See docs/production-editor-20261223.md for rollback and checksums.
+
 ### Update 2026-12-23 00:19
 - Decisions: Apply the scoped admin preview fix on Home only.
 - Implementation: Replaced fasnachts-page only. The full plan matched all pins. Chrome verified all 37 entries over two pages and back without a rejected search.

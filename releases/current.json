@@ -1,6 +1,6 @@
 {
   "api": "lrosenth/oldap-api@sha256:fb71e2a5e4ba0d3854e14cb6c4ab812caf4eae175b28318003cf19754be8d994",
-  "fasnacht": "lrosenth/fasnachts-page@sha256:ac2a8461cfe8a6016cd1d76b657fb909d4a26928a8ea5660c17214ca6702cabb",
+  "fasnacht": "lrosenth/fasnachts-page@sha256:6e88ac52bb8e4e8918cf1745dc0f06502137d09a95196a107498ae4649294da7",
   "tools": "lrosenth/oldap-tools@sha256:27c5f5c5b5a07a9342fc44c9173d781c0ac2f70146503e8716b53e9cb8ad86e7",
   "harvesters": "lrosenth/oldap-harvesters@sha256:6e8bb63adf34f94c722e887d4ce629df9648cd77d0242a399cf71017a9844517",
   "harvesters_ocr": "lrosenth/oldap-harvesters@sha256:2291b9e35479fdaba57a9c47daa576f5d85bb3fd92ad9cad7bb4b389e9fddba3",

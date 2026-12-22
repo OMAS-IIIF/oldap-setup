@@ -1,3 +1,9 @@
+### Update 2026-12-23 00:34
+- Decisions: Retain the deployed Production frontend after acceptance.
+- Implementation: Verified the full plan, both list pages and return navigation, PDF previews, editor publication and public SPZ access. Removed the fixture and confirmed the original search counts.
+- Open: None for this rollout.
+- Risks/Assumptions: Mobile checks used Chrome touch emulation. See docs/production-editor-20261223.md.
+
 ### Update 2026-12-23 00:30
 - Decisions: Select FasnachtsPage 0.1.73 for Production, retaining all other images.
 - Implementation: Verified the full installed release and scoped image plan. Restored two absent Protokolle previews using the installed PDF renderer and verified both payloads.

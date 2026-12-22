@@ -24,3 +24,23 @@ one and installed only the two missing images without overwriting files.
 Authenticated Chrome retrieved both JPEGs with HTTP 200 and verified the
 128 and 256 pixel dimensions and checksums. The original and document.pdf
 retained SHA-256 `2022cd747ee3bce3cff6190f92419743df1fd71933e5193fc2329ea66bbd7d94`.
+
+## Acceptance
+
+Only fasnachts-page restarted. The full post-deployment plan showed no
+drift. The Compose backup is at
+`/opt/oldap/compose/routine-update-20261222T233050542969Z`.
+
+Chrome verified all 43 entries across both admin list pages. The previous
+35-target query returned HTTP 400 on Production. Batches of at most ten
+returned HTTP 200 and all 36 displayed thumbnails decoded. The Protokolle
+search displayed the restored preview and both JPEG checks passed again.
+
+Cancelling publication kept the synthetic SPZ private. Confirmation applied
+only to that resource. Reopening the editor verified the published status
+and lock. Desktop and touch-emulated Chrome found six 3D results during
+the test and verified on-demand loading, CORS, rotation, zoom and reset.
+
+After returning the fixture to private access and discarding it, the
+medium, temporary provider, original and derivative returned HTTP 404.
+Both browser profiles again reported 1,402 results including five 3D entries.

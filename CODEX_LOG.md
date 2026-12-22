@@ -1,3 +1,9 @@
+### Update 2026-12-23 00:07
+- Decisions: Select only the 0.1.73 Home frontend backport for deployment.
+- Implementation: Pinned the browser-tested AMD64 image and previous digest. The complete preflight matched Home and the scoped plan changes only fasnachts-page.
+- Open: Apply and verify media publication on Home.
+- Risks/Assumptions: Home retains the 0.1.68 search baseline. See docs/home-editor-20261223.md.
+
 ### Update 2026-12-22 00:27
 - Decisions: Deploy additive published media links on Production.
 - Implementation: Pinned API, identity and frontend releases with rollback. Verified all seven selections, Jena 1.2.16, 36 setup tests and synthetic fixture cleanup. See oldap-setup/docs/production-link-20261222.md.

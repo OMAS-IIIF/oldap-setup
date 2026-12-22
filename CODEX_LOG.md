@@ -1,3 +1,9 @@
+### Update 2026-12-23 00:10
+- Decisions: Keep the verified 0.1.73 Home frontend selection.
+- Implementation: Applied the scoped release, verified all pins, published a synthetic SPZ through the deployed editor and confirmed anonymous delivery, CORS and cleanup.
+- Open: Investigate the separate admin list thumbnail request rejected by Jena with HTTP 413.
+- Risks/Assumptions: Only fasnachts-page restarted. Production unchanged. See docs/home-editor-20261223.md.
+
 ### Update 2026-12-23 00:07
 - Decisions: Select only the 0.1.73 Home frontend backport for deployment.
 - Implementation: Pinned the browser-tested AMD64 image and previous digest. The complete preflight matched Home and the scoped plan changes only fasnachts-page.

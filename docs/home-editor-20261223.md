@@ -16,3 +16,31 @@ prior frontend. Check the full plan before and after, then use the
 [routine workflow](routine-production-updates.md) with the absolute rollback
 file as RELEASE_FILE for plan-home and deploy-home. Image rollback does not
 reverse publications or metadata edits.
+
+## Verification
+
+Only fasnachts-page restarted. The full plan confirmed Jena 1.2.9 and all
+seven selections. The rollback backup is
+`/opt/oldap/compose/routine-update-20261222T230757572862Z`.
+
+The Home source passed 32 targeted tests and isolated Chrome publication
+and history checks. Svelte check reported 22 existing errors and 27 warnings.
+The AMD64 image passed GLB/SPZ admin and public browser checks. All 36
+Jena update tests passed.
+
+Chrome used a temporary Home session and the deployed media editor from
+the media list. Cancelling the real publication review kept the synthetic
+SPZ private. The next preview and committed receipt covered exactly the
+one test medium. Reopening confirmed publication and the status lock.
+Anonymous desktop and emulated touch browsers found the model and verified
+SPZ delivery, CORS, rotation, zoom, reset and back navigation.
+
+The unchanged object-list preview query for 35 records encountered a Jena
+HTTP 413 response wrapped as API HTTP 400. This optional thumbnail lookup
+is separate from the media editor. The list remained usable.
+
+Reviewed return restored private delivery. The original DELETE grant was
+restored only on the synthetic staging record before guarded discard.
+The medium and temporary provider were absent on authenticated reads.
+Original and derived assets returned 404 anonymously. Both public browsers
+again reported 376 results and no 3D models.

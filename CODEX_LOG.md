@@ -1,3 +1,9 @@
+### Update 2026-12-23 23:48
+- Decisions: Keep Home frontend 0.1.74 after live verification.
+- Implementation: Verified full deployment, private SPZ upload and content metadata, position-only update, reload and removal of the synthetic records and asset. See docs/home-fields-20261223.md.
+- Open: None for Home.
+- Risks/Assumptions: Home hostnames used per-process LAN resolution. Production is unchanged.
+
 ### Update 2026-12-23 23:46
 - Decisions: Select FasnachtsPage 0.1.74 for Home only.
 - Implementation: Verified the installed release and source delta, tested the AMD64 image in Chrome and confirmed a single-service plan. Recorded rollback and checks in docs/home-fields-20261223.md.

@@ -21,3 +21,22 @@ Check the complete release plan before and after the change. Use the
 an absolute RELEASE_FILE for make plan-home and make deploy-home following
 the [routine update workflow](routine-production-updates.md). Recheck
 the archive UI. Reverting the image preserves saved metadata.
+
+## Verification
+
+Only fasnachts-page restarted. The complete Home plan verified Jena
+1.2.9 and all seven image selections after deployment. Compose backup
+`/opt/oldap/compose/routine-update-20261223T224630364890Z` is on Home.
+Desktop and touch-emulated Chrome returned 376 public archive results
+and no public 3D records without browser errors.
+
+Chrome uploaded a synthetic SPZ from a private object's relationship
+editor. The API confirmed the inherited title, one parent, position 2,
+practice, grouping, represented object and event types, associated
+organisation and representation role. The metadata editor sent only
+`schema:position` when changing 2 to 7. Reopening the editor and reading
+the API confirmed 7 and all six content fields. The medium stayed private.
+
+The reviewed return and staging discard completed with no pending cleanup.
+Authenticated reads of the test medium, parent and provider and public
+requests for the original and derivative returned HTTP 404.

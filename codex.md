@@ -8,7 +8,7 @@
 
 - Production runs the [0.1.73 archive editor and bounded previews](docs/production-editor-20261223.md) on the [published media links](docs/production-link-20261222.md) baseline with API 1.2.21 and mediahelper 0.2.18, with oldap-app 0.2.13 and harvesters 0.1.25. See [verification and rollback](docs/production-holdings-20261218.md).
 
-- Home runs the [0.1.73 archive editor](docs/home-editor-20261223.md) on the [published media links](docs/home-link-20261222.md) baseline with API 1.2.16 and mediahelper 0.2.18, with oldap-app 0.2.13 and harvesters 0.1.24. See [Home verification and rollback](docs/page-statistics-20261215.md). The Europeana provider is active on both hosts. See [verification and rollback](docs/europeana-provider-20261211.md).
+- Home runs the [0.1.74 archive media fields](docs/home-fields-20261223.md) on the [published media links](docs/home-link-20261222.md) baseline with API 1.2.16 and mediahelper 0.2.18, with oldap-app 0.2.13 and harvesters 0.1.24. See [Home verification and rollback](docs/page-statistics-20261215.md). The Europeana provider is active on both hosts. See [verification and rollback](docs/europeana-provider-20261211.md).
 
 - Production grouped archive release 2026-12-11: FasnachtsPage 0.1.64, API/library 1.2.14, tools 1.2.8 and harvesters 0.1.22 are verified, including KIMnet and its weekly schedule. See [Production acceptance and rollback](docs/production-archive-media-20261211.md).
 

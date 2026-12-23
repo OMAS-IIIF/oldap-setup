@@ -1,3 +1,9 @@
+### Update 2026-12-24 00:50
+- Decisions: Keep the verified Production API and identity digest.
+- Implementation: Confirmed HTTP 409 rollback and normalized 314 legacy positions. All 322 original numeric values matched after private fixture cleanup. Verified position editing, public search and zero outstanding conversions.
+- Open: None for this rollout.
+- Risks/Assumptions: The schema repair preserves numeric values. Details and recovery are in docs/production-position-20261224.md.
+
 ### Update 2026-12-24 00:46
 - Decisions: Apply the Home-tested OLDAP update verification to the Production API and identity image.
 - Implementation: Verified the pinned base, isolated regression tests, registry digest and scoped plan. Backed up 322 media positions including 314 legacy literals.

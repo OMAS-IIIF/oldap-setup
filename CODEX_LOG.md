@@ -1,3 +1,9 @@
+### Update 2026-12-24 00:43
+- Decisions: Apply the checked oldaplib update path to Home API and identity only. Repair xsd:int positions with a reviewed Home inventory.
+- Implementation: Added transactional rehearsal, digest checks, exact readback and regression tests. Verified HTTP 409 rollback, migrated 314 existing positions plus the fixture and confirmed 0 to 7 in the editor. See docs/home-position-20261224.md.
+- Open: Production remains unchanged.
+- Risks/Assumptions: Backport retains package labels. Identify the Home build by digest. Image rollback does not revert RDF.
+
 ### Update 2026-12-24 00:22
 - Decisions: Keep Production frontend 0.1.74 after acceptance.
 - Implementation: Verified deployed digest, full plan, private SPZ upload, position-only edit, public search and complete cleanup. See docs/production-fields-20261224.md.

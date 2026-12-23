@@ -1,3 +1,9 @@
+### Update 2026-12-23 23:46
+- Decisions: Select FasnachtsPage 0.1.74 for Home only.
+- Implementation: Verified the installed release and source delta, tested the AMD64 image in Chrome and confirmed a single-service plan. Recorded rollback and checks in docs/home-fields-20261223.md.
+- Open: Deploy and test a private synthetic upload.
+- Risks/Assumptions: The Home image retains environment-specific search and schema changes.
+
 ### Update 2026-12-23 00:34
 - Decisions: Retain the deployed Production frontend after acceptance.
 - Implementation: Verified the full plan, both list pages and return navigation, PDF previews, editor publication and public SPZ access. Removed the fixture and confirmed the original search counts.

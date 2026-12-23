@@ -1,3 +1,9 @@
+### Update 2026-12-24 00:46
+- Decisions: Apply the Home-tested OLDAP update verification to the Production API and identity image.
+- Implementation: Verified the pinned base, isolated regression tests, registry digest and scoped plan. Backed up 322 media positions including 314 legacy literals.
+- Open: Test rejection before migration and verify the corrected values after commit.
+- Risks/Assumptions: See docs/production-position-20261224.md for recovery and package labels.
+
 ### Update 2026-12-24 00:43
 - Decisions: Apply the checked oldaplib update path to Home API and identity only. Repair xsd:int positions with a reviewed Home inventory.
 - Implementation: Added transactional rehearsal, digest checks, exact readback and regression tests. Verified HTTP 409 rollback, migrated 314 existing positions plus the fixture and confirmed 0 to 7 in the editor. See docs/home-position-20261224.md.

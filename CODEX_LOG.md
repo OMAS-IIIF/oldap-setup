@@ -1,3 +1,9 @@
+### Update 2026-12-24 00:19
+- Decisions: Select FasnachtsPage 0.1.74 for Production only.
+- Implementation: Verified the installed stack, build sources, Chrome acceptance, image digest and single-service plan. Recorded recovery in docs/production-fields-20261224.md.
+- Open: Apply and verify a private synthetic upload.
+- Risks/Assumptions: Use the Production image to retain its schema and search behaviour.
+
 ### Update 2026-12-23 23:48
 - Decisions: Keep Home frontend 0.1.74 after live verification.
 - Implementation: Verified full deployment, private SPZ upload and content metadata, position-only update, reload and removal of the synthetic records and asset. See docs/home-fields-20261223.md.

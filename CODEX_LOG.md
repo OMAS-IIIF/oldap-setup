@@ -1,3 +1,9 @@
+### Update 2026-12-24 00:22
+- Decisions: Keep Production frontend 0.1.74 after acceptance.
+- Implementation: Verified deployed digest, full plan, private SPZ upload, position-only edit, public search and complete cleanup. See docs/production-fields-20261224.md.
+- Open: None for this release.
+- Risks/Assumptions: Mobile verification used Chrome emulation.
+
 ### Update 2026-12-24 00:19
 - Decisions: Select FasnachtsPage 0.1.74 for Production only.
 - Implementation: Verified the installed stack, build sources, Chrome acceptance, image digest and single-service plan. Recorded recovery in docs/production-fields-20261224.md.

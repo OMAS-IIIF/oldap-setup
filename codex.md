@@ -6,7 +6,7 @@
 
 - [Page statistics](docs/page-statistics-20261215.md) require an explicit per-host policy, persistent storage and a separate Compose overlay. Home counts views. [Production](docs/production-statistics-20261215.md) also resolves countries locally.
 
-- Production runs the [0.1.73 archive editor and bounded previews](docs/production-editor-20261223.md) on the [published media links](docs/production-link-20261222.md) baseline with API 1.2.21 and mediahelper 0.2.18, with oldap-app 0.2.13 and harvesters 0.1.25. See [verification and rollback](docs/production-holdings-20261218.md).
+- Production runs the [0.1.74 archive media fields](docs/production-fields-20261224.md) on the [published media links](docs/production-link-20261222.md) baseline with API 1.2.21 and mediahelper 0.2.18, with oldap-app 0.2.13 and harvesters 0.1.25. See [verification and rollback](docs/production-holdings-20261218.md).
 
 - Home runs the [0.1.74 archive media fields](docs/home-fields-20261223.md) on the [published media links](docs/home-link-20261222.md) baseline with API 1.2.16 and mediahelper 0.2.18, with oldap-app 0.2.13 and harvesters 0.1.24. See [Home verification and rollback](docs/page-statistics-20261215.md). The Europeana provider is active on both hosts. See [verification and rollback](docs/europeana-provider-20261211.md).
 

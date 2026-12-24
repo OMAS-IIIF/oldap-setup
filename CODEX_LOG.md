@@ -1,3 +1,9 @@
+### Update 2026-12-24 01:12
+- Decisions: Preserve the Production API baseline and apply only the verified ZIP import change.
+- Implementation: Pin the candidate and rollback images. Rehearsed 108 conversions with byte-identical rollback. See docs/production-serverurl-20261224.md.
+- Open: Verify deployment and committed inventory.
+- Risks/Assumptions: Image rollback removes the import correction.
+
 ### Update 2026-12-24 01:05
 - Decisions: Extend the guarded position migration with an explicit server URL mode. Deploy only the Home API selection.
 - Implementation: Verified the import checks in an isolated Home transaction. Retyped 132 server URLs, verified all 655 strings, other metadata and public search. See docs/home-serverurl-20261224.md.

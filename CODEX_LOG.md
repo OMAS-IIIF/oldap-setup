@@ -1,3 +1,9 @@
+### Update 2026-12-24 01:05
+- Decisions: Extend the guarded position migration with an explicit server URL mode. Deploy only the Home API selection.
+- Implementation: Verified the import checks in an isolated Home transaction. Retyped 132 server URLs, verified all 655 strings, other metadata and public search. See docs/home-serverurl-20261224.md.
+- Open: Production remains unchanged.
+- Risks/Assumptions: Image rollback restores the old import behavior. The data procedure preserves hostnames and paths.
+
 ### Update 2026-12-24 00:50
 - Decisions: Keep the verified Production API and identity digest.
 - Implementation: Confirmed HTTP 409 rollback and normalized 314 legacy positions. All 322 original numeric values matched after private fixture cleanup. Verified position editing, public search and zero outstanding conversions.

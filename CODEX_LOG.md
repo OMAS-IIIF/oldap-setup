@@ -1,3 +1,9 @@
+### Update 2026-12-24 01:13
+- Decisions: Retain the verified Production import image.
+- Implementation: Normalized 108 URL datatypes. Verified all 811 strings, other metadata, isolated import validation and public search. See docs/production-serverurl-20261224.md.
+- Open: None for this rollout.
+- Risks/Assumptions: Live tests exercised import persistence without a full ZIP upload.
+
 ### Update 2026-12-24 01:12
 - Decisions: Preserve the Production API baseline and apply only the verified ZIP import change.
 - Implementation: Pin the candidate and rollback images. Rehearsed 108 conversions with byte-identical rollback. See docs/production-serverurl-20261224.md.

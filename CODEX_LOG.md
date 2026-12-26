@@ -1,3 +1,9 @@
+### Update 2026-12-26 22:55
+- Decisions: Promote the tested API 1.2.22 multiarch digest to Home and Production with oldaplib 1.2.17.
+- Implementation: Verified both architectures with 102 tests, 144 subtests and disposable Jena each. Verified running images, bounds, health and full plans on both hosts. See docs/api-1.2.22.md.
+- Open: None for this deployment.
+- Risks/Assumptions: No TGB write or migration. Previous pins restore the numeric comparison defect.
+
 ### Update 2026-12-24 01:13
 - Decisions: Retain the verified Production import image.
 - Implementation: Normalized 108 URL datatypes. Verified all 811 strings, other metadata, isolated import validation and public search. See docs/production-serverurl-20261224.md.
